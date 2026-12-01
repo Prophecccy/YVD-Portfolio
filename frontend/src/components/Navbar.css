@@ -5,14 +5,14 @@
   width: 100%;
   display: flex;
   justify-content: center;
-  padding: 1.5rem 3rem;
+  padding: 1.25rem 3rem;
   z-index: 1000;
-  transition: var(--transition-smooth);
+  border-bottom: 1px solid transparent;
+  transition: background-color 0.35s ease, border-color 0.35s ease;
 }
 
 .navbar.scrolled {
-  padding: 1rem 3rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  border-bottom-color: var(--color-border);
 }
 
 .nav-content {
@@ -26,16 +26,27 @@
 .menu-btn {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: 0.65rem;
   color: var(--color-text);
   font-size: 0.85rem;
-  letter-spacing: 0.1em;
+  font-weight: 600;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   transition: opacity 0.3s ease;
 }
 
+.menu-rivet {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: var(--color-red);
+  border: 2px solid var(--color-amber);
+  display: inline-block;
+  flex-shrink: 0;
+}
+
 .menu-btn:hover {
-  opacity: 0.7;
+  opacity: 0.75;
 }
 
 .nav-center .logo-link {
@@ -43,18 +54,51 @@
 }
 
 .logo-img {
-  height: 65px;
+  height: 60px;
   transition: var(--transition-smooth);
   will-change: transform;
+}
+
+[data-theme='card'] .logo-img {
+  filter: brightness(0);
 }
 
 .navbar.scrolled .logo-img.scaled {
   transform: scale(0.85);
 }
 
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.theme-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background-color: var(--color-pill-bg);
+  color: var(--color-pill-text);
+  border: 1px solid var(--color-border-strong);
+  padding: 0.45rem 0.9rem;
+  border-radius: 9999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: var(--transition-smooth);
+}
+
+.theme-toggle-btn:hover {
+  background-color: var(--color-red);
+  color: #FFFFFF;
+  border-color: var(--color-red);
+}
+
 .nav-right .contact-link {
   font-size: 0.85rem;
-  letter-spacing: 0.1em;
+  font-weight: 700;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--color-mustard);
   position: relative;
@@ -66,8 +110,8 @@
   bottom: -4px;
   left: 0;
   width: 100%;
-  height: 1px;
-  background-color: var(--color-mustard);
+  height: 2px;
+  background-color: var(--color-red);
   transform: scaleX(0);
   transform-origin: right;
   transition: transform 0.4s ease;
@@ -99,11 +143,18 @@
 
 .close-btn {
   color: var(--color-text);
-  transition: transform 0.5s ease;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  padding: 0.5rem 1rem;
+  border-radius: 2px;
+  border: 1px solid transparent;
+  transition: color 0.3s ease, border-color 0.3s ease, background-color 0.3s ease;
 }
 
 .close-btn:hover {
-  transform: rotate(90deg);
+  color: var(--color-red);
+  border-color: var(--color-red);
+  background-color: rgba(185, 18, 18, 0.08);
 }
 
 .menu-links {
@@ -125,8 +176,12 @@
   transition: color 0.4s ease;
 }
 
+.menu-links a:hover,
+.menu-links a.menu-highlight {
+  color: var(--color-red);
+}
+
 .menu-links a:hover {
-  color: var(--color-mustard-light);
   font-style: italic;
 }
 
@@ -140,20 +195,26 @@
 
 /* Mobile responsive menu overrides */
 @media (max-width: 768px) {
-  .navbar {
-    padding: 1rem 1.5rem;
-  }
-
+  .navbar,
   .navbar.scrolled {
-    padding: 0.75rem 1.5rem;
+    padding: 0.9rem 1.25rem;
   }
 
   .logo-img {
-    height: 45px;
+    height: 42px;
   }
 
   .navbar.scrolled .logo-img.scaled {
     transform: scale(0.9);
+  }
+
+  .nav-right {
+    gap: 0.75rem;
+  }
+
+  .theme-toggle-btn {
+    padding: 0.4rem 0.7rem;
+    font-size: 0.65rem;
   }
 
   .menu-btn {

@@ -1,0 +1,121 @@
+import { useState } from 'react';
+import { Star, ExternalLink, ShieldCheck } from 'lucide-react';
+import { filterApprovedReviews } from '../utils/reviewFilter';
+import { VERIFIED_GOOGLE_REVIEWS, GOOGLE_MAPS_REVIEWS_URL } from '../data/reviews';
+import './GoogleReviewsSection.css';
+
+const INITIAL_VISIBLE_COUNT = 6;
+
+const GoogleReviewsSection = () => {
+  const [showAll, setShowAll] = useState(false);
+  const approvedReviews = filterApprovedReviews(VERIFIED_GOOGLE_REVIEWS);
+  const visibleReviews = showAll
+    ? approvedReviews
+    : approvedReviews.slice(0, INITIAL_VISIBLE_COUNT);
+
+  return (
+    <section className="reviews-section" id="reviews" aria-label="Google 5-Star Client Reviews">
+      <div className="reviews-container">
+        <div className="reviews-header">
+          <div className="reviews-title-block">
+            <span className="reviews-eyebrow">
+              <ShieldCheck size={14} aria-hidden="true" />
+              <span>Verified Google Business Reviews</span>
+            </span>
+            <h2>Five-Star Impressions.</h2>
+            <p className="reviews-subhead">
+              Verified 5-star client feedback from our Google Business profile.
+            </p>
+          </div>
+
+          <div className="reviews-summary-actions">
+            <a
+              href={GOOGLE_MAPS_REVIEWS_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="card-pill reviews-maps-btn"
+            >
+              <span>View on Google</span>
+              <ExternalLink size={14} aria-hidden="true" />
+            </a>
+          </div>
+        </div>
+
+        {approvedReviews.length > 0 ? (
+          <>
+            <div className="reviews-grid">
+              {visibleReviews.map((review, idx) => (
+                <article key={`${review.authorName}-${idx}`} className="review-card">
+                  <div className="review-card-top">
+                    <div className="review-stars" aria-label="5 out of 5 stars">
+                      {Array.from({ length: 5 }).map((_, starIdx) => (
+                        <Star key={starIdx} size={14} fill="currentColor" aria-hidden="true" />
+                      ))}
+                    </div>
+                    {review.relativeTimeDescription && (
+                      <span className="review-time">{review.relativeTimeDescription}</span>
+                    )}
+                  </div>
+
+                  <blockquote className="review-quote">&ldquo;{review.text}&rdquo;</blockquote>
+
+                  <div className="review-author">
+                    {review.authorPhotoUrl ? (
+                      <img
+                        src={review.authorPhotoUrl}
+                        alt={review.authorName}
+                        className="review-avatar"
+                        loading="lazy"
+                        referrerPolicy="no-referrer"
+                      />
+                    ) : (
+                      <span className="review-avatar-fallback" aria-hidden="true">
+                        {review.authorName.charAt(0).toUpperCase()}
+                      </span>
+                    )}
+                    <span className="review-author-name">{review.authorName}</span>
+                  </div>
+                </article>
+              ))}
+            </div>
+
+            {approvedReviews.length > INITIAL_VISIBLE_COUNT && (
+              <div className="reviews-toggle-wrap">
+                <button
+                  type="button"
+                  className="card-pill reviews-toggle-btn"
+                  onClick={() => setShowAll((prev) => !prev)}
+                >
+                  {showAll
+                    ? 'Show Fewer Reviews'
+                    : `Show All ${approvedReviews.length} Five-Star Reviews`}
+                </button>
+              </div>
+            )}
+          </>
+        ) : (
+          <div className="reviews-empty-card">
+            <div className="reviews-stars-row" aria-hidden="true">
+              {Array.from({ length: 5 }).map((_, i) => (
+                <Star key={i} size={16} fill="currentColor" />
+              ))}
+            </div>
+            <p>
+              Read what clients say about Yadhu Associates &amp; Vivid Designs on Google Maps, or share your own 5-star experience.
+            </p>
+            <a
+              href={GOOGLE_MAPS_REVIEWS_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="reviews-google-link"
+            >
+              Read &amp; Leave Reviews on Google Maps &rarr;
+            </a>
+          </div>
+        )}
+      </div>
+    </section>
+  );
+};
+
+export default GoogleReviewsSection;

@@ -1,0 +1,314 @@
+.scroll-companion {
+  position: fixed;
+  right: 1.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 52vh;
+  min-height: 260px;
+  max-height: 460px;
+  z-index: 900;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+}
+
+.companion-rail {
+  position: relative;
+  width: 2px;
+  height: 100%;
+  pointer-events: auto;
+  cursor: grab;
+  touch-action: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.16) 0px,
+    rgba(255, 255, 255, 0.16) 5px,
+    transparent 5px,
+    transparent 10px
+  );
+}
+
+/* Generous invisible grab hit-zone along the track */
+.companion-rail::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -14px;
+  right: -14px;
+}
+
+.scroll-companion.is-flythrough .companion-rail,
+.scroll-companion.is-flythrough .traveler-medallion,
+.scroll-companion.is-flythrough .traveler-pill {
+  cursor: grabbing;
+}
+
+.companion-rail-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 2px;
+  height: 100%;
+  background: repeating-linear-gradient(
+    to bottom,
+    var(--color-red) 0px,
+    var(--color-red) 5px,
+    transparent 5px,
+    transparent 10px
+  );
+  transform-origin: top center;
+  will-change: transform;
+}
+
+/* Section Ticks */
+.companion-tick {
+  position: absolute;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  padding: 6px;
+}
+
+.tick-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--color-bg-alt);
+  border: 1.5px solid rgba(255, 255, 255, 0.3);
+  transition: transform 0.3s ease, border-color 0.3s ease, background-color 0.3s ease;
+}
+
+.companion-tick:hover .tick-dot,
+.companion-tick.active .tick-dot {
+  transform: scale(1.35);
+  border-color: var(--color-mustard);
+  background-color: var(--color-red);
+}
+
+.tick-tooltip {
+  position: absolute;
+  right: 22px;
+  white-space: nowrap;
+  background-color: var(--color-pill-bg);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  padding: 0.28rem 0.65rem;
+  border-radius: 2px;
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0;
+  transform: translateX(6px);
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.companion-tick:hover .tick-tooltip {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Traveling Rivet Medallion */
+.companion-rail-mover {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+  will-change: transform;
+}
+
+.companion-traveler {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  pointer-events: auto;
+}
+
+.traveler-pill {
+  position: absolute;
+  right: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background-color: rgba(11, 11, 11, 0.92);
+  border: 1px solid var(--color-border-strong);
+  padding: 0.32rem 0.75rem;
+  border-radius: 2px;
+  white-space: nowrap;
+  cursor: grab;
+  touch-action: none;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  transition: border-color 0.3s ease, transform 0.3s ease;
+}
+
+.traveler-drag-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-left: 0.25rem;
+  padding-left: 0.45rem;
+  border-left: 1px solid rgba(255, 255, 255, 0.14);
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.scroll-companion.is-flythrough .traveler-pill {
+  border-color: var(--color-mustard);
+}
+
+.scroll-companion.is-flythrough .traveler-drag-hint {
+  color: var(--color-mustard);
+}
+
+.traveler-pill:hover {
+  border-color: var(--color-red);
+  transform: translateX(-2px);
+}
+
+.traveler-code {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 600;
+  color: var(--color-red);
+  letter-spacing: 0.08em;
+}
+
+.traveler-label {
+  font-family: var(--font-sans);
+  font-size: 0.66rem;
+  font-weight: 600;
+  color: var(--color-mustard);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.traveler-medallion {
+  position: relative;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background-color: var(--color-black);
+  border: 1.5px solid var(--color-mustard);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: grab;
+  touch-action: none;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.scroll-companion.is-flythrough .traveler-medallion {
+  transform: scale(1.16);
+  border-color: var(--color-mustard);
+}
+
+/* Flythrough Bottom HUD */
+.flythrough-hud {
+  position: fixed;
+  bottom: 1.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 950;
+  pointer-events: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.45rem 1rem;
+  border-radius: 9999px;
+  background-color: rgba(11, 11, 11, 0.94);
+  border: 1px solid var(--color-border-strong);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.5);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.flythrough-hud-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--color-red);
+  box-shadow: 0 0 10px var(--color-red);
+}
+
+.flythrough-hud-title {
+  color: var(--color-mustard);
+  font-weight: 600;
+}
+
+.flythrough-hud-sep {
+  color: var(--color-text-muted);
+}
+
+.flythrough-hud-section {
+  color: var(--color-text);
+}
+
+.flythrough-hud-pct {
+  color: var(--color-mustard);
+  padding-left: 0.45rem;
+  border-left: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.traveler-medallion:hover {
+  transform: scale(1.12);
+  border-color: var(--color-red);
+}
+
+.medallion-stitch-ring {
+  position: absolute;
+  inset: 3px;
+  border-radius: 50%;
+  border: 1.5px dashed var(--color-red);
+  pointer-events: none;
+  will-change: transform;
+}
+
+.medallion-core {
+  position: relative;
+  z-index: 2;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background-color: var(--color-red);
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Hide label pill on small mobile screens so it stays sleek and non-intrusive */
+@media (max-width: 768px) {
+  .scroll-companion {
+    right: 0.75rem;
+    height: 40vh;
+  }
+
+  .traveler-pill,
+  .tick-tooltip {
+    display: none;
+  }
+
+  .traveler-medallion {
+    width: 28px;
+    height: 28px;
+  }
+
+  .medallion-core {
+    width: 16px;
+    height: 16px;
+  }
+}

@@ -1,29 +1,69 @@
 :root {
-  /* Brand Colors - Sophisticated Monolithic Yellow Theme */
-  --color-mustard: #D4AF37;       /* Metallic Gold */
-  --color-mustard-light: #E8C85A; /* Brighter accent for hovers */
-  --color-mustard-dark: #B59328;  /* Deeper shade for depth */
+  /* Option B: Dark Luxury Hybrid — Jet Black + Rich Card Yellow/Gold + Deep Crimson */
+  --color-yellow: #F5C518;        /* Warm, rich card yellow */
+  --color-yellow-bright: #FFD84D;
+  --color-amber: #D4A017;
+  --color-red: #B91212;           /* Deep, refined crimson */
+  --color-red-dark: #7A0909;
+  --color-black: #0B0B0B;
 
-  /* Neutral palette (Dark mode aesthetic by default for premium feel) */
-  --color-bg: #111111;            /* Deepest charcoal, almost black */
-  --color-bg-alt: #1A1A1A;        /* Slight elevation */
-  --color-text: #F8F8F8;
-  --color-text-muted: #A0A0A0;
+  /* Primary Accent & Interactive Tokens */
+  --color-mustard: #F5C518;
+  --color-mustard-light: #FFD84D;
+  --color-mustard-dark: #C49B12;
+
+  /* Surface & Text Palette */
+  --color-bg: #0B0B0B;            /* Jet Black */
+  --color-bg-alt: #141414;        /* Elevated Charcoal */
+  --color-surface-card: #161616;
+  --color-text: #F5F5F5;
+  --color-text-muted: #A3A3A3;
+  --color-text-on-dark: #F5C518;
+
+  /* Controls & Borders */
+  --color-btn-bg: #F5C518;
+  --color-btn-text: #0B0B0B;
+  --color-btn-hover-bg: #B91212;
+  --color-btn-hover-text: #FFFFFF;
+  --color-border: rgba(255, 255, 255, 0.08);
+  --color-border-strong: rgba(245, 197, 24, 0.28);
+
+  /* Card Signature Motifs */
+  --color-pill-bg: #141414;
+  --color-pill-text: #F5C518;
+  --color-ribbon-bg: #070707;
+  --color-ribbon-text: #F5C518;
+  --color-stitch: rgba(185, 18, 18, 0.8);
 
   /* Form & overlay backgrounds */
-  --color-overlay: rgba(15, 15, 15, 0.85);
+  --color-overlay: rgba(9, 9, 9, 0.94);
+  --color-glass-bg: rgba(11, 11, 11, 0.96);
 
-  --font-sans: 'Inter', sans-serif;
-  --font-serif: 'Inter', sans-serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --font-main: var(--font-serif);
+  --font-number: var(--font-mono);
 
-  --transition-smooth: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-  --transition-bounce: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  --transition-smooth:
+    transform 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+    color 0.3s ease,
+    background-color 0.3s ease,
+    border-color 0.3s ease;
+  --transition-bounce:
+    transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1),
+    opacity 0.4s ease;
 }
 
 *, *::before, *::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
+}
+
+html {
+  scrollbar-gutter: stable;
 }
 
 body {
@@ -33,13 +73,21 @@ body {
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
-h1, h2, h3, h4, h5, h6 {
+h1, h2 {
   font-family: var(--font-serif);
-  font-weight: normal;
-  line-height: 1.1;
+  font-weight: 400;
+  line-height: 1.02;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+}
+
+h3, h4, h5, h6 {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  line-height: 1.2;
   text-transform: uppercase;
 }
 
@@ -59,8 +107,102 @@ button {
   background: none;
 }
 
-/* Base utility for high-end look - strictly omitting backdrop-filters to save 60FPS */
+/* Base utility for scrolled header */
 .glass-panel {
-  background: rgba(17, 17, 17, 0.98); /* Highly opaque background replaces the blur effect */
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  background: var(--color-glass-bg);
+  border-bottom: 1px solid var(--color-border);
+}
+
+/* Business Card Stitched Leather-Strap Ribbon Motif */
+.stitched-ribbon {
+  position: relative;
+  background-color: var(--color-ribbon-bg);
+  color: var(--color-ribbon-text);
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.stitched-ribbon::before,
+.stitched-ribbon::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 0;
+  border-top: 1.5px dashed var(--color-stitch);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.stitched-ribbon::before {
+  top: 6px;
+}
+
+.stitched-ribbon::after {
+  bottom: 6px;
+}
+
+/* Architectural Contact / Action Tag (Sharp 2px corners) */
+.card-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  background-color: var(--color-pill-bg);
+  color: var(--color-pill-text);
+  border: 1px solid var(--color-border-strong);
+  padding: 0.6rem 1.15rem;
+  border-radius: 2px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  transition: var(--transition-smooth);
+}
+
+.card-pill:hover {
+  background-color: var(--color-red);
+  color: #FFFFFF;
+  border-color: var(--color-red);
+  transform: translateY(-2px);
+}
+
+/* --- 3D Page Flythrough Stage (Real DOM paused cleanly behind LOD stage) --- */
+.app-container {
+  position: relative;
+  min-height: 100vh;
+}
+
+.flythrough-stage {
+  position: relative;
+  z-index: 1;
+  transition: opacity 0.16s ease;
+}
+
+.flythrough-stage.is-flythrough {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+body.is-flythrough-dragging {
+  user-select: none;
+  cursor: grabbing;
+}
+
+body.is-modal-open {
+  overflow: hidden;
+}
+
+body.is-modal-open .navbar,
+body.is-modal-open .scroll-companion {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+/* Strip costly compositing blurs & SVG/filter repaints on potato hardware */
+[data-perf='lite'] *,
+[data-perf='lite'] *::before,
+[data-perf='lite'] *::after {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
 }

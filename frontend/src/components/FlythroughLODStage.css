@@ -1,0 +1,617 @@
+.flythrough-lod-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 800;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s ease, visibility 0.2s ease;
+  overflow: hidden;
+  contain: layout style;
+  background-color: #050505;
+}
+
+.flythrough-lod-stage.is-active {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Spatial Telemetry & Starry Coordinate Backdrop */
+.flythrough-lod-backdrop {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 14%, rgba(245, 197, 24, 0.16) 0%, #070707 52%, #030303 100%);
+}
+
+.flythrough-lod-glow {
+  position: absolute;
+  left: 50%;
+  top: -4%;
+  width: 78vw;
+  height: 260px;
+  transform: translateX(-50%);
+  background: radial-gradient(
+    ellipse at center,
+    rgba(245, 197, 24, 0.24) 0%,
+    rgba(185, 18, 18, 0.14) 45%,
+    transparent 74%
+  );
+}
+
+.flythrough-grid-floor {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px);
+  background-size: 46px 46px;
+  opacity: 0.22;
+}
+
+.flythrough-reticle {
+  position: absolute;
+  width: min(26vw, 340px);
+  height: min(26vw, 340px);
+  border-radius: 50%;
+  border: 1px dashed rgba(245, 197, 24, 0.22);
+  top: 22%;
+}
+
+.flythrough-reticle::before {
+  content: '';
+  position: absolute;
+  inset: 28%;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.reticle-left {
+  left: -6%;
+}
+
+.reticle-right {
+  right: -4%;
+  top: 44%;
+}
+
+.flythrough-coord {
+  position: absolute;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  color: rgba(245, 197, 24, 0.58);
+}
+
+.coord-tl {
+  top: 1.5rem;
+  left: 2.2rem;
+}
+
+.coord-tr {
+  top: 1.5rem;
+  right: 2.2rem;
+}
+
+/* Floating Left Chapter Navigation Rail */
+.flythrough-side-nav {
+  position: absolute;
+  left: 2.2rem;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  gap: 0.48rem;
+  padding: 0.85rem 1rem;
+  border-left: 1px solid rgba(245, 197, 24, 0.3);
+  background: rgba(10, 10, 10, 0.92);
+}
+
+.fly-nav-label {
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.22em;
+  color: rgba(255, 255, 255, 0.45);
+  margin-bottom: 0.25rem;
+}
+
+.fly-nav-row {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  color: rgba(255, 255, 255, 0.42);
+  transition: color 0.15s ease;
+}
+
+.fly-nav-row.is-current {
+  color: var(--color-mustard);
+  font-weight: 600;
+}
+
+.fly-nav-code {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  color: var(--color-red);
+}
+
+/* 3D Perspective Ramp Viewport */
+.flythrough-lod-viewport {
+  position: absolute;
+  inset: 0;
+  perspective: 880px;
+  perspective-origin: 50% 42%;
+  transform-style: preserve-3d;
+}
+
+.flythrough-lod-curve-space {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+}
+
+/* Continuous Seam-to-Seam Slabs flattened into single cached GPU textures along the perspective curve */
+.lod-slab {
+  position: absolute;
+  left: 50%;
+  top: 56%;
+  width: min(72vw, 900px);
+  height: 440px;
+  padding: 2rem 2.25rem;
+  border-top: 1px solid rgba(245, 197, 24, 0.35);
+  border-left: 1px solid rgba(255, 255, 255, 0.14);
+  border-right: 1px solid rgba(255, 255, 255, 0.14);
+  background: linear-gradient(180deg, #161512 0%, #0d0c0b 100%);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+  contain: strict;
+  transform-style: flat;
+  transform-origin: 50% 50%;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.flythrough-lod-stage.is-active .lod-slab {
+  will-change: transform, opacity;
+}
+
+/* Contrasting Section Band Colors (mirroring Shopify Editions vivid bands) */
+.lod-slab--bento {
+  background: linear-gradient(180deg, #171511 0%, #0e0d0a 100%);
+}
+
+.lod-slab--split {
+  background: linear-gradient(180deg, #3c0a0d 0%, #240608 100%);
+  border-top-color: rgba(245, 197, 24, 0.5);
+}
+
+.lod-slab--geometry {
+  background: linear-gradient(180deg, #0d131f 0%, #090c14 100%);
+}
+
+.lod-slab--marquee {
+  background: linear-gradient(180deg, #ece6d8 0%, #dcd3be 100%);
+  color: #111111;
+  border-top-color: #111111;
+}
+
+.lod-slab--marquee .lod-title {
+  color: #111111;
+}
+
+.lod-slab--marquee .lod-kicker {
+  color: #4a453c;
+}
+
+.lod-slab--reviews {
+  background: linear-gradient(180deg, #271e09 0%, #151005 100%);
+}
+
+.lod-slab--footer,
+.lod-slab--tunnel {
+  background: linear-gradient(180deg, #0b0b0b 0%, #060606 100%);
+}
+
+/* Crisp architectural elevation styling without nested preserve-3d layer trees */
+.lod-z-mid,
+.lod-z-high,
+.lod-z-pop {
+  border-color: rgba(245, 197, 24, 0.28);
+}
+
+/* Slab Header */
+.lod-slab-head {
+  display: flex;
+  align-items: baseline;
+  gap: 0.85rem;
+  flex-wrap: wrap;
+}
+
+.lod-code {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--color-mustard);
+  letter-spacing: 0.14em;
+}
+
+.lod-slab--marquee .lod-code {
+  color: var(--color-red);
+}
+
+.lod-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.lod-title {
+  margin-left: auto;
+  font-family: var(--font-serif);
+  font-size: clamp(1.75rem, 3vw, 2.75rem);
+  font-weight: 300;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  color: var(--color-text);
+  line-height: 1;
+}
+
+/* Multi-Layer Scenes */
+.lod-scene {
+  flex: 1;
+  display: flex;
+  align-items: stretch;
+}
+
+.lod-panel {
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(14, 14, 14, 0.94);
+  padding: 1.35rem 1.45rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.55rem;
+}
+
+.lod-panel strong {
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--color-text);
+}
+
+.lod-mini-tag {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-mustard);
+}
+
+.lod-mini-sub {
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
+
+.lod-photo-frame {
+  position: relative;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid rgba(245, 197, 24, 0.42);
+  background: #0a0a0a;
+  height: 255px;
+}
+
+.lod-photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.lod-float-badge {
+  position: absolute;
+  left: 0.75rem;
+  bottom: 0.75rem;
+  padding: 0.35rem 0.65rem;
+  background: rgba(11, 11, 11, 0.9);
+  border: 1px solid rgba(245, 197, 24, 0.45);
+  color: var(--color-mustard);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.lod-cta-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.55rem 1rem;
+  border-radius: 2px;
+  background-color: var(--color-mustard);
+  color: var(--color-black);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.lod-cta-chip.dark {
+  background-color: #151515;
+  color: var(--color-mustard);
+  border: 1px solid var(--color-border-strong);
+}
+
+.lod-bento {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1.15fr 1.15fr 0.8fr;
+  gap: 1.1rem;
+}
+
+.lod-panel-right {
+  justify-content: space-between;
+}
+
+.lod-split {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 1.25rem;
+}
+
+.lod-feature-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.45rem;
+}
+
+.lod-feature-chips span {
+  padding: 0.28rem 0.65rem;
+  border-radius: 2px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.06);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  color: var(--color-text);
+  text-transform: uppercase;
+}
+
+.lod-geometry {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 0.95fr 1.25fr;
+  gap: 1.25rem;
+}
+
+.lod-particle-orbit {
+  border-radius: 6px;
+  border: 1px dashed rgba(245, 197, 24, 0.35);
+  background: radial-gradient(circle, rgba(245, 197, 24, 0.2) 0%, rgba(11, 11, 11, 0.82) 72%);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 240px;
+}
+
+.orbit-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 2px dotted rgba(245, 197, 24, 0.7);
+}
+
+.orbit-ring.outer { width: 150px; height: 150px; }
+.orbit-ring.inner { width: 92px; height: 92px; border-color: rgba(185, 18, 18, 0.75); }
+
+.orbit-core {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background-color: var(--color-mustard);
+  box-shadow: 0 0 26px rgba(245, 197, 24, 0.8);
+}
+
+.lod-marquee {
+  width: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.lod-marquee-strip {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+}
+
+.lod-mini-thumb,
+.lod-grid-card {
+  height: 230px;
+  border-radius: 5px;
+  overflow: hidden;
+  border: 2px solid #0b0b0b;
+  background: #0b0b0b;
+}
+
+.lod-mini-thumb img,
+.lod-grid-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.lod-tunnel {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 0.85fr 1.3fr;
+  gap: 1.25rem;
+  align-items: center;
+}
+
+.lod-tunnel-rings {
+  position: relative;
+  height: 235px;
+  border-radius: 6px;
+  border: 1px solid rgba(245, 197, 24, 0.25);
+  background: radial-gradient(circle, rgba(245, 197, 24, 0.16), #090909 75%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.t-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid rgba(245, 197, 24, 0.5);
+}
+
+.t-ring.t1 { width: 165px; height: 165px; }
+.t-ring.t2 { width: 105px; height: 105px; border-color: rgba(185, 18, 18, 0.7); }
+.t-ring.t3 { width: 52px; height: 52px; }
+
+.lod-tunnel-thumbs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.85rem;
+  height: 225px;
+}
+
+.lod-tunnel-thumbs img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 5px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.lod-filters {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.4rem;
+}
+
+.lod-tabs {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.lod-tabs span {
+  padding: 0.55rem 1.05rem;
+  border: 1px solid var(--color-border-strong);
+  background: #141414;
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.lod-tabs span.active {
+  color: var(--color-mustard);
+  border-color: var(--color-mustard);
+}
+
+.lod-swatches {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  padding: 0.85rem 1.45rem;
+  border-radius: 9999px;
+  background: rgba(15, 15, 15, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  align-self: center;
+}
+
+.lod-swatch {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.lod-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.9rem;
+}
+
+.lod-reviews {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.lod-footer {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+
+.lod-footer-pills {
+  display: flex;
+  gap: 0.8rem;
+}
+
+@media (max-width: 1024px) {
+  .flythrough-side-nav {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .lod-slab {
+    width: 92vw;
+    height: 310px;
+    padding: 1.25rem;
+    gap: 1rem;
+  }
+
+  .lod-bento {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .lod-panel-right,
+  .lod-kicker,
+  .flythrough-reticle {
+    display: none;
+  }
+
+  .lod-split,
+  .lod-geometry,
+  .lod-tunnel {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .lod-photo-frame,
+  .lod-mini-thumb,
+  .lod-grid-card,
+  .lod-tunnel-rings,
+  .lod-particle-orbit,
+  .lod-tunnel-thumbs {
+    height: 165px;
+    min-height: 165px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lod-slab {
+    transform: translate3d(-50%, -50%, 0) !important;
+  }
+}

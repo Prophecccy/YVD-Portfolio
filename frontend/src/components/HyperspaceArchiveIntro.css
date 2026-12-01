@@ -1,0 +1,211 @@
+.hyperspace-runway {
+  position: relative;
+  width: 100%;
+  height: 235vh;
+  background-color: var(--color-bg);
+}
+
+.hyperspace-sticky {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #0B0B0B;
+}
+
+.hyperspace-topbar {
+  position: absolute;
+  top: 6rem;
+  left: 5vw;
+  z-index: 30;
+}
+
+.hyperspace-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 10px 20px;
+  font-size: 0.8rem;
+  border: 1px solid var(--color-border-strong);
+  background-color: rgba(11, 11, 11, 0.82);
+  backdrop-filter: blur(8px);
+}
+
+.hyperspace-canvas-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+}
+
+.hyperspace-fallback-bg {
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at 50% 50%, rgba(245, 197, 24, 0.14) 0%, #0B0B0B 62%);
+}
+
+/* Central vanishing point emblem holding the crisp YVD logo */
+.hyperspace-core-emblem {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 12;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hyperspace-core-halo {
+  position: absolute;
+  width: clamp(140px, 22vw, 240px);
+  height: clamp(140px, 22vw, 240px);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(245, 197, 24, 0.22) 0%,
+    rgba(11, 11, 11, 0.92) 44%,
+    rgba(11, 11, 11, 0) 76%
+  );
+}
+
+.hyperspace-core-ring {
+  position: relative;
+  width: clamp(74px, 10vw, 112px);
+  height: clamp(74px, 10vw, 112px);
+  border-radius: 50%;
+  background-color: #0B0B0B;
+  border: 1px solid rgba(245, 197, 24, 0.45);
+  box-shadow:
+    0 0 32px rgba(245, 197, 24, 0.22),
+    inset 0 0 18px rgba(245, 197, 24, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+}
+
+.hyperspace-core-logo {
+  width: 68%;
+  height: auto;
+  display: block;
+  object-fit: contain;
+  filter: drop-shadow(0 0 10px rgba(245, 197, 24, 0.35));
+}
+
+/* Compact Bottom Bar keeping the center tunnel vanishing bore unobstructed */
+.hyperspace-bottom-bar {
+  position: absolute;
+  bottom: 1.5rem;
+  left: 5vw;
+  right: 5vw;
+  z-index: 25;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 1rem 1.5rem;
+  background: rgba(11, 11, 11, 0.84);
+  border: 1px solid rgba(245, 197, 24, 0.22);
+  backdrop-filter: blur(12px);
+}
+
+.hyperspace-bottom-title {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.hyperspace-bottom-title .tech-badge {
+  align-self: flex-start;
+  margin-bottom: 0.1rem;
+}
+
+.hyperspace-bottom-title h1 {
+  font-family: var(--font-serif);
+  font-size: clamp(1.5rem, 2.8vw, 2.5rem);
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  line-height: 1.04;
+  color: var(--color-text);
+  margin: 0;
+}
+
+.hyperspace-bottom-title p {
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+  font-weight: 300;
+  margin: 0;
+}
+
+.hyperspace-skip-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.72rem 1.4rem;
+  border-radius: 2px;
+  background-color: var(--color-mustard);
+  color: var(--color-black);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: var(--transition-smooth);
+}
+
+.hyperspace-skip-btn:hover {
+  background-color: var(--color-red);
+  color: #FFFFFF;
+}
+
+.hyperspace-reduced {
+  width: 100%;
+  padding: 120px 5vw 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+@media (max-width: 768px) {
+  .hyperspace-runway {
+    height: 190vh;
+  }
+
+  .hyperspace-topbar {
+    top: 5.25rem;
+    left: 1.25rem;
+  }
+
+  .hyperspace-core-ring {
+    width: 68px;
+    height: 68px;
+    padding: 10px;
+  }
+
+  .hyperspace-bottom-bar {
+    left: 1rem;
+    right: 1rem;
+    bottom: 1rem;
+    padding: 0.9rem 1rem;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+
+  .hyperspace-bottom-title p {
+    font-size: 0.78rem;
+  }
+
+  .hyperspace-skip-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}

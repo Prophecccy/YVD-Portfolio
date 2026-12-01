@@ -11,19 +11,27 @@ const Navbar = () => {
 
   useEffect(() => {
     const handleScroll = () => {
+      if (location.pathname === '/library') {
+        const catalogEl = document.getElementById('archive-catalog');
+        if (catalogEl) {
+          setScrolled(catalogEl.getBoundingClientRect().top <= 80);
+          return;
+        }
+      }
       setScrolled(window.scrollY > 50);
     };
-    window.addEventListener('scroll', handleScroll);
+
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+  }, [location.pathname]);
 
   const handleHashNav = (e: React.MouseEvent<HTMLAnchorElement>, hash: string) => {
     e.preventDefault();
     setMenuOpen(false);
-    
+
     if (location.pathname !== '/') {
       navigate('/');
-      // Delay slightly to let the home page mount before scrolling
       setTimeout(() => {
         const element = document.querySelector(hash);
         if (element) {
@@ -47,7 +55,7 @@ const Navbar = () => {
               <span className="menu-text">MENU</span>
             </button>
           </div>
-          
+
           <div className="nav-center">
             <Link to="/" className="logo-link">
               <img src="/logo.png" alt="YVD Logo" className={`logo-img ${scrolled ? 'scaled' : ''}`} />
@@ -63,7 +71,7 @@ const Navbar = () => {
       {/* Full Screen Overlay Menu */}
       <AnimatePresence>
         {menuOpen && (
-          <motion.div 
+          <motion.div
             className="menu-overlay"
             initial={{ opacity: 0, y: '-100%' }}
             animate={{ opacity: 1, y: 0 }}
@@ -79,10 +87,10 @@ const Navbar = () => {
               <Link to="/" onClick={() => setMenuOpen(false)}>Home</Link>
               <a href="#bespoke" onClick={(e) => handleHashNav(e, '#bespoke')}>Bespoke</a>
               <a href="#portfolio" onClick={(e) => handleHashNav(e, '#portfolio')}>Portfolio</a>
-              <Link to="/library" onClick={() => setMenuOpen(false)} className="text-gold">Detailed Library</Link>
+              <Link to="/library" onClick={() => setMenuOpen(false)} className="menu-highlight">Detailed Library</Link>
             </div>
             <div className="menu-footer">
-              <p>Yadhu Associates &copy; {new Date().getFullYear()}</p>
+              <p>Yadhu Associates &bull; Custom Sofas &amp; Furniture &copy; {new Date().getFullYear()}</p>
             </div>
           </motion.div>
         )}
@@ -92,4 +100,3 @@ const Navbar = () => {
 };
 
 export default Navbar;
-

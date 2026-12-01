@@ -1,15 +1,80 @@
 import { useState, useEffect, useRef } from 'react';
-import { motion, useScroll, useTransform } from 'framer-motion';
+import { motion } from 'framer-motion';
+import { Link } from 'react-router-dom';
+import { ArrowRight } from 'lucide-react';
 import Sofa3D from '../components/Sofa3D';
 import DualMarqueeGallery from '../components/DualMarqueeGallery';
+import LiquidCursorReveal from '../components/LiquidCursorReveal';
+import GoogleReviewsSection from '../components/GoogleReviewsSection';
+import { SOFA_CATALOG } from '../data/sofas';
+import { prefetchHyperspaceAtlas } from '../utils/deviceTier';
 import './Home.css';
+
+const HERO_TRANSITION = {
+  duration: 0.42,
+  ease: [0.16, 1, 0.3, 1] as const,
+};
+
+const FEATURED_SOFA = SOFA_CATALOG[0];
+const SECONDARY_SOFA = SOFA_CATALOG[1];
+const TERTIARY_SOFA = SOFA_CATALOG[4];
 
 const Home = () => {
   const [bespokeInView, setBespokeInView] = useState(false);
   const [showcaseInView, setShowcaseInView] = useState(false);
+  const [heroCurtainState, setHeroCurtainState] = useState<'closed' | 'opening' | 'done'>(() => {
+    if (typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return 'done';
+    }
+    return 'closed';
+  });
 
   const bespokeRef = useRef<HTMLDivElement>(null);
   const showcaseRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (heroCurtainState === 'done') return;
+
+    let raf1 = 0;
+    let raf2 = 0;
+    let holdTimer = 0;
+    let doneTimer = 0;
+    let opened = false;
+
+    const triggerOpen = () => {
+      if (opened) return;
+      opened = true;
+      raf1 = window.requestAnimationFrame(() => {
+        raf2 = window.requestAnimationFrame(() => {
+          setHeroCurtainState('opening');
+          doneTimer = window.setTimeout(() => {
+            setHeroCurtainState('done');
+          }, 1150);
+        });
+      });
+    };
+
+    const scheduleOpen = () => {
+      holdTimer = window.setTimeout(triggerOpen, 180);
+    };
+
+    // Keep curtain sealed until initial resources settle (or 850ms max so it never hangs)
+    const fallbackTimer = window.setTimeout(triggerOpen, 850);
+    if (document.readyState === 'complete') {
+      scheduleOpen();
+    } else {
+      window.addEventListener('load', scheduleOpen, { once: true });
+    }
+
+    return () => {
+      window.cancelAnimationFrame(raf1);
+      window.cancelAnimationFrame(raf2);
+      window.clearTimeout(holdTimer);
+      window.clearTimeout(doneTimer);
+      window.clearTimeout(fallbackTimer);
+      window.removeEventListener('load', scheduleOpen);
+    };
+  }, [heroCurtainState]);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -43,64 +108,150 @@ const Home = () => {
     };
   }, []);
 
-  const { scrollY } = useScroll();
-
-  // Hardware-accelerated smooth background parallax scroll
-  const bgScale = useTransform(scrollY, [0, 1000], [1.0, 1.12]);
-  const bgY = useTransform(scrollY, [0, 1000], [0, 80]);
-
   return (
     <div className="home-container">
-      {/* 1. Pristine Hero Section */}
-      <section className="hero" id="hero">
-        <div className="hero-bg" style={{ overflow: 'hidden' }}>
-          <motion.img 
-            src="/portfolio/sofa-1.jpg" 
-            alt="YVD Bespoke Sofa" 
-            style={{ y: bgY, scale: bgScale, willChange: 'transform' }}
-          />
-          <div className="hero-overlay"></div>
-        </div>
-
-        <div className="hero-content">
-          <motion.div
-            initial="hidden"
-            animate="visible"
-            variants={{
-              hidden: {},
-              visible: {
-                transition: {
-                  staggerChildren: 0.15
-                }
-              }
-            }}
+      {/* 1. Asymmetric 3-Column Bento Hero Section with GPU Split-Curtain Reveal */}
+      <section className="hero" id="hero" aria-label="YVD Bespoke Sofas Hero">
+        {/* Two GPU-composited sliding shutters cleanly parting from the center slit */}
+        {heroCurtainState !== 'done' && (
+          <div
+            className={`hero-intro-backdrop ${heroCurtainState === 'opening' ? 'is-open' : ''}`}
+            aria-hidden="true"
           >
-            <motion.span 
-              className="tech-badge"
-              variants={{
-                hidden: { opacity: 0, y: 15 },
-                visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] } }
-              }}
+            <div className="hero-intro-curtain hero-intro-curtain-left">
+              <span className="hero-cover-meta hero-cover-tl">YADHU ASSOCIATES</span>
+              <span className="hero-cover-meta hero-cover-bl">100% BESPOKE</span>
+              <span className="hero-cover-word hero-word-left-top">We</span>
+              <span className="hero-cover-word hero-word-left-bottom">Bespoke</span>
+            </div>
+            <div className="hero-intro-curtain hero-intro-curtain-right">
+              <span className="hero-cover-meta hero-cover-tr">EST. BANGALORE</span>
+              <span className="hero-cover-meta hero-cover-br">SIGNATURE ARCHITECTURE</span>
+              <span className="hero-cover-word hero-word-right-top">Craft</span>
+              <span className="hero-cover-word hero-word-right-bottom">Seating</span>
+            </div>
+          </div>
+        )}
+
+        <div className="hero-portal-clip">
+          <div className="hero-bento">
+          {/* Left Column: Title + Subhead + Secondary Detail Media */}
+          <motion.div
+            className="hero-cell hero-cell-headline"
+            initial={{ y: 12 }}
+            animate={{ y: 0 }}
+            transition={HERO_TRANSITION}
+          >
+            <span className="tech-badge">
+              Yadhu Associates &bull; Custom Sofas
+            </span>
+            <h1>
+              Built to your room. <br />
+              <span className="glow-text">Never off a rack.</span>
+            </h1>
+            <p className="hero-subhead">
+              Commission bespoke sectionals, chaises, and lounge seating shaped to your exact measurements, frame depth, and upholstery.
+            </p>
+          </motion.div>
+
+          <motion.div
+            className="hero-cell hero-cell-media"
+            initial={{ y: 14, opacity: 0.85 }}
+            animate={{ y: 0, opacity: 1 }}
+            transition={{ ...HERO_TRANSITION, delay: 0.045 }}
+          >
+            <div className="hero-thumb-wrap">
+              <img
+                src={SECONDARY_SOFA.src}
+                alt={SECONDARY_SOFA.name}
+                loading="eager"
+                decoding="async"
+                width={640}
+                height={420}
+              />
+            </div>
+          </motion.div>
+
+          {/* Center Column: Tall Focal Product Image */}
+          <motion.figure
+            className="hero-cell hero-cell-focal"
+            initial={{ y: 10 }}
+            animate={{ y: 0 }}
+            transition={{ ...HERO_TRANSITION, delay: 0.045 }}
+          >
+            <img
+              src={FEATURED_SOFA.src}
+              alt={`${FEATURED_SOFA.name} — bespoke modular sectional`}
+              fetchPriority="high"
+              loading="eager"
+              decoding="sync"
+              width={900}
+              height={1100}
+            />
+          </motion.figure>
+
+          {/* Right Column: Showcase Sofa + Supporting Copy + Single Primary CTA */}
+          <motion.figure
+            className="hero-cell hero-cell-spec"
+            initial={{ y: 14, opacity: 0.85 }}
+            animate={{ y: 0, opacity: 1 }}
+            transition={{ ...HERO_TRANSITION, delay: 0.09 }}
+          >
+            <img
+              src={TERTIARY_SOFA.src}
+              alt={TERTIARY_SOFA.name}
+              loading="eager"
+              decoding="async"
+              width={640}
+              height={420}
+            />
+          </motion.figure>
+
+          <motion.div
+            className="hero-cell hero-cell-note"
+            initial={{ y: 14, opacity: 0.85 }}
+            animate={{ y: 0, opacity: 1 }}
+            transition={{ ...HERO_TRANSITION, delay: 0.12 }}
+          >
+            <span className="hero-meta-label">Tailored Fit</span>
+            <p className="hero-note-text">
+              Start from any silhouette in the archive and adjust width, seat depth, and fabric to fit your floor plan.
+            </p>
+          </motion.div>
+
+          <motion.div
+            className="hero-cell hero-cell-cta"
+            initial={{ y: 12, opacity: 0.9 }}
+            animate={{ y: 0, opacity: 1 }}
+            transition={{ ...HERO_TRANSITION, delay: 0.14 }}
+          >
+            <LiquidCursorReveal
+              className="hero-cta-reveal-stage"
+              revealSrc="/portfolio/hero-collage-atlas.webp"
+              blobScale={0.9}
             >
-              The Architectural Series
-            </motion.span>
-            <br />
-            <motion.h1 
-              variants={{
-                hidden: { opacity: 0, y: 35 },
-                visible: { opacity: 1, y: 0, transition: { duration: 1.2, ease: [0.16, 1, 0.3, 1] } }
-              }}
-            >
-              CRAFTED FOR <br/> <span className="glow-text">YOUR VISION.</span>
-            </motion.h1>
+              <Link
+                to="/library"
+                className="btn-primary hero-primary-cta"
+                onPointerEnter={prefetchHyperspaceAtlas}
+                onFocus={prefetchHyperspaceAtlas}
+              >
+                <span className="hero-cta-surface" aria-hidden="true" />
+                <span className="hero-cta-label">Explore the Library</span>
+                <span className="hero-cta-arrow-wrap" aria-hidden="true">
+                  <ArrowRight size={17} />
+                </span>
+              </Link>
+            </LiquidCursorReveal>
           </motion.div>
         </div>
 
-        {/* Brutalist Marquee Divider securely pinned to bottom */}
+        {/* Architectural Marquee Divider pinned to bottom */}
         <div className="tech-marquee-container">
           <div className="tech-marquee">
-            <span>• YADHU ASSOCIATES • BESPOKE INTERIORS • SIGNATURE CRAFTSMANSHIP • 100% CUSTOMIZED • YADHU ASSOCIATES • BESPOKE INTERIORS • SIGNATURE CRAFTSMANSHIP • 100% CUSTOMIZED • </span>
+            <span>• YADHU ASSOCIATES • CUSTOM SOFAS &amp; FURNITURE • SIGNATURE CRAFTSMANSHIP • 100% BESPOKE • YADHU ASSOCIATES • CUSTOM SOFAS &amp; FURNITURE • SIGNATURE CRAFTSMANSHIP • 100% BESPOKE • </span>
           </div>
+        </div>
         </div>
       </section>
 
@@ -112,10 +263,11 @@ const Home = () => {
             className={`bespoke-image-wrapper ${bespokeInView ? 'is-visible' : ''}`}
           >
             <div className="bespoke-curtain" />
-            <img 
-              src="/portfolio/sofa-2.jpg" 
-              alt="Bespoke Craftsmanship" 
-              className="bespoke-image" 
+            <LiquidCursorReveal
+              topSrc="/portfolio/bespoke-top.webp"
+              topAlt="Ochre & Royal Blue Bespoke Sofa"
+              revealSrc="/portfolio/bespoke-reveal.webp"
+              hintLabel="Stir cursor to reveal finish"
             />
           </div>
 
@@ -198,16 +350,6 @@ const Home = () => {
                   </motion.li>
                 ))}
               </motion.ul>
-              
-              <motion.button 
-                className="btn-secondary"
-                variants={{
-                  hidden: { opacity: 0, y: 20 },
-                  visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] } }
-                }}
-              >
-                Explore Materials
-              </motion.button>
             </motion.div>
           </div>
         </div>
@@ -266,6 +408,9 @@ const Home = () => {
 
       {/* 4. Dual-Row Infinite Portfolio */}
       <DualMarqueeGallery />
+
+      {/* 5. Google 5-Star Client Reviews */}
+      <GoogleReviewsSection />
 
     </div>
   );

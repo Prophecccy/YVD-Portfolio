@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react';
 import { motion } from 'framer-motion';
+import { isLowPowerDevice } from '../utils/deviceTier';
 
 interface MagneticButtonProps {
   children: React.ReactNode;
@@ -11,23 +12,24 @@ const MagneticButton = ({ children, className = '', onClick }: MagneticButtonPro
   const ref = useRef<HTMLButtonElement>(null);
   const [position, setPosition] = useState({ x: 0, y: 0 });
 
-  const handleMouse = (e: React.MouseEvent<HTMLButtonElement>) => {
+  const handleMouse = (e: React.PointerEvent<HTMLButtonElement>) => {
+    if (e.pointerType !== 'mouse' || isLowPowerDevice() || !ref.current) return;
     const { clientX, clientY } = e;
-    const { height, width, left, top } = ref.current!.getBoundingClientRect();
+    const { height, width, left, top } = ref.current.getBoundingClientRect();
     const middleX = clientX - (left + width / 2);
     const middleY = clientY - (top + height / 2);
     setPosition({ x: middleX * 0.3, y: middleY * 0.3 }); // 0.3 controls the magnet strength
   };
 
   const reset = () => {
-    setPosition({ x: 0, y: 0 });
+    setPosition((prev) => (prev.x === 0 && prev.y === 0 ? prev : { x: 0, y: 0 }));
   };
 
   return (
     <motion.button
       ref={ref}
-      onMouseMove={handleMouse}
-      onMouseLeave={reset}
+      onPointerMove={handleMouse}
+      onPointerLeave={reset}
       animate={{ x: position.x, y: position.y }}
       transition={{ type: "spring", stiffness: 150, damping: 15, mass: 0.1 }}
       className={`magnetic-btn ${className}`}
