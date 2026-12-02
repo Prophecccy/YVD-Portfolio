@@ -27,7 +27,7 @@ export const HOME_SEO: RouteSeoConfig = {
   canonicalUrl: `${SITE_URL}/`,
   title: 'Yadhu Associates | Custom Sofas, Sectionals & Sofa Repair in Bangalore',
   description:
-    'Bespoke sofa manufacturer & sofa reupholstery workshop in HAL 3rd Stage, Bangalore. Commission custom L-shaped sectionals, sofa-cum-beds, recliners & expert sofa repair (4.7★ across 49 Google reviews).',
+    'Custom sofa maker & sofa reupholstery shop in HAL 3rd Stage, Bangalore. Order custom L-shaped sectionals, sofa-cum-beds, recliners & sofa repair (4.7★ across 49 Google reviews).',
   keywords:
     'custom sofa Bangalore, bespoke sofa maker Bangalore, sofa repair Bangalore, sofa reupholstery HAL Bangalore, L shaped sofa Bangalore, custom sectional sofa Bengaluru, sofa cushion replacement Bangalore, Yadhu Associates',
   ogImage: `${SITE_URL}/portfolio/sofa-1.jpg`,
@@ -40,7 +40,7 @@ export const LIBRARY_SEO: RouteSeoConfig = {
   canonicalUrl: `${SITE_URL}/library`,
   title: 'Custom Sofa Catalog & Archive | Yadhu Associates Bangalore',
   description:
-    'Explore Yadhu Associates’ bespoke sofa archive in Bangalore: L-shaped sectionals, grand sofas, pull-out sofa beds, loveseats, wingback chairs & cinema recliners customizable in 500+ fabrics.',
+    'Browse Yadhu Associates’ sofa archive in Bangalore: L-shaped sectionals, grand sofas, pull-out sofa beds, loveseats, wingback chairs & cinema recliners made in 500+ fabrics.',
   keywords:
     'sofa catalog Bangalore, L shaped sectional designs, custom sofa archive, cinema recliner Bangalore, loveseat sofa designs, Yadhu Associates library',
   ogImage: `${SITE_URL}/portfolio/sofa-28.jpg`,

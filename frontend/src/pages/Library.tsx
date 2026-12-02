@@ -235,7 +235,7 @@ const Library = () => {
           <h1>Bespoke Sofa Archive</h1>
           <div className="separator" />
           <p>
-            Every L-shaped sectional, grand sofa, sofa-cum-bed, loveseat, and accent chair can be custom-built to your room dimensions and upholstered in 500+ fabrics or Italian leathers at our HAL 3rd Stage, Bangalore workshop.
+            Every L-shaped sectional, grand sofa, sofa-cum-bed, loveseat, and accent chair can be built to your room measurements and upholstered in 500+ fabrics or Italian leathers at our HAL 3rd Stage, Bangalore shop.
           </p>
         </header>
 

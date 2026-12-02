@@ -217,7 +217,7 @@ function renderHomeSnapshot({
         </section>
         <section>
           <h2>Endless Options. Uncompromising Quality.</h2>
-          <p>Every Yadhu Associates piece is crafted at our HAL 3rd Stage workshop in Bangalore, whether building a new custom sectional from scratch or restoring your existing sofa with fresh foam and upholstery. Choose from over 500 curated fabrics, Italian leathers, and hardwood frames.</p>
+          <p>Every Yadhu Associates piece is built in our HAL 3rd Stage shop in Bangalore, whether we are making a new custom sectional from scratch or reupholstering your old sofa with fresh foam and fabric. Pick from over 500 fabric and Italian leather books on solid hardwood frames.</p>
           <ul>
             <li>Signature Hand-Stitching</li>
             <li>Ergonomic Memory Foam</li>
@@ -281,7 +281,7 @@ function renderLibrarySnapshot({ seo, sofas }) {
       </header>
       <main>
         <h1>Bespoke Sofa Archive</h1>
-        <p>Every L-shaped sectional, grand sofa, sofa-cum-bed, loveseat, and accent chair can be custom-built to your room dimensions and upholstered in 500+ fabrics or Italian leathers at our HAL 3rd Stage, Bangalore workshop.</p>
+        <p>Every L-shaped sectional, grand sofa, sofa-cum-bed, loveseat, and accent chair can be built to your room measurements and upholstered in 500+ fabrics or Italian leathers at our HAL 3rd Stage, Bangalore shop.</p>
         <section>${itemsHtml}</section>
       </main>
       ${renderSharedFooterHtml(seo)}
