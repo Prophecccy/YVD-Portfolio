@@ -119,7 +119,18 @@ function renderSharedFooterHtml(seo) {
 const SEO_SNAPSHOT_STYLE =
   'position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;';
 
-function renderHomeSnapshot({ seo, services, areas, faqs, sofas, reviews }) {
+function renderHomeSnapshot({
+  seo,
+  services,
+  areas,
+  faqs,
+  sofas,
+  reviews,
+  categoryLinks,
+  comparisonRows,
+  processSteps,
+  reupholsterySnippet,
+}) {
   const servicesHtml = services
     .map(
       (s) => `
@@ -128,6 +139,31 @@ function renderHomeSnapshot({ seo, services, areas, faqs, sofas, reviews }) {
           <p>${escapeHtml(s.summary)}</p>
           <ul>${s.highlights.map((h) => `<li>${escapeHtml(h)}</li>`).join('')}</ul>
         </article>`
+    )
+    .join('');
+
+  const categoryLinksHtml = categoryLinks
+    .map(
+      (c) => `
+        <li><a href="${escapeHtml(c.href)}">${escapeHtml(c.label)}</a> — ${escapeHtml(c.description)}</li>`
+    )
+    .join('');
+
+  const comparisonHtml = comparisonRows
+    .map(
+      (row) => `
+        <tr>
+          <th scope="row">${escapeHtml(row.feature)}</th>
+          <td>${escapeHtml(row.yadhu)}</td>
+          <td>${escapeHtml(row.showroom)}</td>
+        </tr>`
+    )
+    .join('');
+
+  const processHtml = processSteps
+    .map(
+      (p) => `
+        <li><strong>${escapeHtml(p.title)}:</strong> ${escapeHtml(p.detail)}</li>`
     )
     .join('');
 
@@ -192,6 +228,18 @@ function renderHomeSnapshot({ seo, services, areas, faqs, sofas, reviews }) {
         <section id="services">
           <h2>Custom Sofas &amp; Sofa Restoration in Bangalore</h2>
           ${servicesHtml}
+          <h3>Explore Made-to-Order Silhouettes</h3>
+          <ul>${categoryLinksHtml}</ul>
+          <h3>${escapeHtml(reupholsterySnippet.question)}</h3>
+          <p>${escapeHtml(reupholsterySnippet.answer)}</p>
+          <table>
+            <thead>
+              <tr><th scope="col">Criteria</th><th scope="col">Yadhu Associates</th><th scope="col">Off-the-Rack Showroom</th></tr>
+            </thead>
+            <tbody>${comparisonHtml}</tbody>
+          </table>
+          <h3>How to Commission a Custom Sofa or Repair in Bangalore</h3>
+          <ol>${processHtml}</ol>
           <p>Areas served in Bangalore: ${escapeHtml(areas.join(', '))}</p>
         </section>
         <section id="portfolio">
@@ -240,13 +288,31 @@ function renderLibrarySnapshot({ seo, sofas }) {
     </div>`;
 }
 
-function buildLlmsFullText({ seo, services, areas, faqs, sofas, reviews }) {
+function buildLlmsFullText({
+  seo,
+  services,
+  areas,
+  faqs,
+  sofas,
+  reviews,
+  comparisonRows,
+  processSteps,
+  reupholsterySnippet,
+}) {
   const serviceLines = services
     .map(
       (s) =>
         `### ${s.title}\n${s.summary}\n${s.highlights.map((h) => `- ${h}`).join('\n')}`
     )
     .join('\n\n');
+
+  const comparisonLines = comparisonRows
+    .map((r) => `- **${r.feature}:** Yadhu Associates (${r.yadhu}) vs Showroom (${r.showroom})`)
+    .join('\n');
+
+  const processLines = processSteps
+    .map((p) => `${p.step}. **${p.title}:** ${p.detail}`)
+    .join('\n');
 
   const sofaLines = sofas
     .map(
@@ -280,6 +346,15 @@ ${areas.join(', ')}
 
 ## Services in Bangalore
 ${serviceLines}
+
+## ${reupholsterySnippet.question}
+${reupholsterySnippet.answer}
+
+### Custom / Reupholstered vs. Showroom Sofas
+${comparisonLines}
+
+### 4-Step Bangalore Workshop Process
+${processLines}
 
 ## Custom Sofa & Seating Catalog (${sofas.length} Designs)
 ${sofaLines}
@@ -323,6 +398,10 @@ async function run() {
       faqs: faqMod.FAQ_ITEMS,
       sofas: sofasMod.SOFA_CATALOG,
       reviews: reviewsMod.VERIFIED_GOOGLE_REVIEWS,
+      categoryLinks: faqMod.CATEGORY_QUICK_LINKS,
+      comparisonRows: faqMod.SOFA_COMPARISON_ROWS,
+      processSteps: faqMod.BESPOKE_PROCESS_STEPS,
+      reupholsterySnippet: faqMod.REUPHOLSTERY_VS_NEW_SNIPPET,
     });
 
     const librarySnapshot = renderLibrarySnapshot({
@@ -348,6 +427,9 @@ async function run() {
       faqs: faqMod.FAQ_ITEMS,
       sofas: sofasMod.SOFA_CATALOG,
       reviews: reviewsMod.VERIFIED_GOOGLE_REVIEWS,
+      comparisonRows: faqMod.SOFA_COMPARISON_ROWS,
+      processSteps: faqMod.BESPOKE_PROCESS_STEPS,
+      reupholsterySnippet: faqMod.REUPHOLSTERY_VS_NEW_SNIPPET,
     });
     fs.writeFileSync(path.join(publicDir, 'llms-full.txt'), llmsFull, 'utf8');
     fs.writeFileSync(path.join(distDir, 'llms-full.txt'), llmsFull, 'utf8');

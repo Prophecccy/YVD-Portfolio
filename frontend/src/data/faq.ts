@@ -16,6 +16,24 @@ export interface ServiceOffering {
   ctaType: 'internal' | 'external';
 }
 
+export interface ComparisonRow {
+  feature: string;
+  yadhu: string;
+  showroom: string;
+}
+
+export interface ProcessStep {
+  step: number;
+  title: string;
+  detail: string;
+}
+
+export interface CategoryQuickLink {
+  label: string;
+  href: string;
+  description: string;
+}
+
 export const BANGALORE_SERVICE_AREAS = [
   'HAL 3rd Stage',
   'Indiranagar',
@@ -30,6 +48,86 @@ export const BANGALORE_SERVICE_AREAS = [
   'Ulsoor',
   'Bengaluru',
 ] as const;
+
+export const CATEGORY_QUICK_LINKS: CategoryQuickLink[] = [
+  {
+    label: 'L-Shaped & Corner Sectionals',
+    href: '/library?category=sectional#archive-catalog',
+    description: 'Five-seat L-shapes, curved brass sectionals, and left/right chaise builds.',
+  },
+  {
+    label: 'Grand Sofas & Sofa-Cum-Beds',
+    href: '/library?category=sofa#archive-catalog',
+    description: 'Three-seat and four-seat straight sofas, fluted suites, and pull-out sleeper decks.',
+  },
+  {
+    label: 'Compact Two-Seat Loveseats',
+    href: '/library?category=loveseat#archive-catalog',
+    description: 'Timber-arm and velvet loveseats tailored for apartments and study corners.',
+  },
+  {
+    label: 'Cinema Recliners & Accent Chairs',
+    href: '/library?category=chair#archive-catalog',
+    description: 'Home theater motion recliners, wingbacks, and carved-leg tub chairs.',
+  },
+];
+
+export const REUPHOLSTERY_VS_NEW_SNIPPET = {
+  question: 'Should you reupholster an old sofa or buy a new one in Bangalore?',
+  answer:
+    'If your sofa has a solid hardwood frame, reupholstering and refilling cushions in Bangalore typically saves 40–60% compared to buying a comparable new sofa. You keep the proven frame while upgrading to fresh high-density foam, new stitching, and stain-resistant upholstery at our HAL 3rd Stage workshop.',
+};
+
+export const SOFA_COMPARISON_ROWS: ComparisonRow[] = [
+  {
+    feature: 'Dimensions & Fit',
+    yadhu: 'Built to your exact wall length, seat depth & chaise side',
+    showroom: 'Fixed factory sizes only',
+  },
+  {
+    feature: 'Frame & Cushioning',
+    yadhu: 'Seasoned hardwood frame + custom foam firmness',
+    showroom: 'Standardized foam & concealed mixed timber',
+  },
+  {
+    feature: 'Upholstery Selection',
+    yadhu: '500+ fabrics, velvets, suedes & Italian leathers',
+    showroom: 'Limited 3–5 showroom colorways',
+  },
+  {
+    feature: 'Repair & Reupholstery',
+    yadhu: 'Full restoration for custom & branded sofas (e.g. Godrej Interio)',
+    showroom: 'Replacement-only; no repair workshop',
+  },
+  {
+    feature: 'Build Transparency',
+    yadhu: 'Inspect frame, foam & stitching mid-build in HAL 3rd Stage',
+    showroom: 'Delivered sealed with no workshop visibility',
+  },
+];
+
+export const BESPOKE_PROCESS_STEPS: ProcessStep[] = [
+  {
+    step: 1,
+    title: 'Share Measurements or Sofa Photos',
+    detail: 'Send your room dimensions, reference silhouette, or photos of an existing sofa to +91 9341133441 on WhatsApp.',
+  },
+  {
+    step: 2,
+    title: 'Select Frame, Foam & Upholstery',
+    detail: 'Choose hardwood support, ergonomic foam density, and from 500+ fabrics, suedes, or Italian leathers at our HAL 3rd Stage workshop.',
+  },
+  {
+    step: 3,
+    title: 'Workshop Build or Restoration',
+    detail: 'Our craftsmen hand-stitch, reinforce, and upholster your piece in Bangalore—with optional mid-build inspection.',
+  },
+  {
+    step: 4,
+    title: 'Bangalore Delivery & Placement',
+    detail: 'Finished sofas are delivered and set up across HAL, Indiranagar, Koramangala, Whitefield, HSR Layout, and greater Bengaluru.',
+  },
+];
 
 export const BANGALORE_SERVICES: ServiceOffering[] = [
   {
@@ -87,6 +185,27 @@ export const FAQ_ITEMS: FaqItem[] = [
     question: 'How can I get a price estimate for a new custom sofa or sofa reupholstery?',
     answer:
       'Send your room measurements or photos of your existing sofa on WhatsApp (+91 9341133441) or call during workshop hours (Monday–Saturday, 9:00 AM – 7:00 PM). Share your preferred seating layout and upholstery type, and we will guide you on frame, foam, and material options with a transparent quote.',
+  },
+  {
+    id: 'pet-friendly-fabrics',
+    category: 'custom-sofas',
+    question: 'Which upholstery fabrics work best for pets, kids, and Bangalore humidity?',
+    answer:
+      'Tight-weave performance fabrics, stain-resistant micro-suedes, and heavy-GSM velvet blends hold up best against pet claws and everyday spills in Bangalore homes. At our HAL 3rd Stage workshop, you can compare weave tightness and rub-resistance across 500+ swatches before finalizing.',
+  },
+  {
+    id: 'ergonomic-tall-builds',
+    category: 'custom-sofas',
+    question: 'Can you customize sofa seat depth and frame strength for taller or heavier builds?',
+    answer:
+      'Yes. Unlike off-the-rack sofas with fixed shallow seats, we tailor seat depth, backrest angle, lumbar support, and high-resilience foam density to your height and weight—reinforcing the hardwood frame so the sofa stays supportive without premature sagging.',
+  },
+  {
+    id: 'recliner-branded-repair',
+    category: 'sofa-repair',
+    question: 'Can you repair branded sofas or sagging recliner mechanisms in HAL Bangalore?',
+    answer:
+      'Yes. We restore branded residential sofas (such as Godrej Interio) as well as single and multi-seat cinema recliners—rebuilding weakened wood joints, replacing flattened seat foam, and reupholstering worn leatherette or fabric panels.',
   },
   {
     id: 'workshop-visit',

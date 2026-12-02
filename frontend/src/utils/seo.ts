@@ -8,6 +8,8 @@ export const BRAND_GSTIN = '29AWIPC1094N1Z5';
 export const GOOGLE_MAPS_URL = 'https://maps.app.goo.gl/mnNTbzo2WU719QyQ7';
 export const GOOGLE_RATING_VALUE = '4.7';
 export const GOOGLE_REVIEW_COUNT = '49';
+export const CONTENT_DATE_PUBLISHED = '2026-05-01';
+export const CONTENT_DATE_MODIFIED = '2026-12-02';
 
 export interface RouteSeoConfig {
   path: string;

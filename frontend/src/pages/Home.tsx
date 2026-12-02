@@ -332,7 +332,15 @@ const Home = () => {
                   visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] } }
                 }}
               >
-                Every Yadhu Associates piece is crafted at our HAL 3rd Stage workshop in Bangalore—whether building a new custom sectional from scratch or restoring your existing sofa with fresh foam and upholstery. Choose from over 500 curated fabrics, Italian leathers, and hardwood frames.
+                Every Yadhu Associates piece is crafted at our HAL 3rd Stage workshop in Bangalore—whether building a new{' '}
+                <Link to="/library?category=sectional#archive-catalog" className="gold-link">
+                  custom L-shaped sectional
+                </Link>{' '}
+                or{' '}
+                <Link to="/library?category=chair#archive-catalog" className="gold-link">
+                  recliner &amp; accent chair
+                </Link>{' '}
+                from scratch, or restoring your existing sofa with fresh foam and upholstery. Choose from over 500 curated fabrics, Italian leathers, and hardwood frames.
               </motion.p>
               
               <motion.ul 

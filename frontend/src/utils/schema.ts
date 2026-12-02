@@ -10,6 +10,8 @@ import {
   GOOGLE_MAPS_URL,
   GOOGLE_RATING_VALUE,
   GOOGLE_REVIEW_COUNT,
+  CONTENT_DATE_PUBLISHED,
+  CONTENT_DATE_MODIFIED,
 } from './seo';
 
 const BUSINESS_ID = `${SITE_URL}/#business`;
@@ -138,6 +140,8 @@ export function buildHomeJsonLd() {
         '@id': `${SITE_URL}/#webpage`,
         url: `${SITE_URL}/`,
         name: 'Yadhu Associates | Custom Sofas, Sectionals & Sofa Repair in Bangalore',
+        datePublished: CONTENT_DATE_PUBLISHED,
+        dateModified: CONTENT_DATE_MODIFIED,
         isPartOf: { '@id': WEBSITE_ID },
         about: { '@id': BUSINESS_ID },
         inLanguage: 'en-IN',
@@ -169,6 +173,8 @@ export function buildLibraryJsonLd() {
         '@id': `${SITE_URL}/library#webpage`,
         url: `${SITE_URL}/library`,
         name: 'Custom Sofa Catalog & Archive | Yadhu Associates Bangalore',
+        datePublished: CONTENT_DATE_PUBLISHED,
+        dateModified: CONTENT_DATE_MODIFIED,
         isPartOf: { '@id': WEBSITE_ID },
         about: { '@id': BUSINESS_ID },
         inLanguage: 'en-IN',
