@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://www.yadhuassociates.in/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://www.yadhuassociates.in/portfolio/sofa-1.jpg</image:loc>
+      <image:title>Taupe Five-Seat L-Shape &amp; Ottoman — Custom Sofa in Bangalore by Yadhu Associates</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.yadhuassociates.in/portfolio/sofa-2.jpg</image:loc>
+      <image:title>Ochre &amp; Royal Blue Fluted Bespoke Sofa Set — Yadhu Associates Bangalore</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.yadhuassociates.in/library</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+</urlset>

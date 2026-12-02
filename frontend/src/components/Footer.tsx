@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { Phone, Mail, MapPin, MessageCircle } from 'lucide-react';
 import './Footer.css';
 
@@ -19,11 +20,13 @@ const Footer = () => {
         <div className="footer-details-grid">
           <div className="detail-column">
             <h4>Location</h4>
-            <p>
-              5th Cross, HAL 3rd Stage,<br />
-              Muniswamappa Layout, B.D.A. Main Road,<br />
-              HAL Bangalore - 560017
-            </p>
+            <address style={{ fontStyle: 'normal' }}>
+              <p>
+                5th Cross, HAL 3rd Stage,<br />
+                Muniswamappa Layout, B.D.A. Main Road,<br />
+                HAL Bangalore - 560017
+              </p>
+            </address>
             <a
               href="https://maps.app.goo.gl/mnNTbzo2WU719QyQ7"
               className="gold-link footer-map-link"
@@ -71,8 +74,13 @@ const Footer = () => {
       <div className="footer-bottom-bar">
         <div className="footer-brand-logo">
           <img src="/logo.png" alt="Yadhu Associates Logo" className="footer-logo-img" />
-          <span><strong>YADHU ASSOCIATES</strong> &bull; Custom Sofas &amp; Furniture</span>
+          <span><strong>YADHU ASSOCIATES</strong> &bull; Custom Sofas &amp; Sofa Repair Bangalore</span>
         </div>
+        <nav aria-label="Footer navigation" className="footer-nav-links">
+          <Link to="/">Home</Link>
+          <Link to="/library">Sofa Archive</Link>
+          <a href="/#services">Services &amp; FAQ</a>
+        </nav>
         <div className="footer-copyright">
           &copy; {new Date().getFullYear()} 100% Bespoke Manufacturing. All Rights Reserved.
         </div>

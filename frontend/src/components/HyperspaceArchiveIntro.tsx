@@ -308,10 +308,10 @@ const HyperspaceArchiveIntro: React.FC<HyperspaceArchiveIntroProps> = ({ onSelec
         </div>
         <header className="library-header">
           <span className="tech-badge">The Curated Product Index</span>
-          <h1>THE DETAILED ARCHIVE</h1>
+          <h2>THE DETAILED ARCHIVE</h2>
           <div className="separator" />
           <p>
-            A comprehensive database showcasing the meticulous design, custom proportions, and luxury material options for each custom-engineered piece in the YVD catalog.
+            A comprehensive database showcasing the meticulous design, custom proportions, and luxury material options for each custom-engineered piece in the Yadhu Associates catalog.
           </p>
         </header>
       </section>

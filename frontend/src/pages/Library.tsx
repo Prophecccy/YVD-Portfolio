@@ -1,12 +1,15 @@
 import { useState, useEffect, useMemo, useRef } from 'react';
 import { createPortal } from 'react-dom';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, Layers, ArrowLeft, ArrowUpRight } from 'lucide-react';
 import { SOFA_CATALOG, COLOR_FILTERS } from '../data/sofas';
 import type { Sofa, SofaCategory, SofaColor } from '../data/sofas';
 import HyperspaceArchiveIntro from '../components/HyperspaceArchiveIntro';
+import SeoHead from '../components/SeoHead';
 import { isLowPowerDevice, toGridThumbSrc } from '../utils/deviceTier';
+import { LIBRARY_SEO } from '../utils/seo';
+import { buildLibraryJsonLd } from '../utils/schema';
 import './Library.css';
 
 type CategoryFilter = 'all' | SofaCategory;
@@ -31,13 +34,29 @@ const CATEGORY_LABELS: { label: string; value: CategoryFilter }[] = [
   { label: 'Accent Chairs', value: 'chair' },
 ];
 
+const VALID_CATEGORIES = new Set<CategoryFilter>(['all', 'sectional', 'sofa', 'loveseat', 'chair']);
+
 const Library = () => {
-  const [activeFilter, setActiveFilter] = useState<CategoryFilter>('all');
+  const [searchParams, setSearchParams] = useSearchParams();
+  const categoryParam = searchParams.get('category') as CategoryFilter | null;
+  const activeFilter: CategoryFilter =
+    categoryParam && VALID_CATEGORIES.has(categoryParam) ? categoryParam : 'all';
   const [activeColor, setActiveColor] = useState<ColorFilter>('all');
   const [sortMode, setSortMode] = useState<SortMode>('set');
   const [selectedSofa, setSelectedSofa] = useState<Sofa | null>(null);
   const [activeGalleryIdx, setActiveGalleryIdx] = useState(0);
   const gridRef = useRef<HTMLDivElement>(null);
+  const libraryJsonLd = useMemo(() => buildLibraryJsonLd(), []);
+
+  const handleCategoryChange = (nextFilter: CategoryFilter) => {
+    const nextParams = new URLSearchParams(searchParams);
+    if (nextFilter === 'all') {
+      nextParams.delete('category');
+    } else {
+      nextParams.set('category', nextFilter);
+    }
+    setSearchParams(nextParams, { replace: true });
+  };
 
   // Reset scroll to top on page mount
   useEffect(() => {
@@ -199,6 +218,7 @@ const Library = () => {
 
   return (
     <div className="library-container">
+      <SeoHead config={LIBRARY_SEO} jsonLd={libraryJsonLd} />
       {/* 1. Hyperspace Tunnel Archive Intro */}
       <HyperspaceArchiveIntro onSelectSofa={openSofaModal} />
 
@@ -210,6 +230,15 @@ const Library = () => {
           </Link>
         </div>
 
+        <header className="library-header">
+          <span className="tech-badge">Bangalore Custom Sofa Catalog</span>
+          <h1>Bespoke Sofa Archive</h1>
+          <div className="separator" />
+          <p>
+            Every L-shaped sectional, grand sofa, sofa-cum-bed, loveseat, and accent chair can be custom-built to your room dimensions and upholstered in 500+ fabrics or Italian leathers at our HAL 3rd Stage, Bangalore workshop.
+          </p>
+        </header>
+
         {/* 2. Category Filter Chips */}
         <div className="filter-bar" role="tablist" aria-label="Filter by seating type">
           {CATEGORY_LABELS.map((filter) => (
@@ -217,7 +246,7 @@ const Library = () => {
               key={filter.value}
               type="button"
               className={`filter-btn ${activeFilter === filter.value ? 'active' : ''}`}
-              onClick={() => setActiveFilter(filter.value)}
+              onClick={() => handleCategoryChange(filter.value)}
             >
               {filter.label}
             </button>
@@ -287,7 +316,7 @@ const Library = () => {
               type="button"
               className="filter-btn active"
               onClick={() => {
-                setActiveFilter('all');
+                handleCategoryChange('all');
                 setActiveColor('all');
               }}
             >
@@ -319,7 +348,7 @@ const Library = () => {
                     <div className="product-image-wrapper">
                       <img
                         src={toGridThumbSrc(sofa.src)}
-                        alt={sofa.name}
+                        alt={`${sofa.name} — ${sofa.colorLabel} custom ${sofa.category} by Yadhu Associates Bangalore`}
                         loading="lazy"
                         decoding="async"
                         className="card-primary-img"
@@ -327,7 +356,7 @@ const Library = () => {
                       {secondarySrc && (
                         <img
                           src={toGridThumbSrc(secondarySrc)}
-                          alt={`${sofa.name} alternate angle`}
+                          alt={`${sofa.name} alternate angle — bespoke ${sofa.category} Bangalore`}
                           loading="lazy"
                           decoding="async"
                           className="card-secondary-img"

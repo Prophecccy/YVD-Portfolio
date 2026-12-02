@@ -170,6 +170,26 @@
   text-transform: uppercase;
 }
 
+.footer-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.footer-nav-links a {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  transition: color 0.25s ease;
+}
+
+.footer-nav-links a:hover {
+  color: var(--color-mustard);
+}
+
 .footer-copyright {
   font-family: var(--font-sans);
   font-size: 0.75rem;

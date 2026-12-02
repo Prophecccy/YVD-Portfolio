@@ -1,13 +1,17 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, useMemo } from 'react';
 import { motion } from 'framer-motion';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import Sofa3D from '../components/Sofa3D';
 import DualMarqueeGallery from '../components/DualMarqueeGallery';
 import LiquidCursorReveal from '../components/LiquidCursorReveal';
 import GoogleReviewsSection from '../components/GoogleReviewsSection';
+import BangaloreServicesFaq from '../components/BangaloreServicesFaq';
+import SeoHead from '../components/SeoHead';
 import { SOFA_CATALOG } from '../data/sofas';
 import { prefetchHyperspaceAtlas } from '../utils/deviceTier';
+import { HOME_SEO } from '../utils/seo';
+import { buildHomeJsonLd } from '../utils/schema';
 import './Home.css';
 
 const HERO_TRANSITION = {
@@ -31,6 +35,17 @@ const Home = () => {
 
   const bespokeRef = useRef<HTMLDivElement>(null);
   const showcaseRef = useRef<HTMLDivElement>(null);
+  const { hash } = useLocation();
+  const homeJsonLd = useMemo(() => buildHomeJsonLd(), []);
+
+  useEffect(() => {
+    if (!hash) return;
+    const id = hash.replace('#', '');
+    const el = document.getElementById(id);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth' });
+    }
+  }, [hash]);
 
   useEffect(() => {
     if (heroCurtainState === 'done') return;
@@ -110,8 +125,9 @@ const Home = () => {
 
   return (
     <div className="home-container">
+      <SeoHead config={HOME_SEO} jsonLd={homeJsonLd} />
       {/* 1. Asymmetric 3-Column Bento Hero Section with GPU Split-Curtain Reveal */}
-      <section className="hero" id="hero" aria-label="YVD Bespoke Sofas Hero">
+      <section className="hero" id="hero" aria-label="Yadhu Associates Custom Sofas Bangalore Hero">
         {/* Two GPU-composited sliding shutters cleanly parting from the center slit */}
         {heroCurtainState !== 'done' && (
           <div
@@ -143,14 +159,14 @@ const Home = () => {
             transition={HERO_TRANSITION}
           >
             <span className="tech-badge">
-              Yadhu Associates &bull; Custom Sofas
+              Yadhu Associates &bull; Bangalore Custom Sofas &amp; Reupholstery
             </span>
             <h1>
               Built to your room. <br />
               <span className="glow-text">Never off a rack.</span>
             </h1>
             <p className="hero-subhead">
-              Commission bespoke sectionals, chaises, and lounge seating shaped to your exact measurements, frame depth, and upholstery.
+              Commission custom sofas, L-shaped sectionals, and full sofa repair &amp; reupholstery in Bangalore—shaped to your exact dimensions and fabric.
             </p>
           </motion.div>
 
@@ -163,7 +179,7 @@ const Home = () => {
             <div className="hero-thumb-wrap">
               <img
                 src={SECONDARY_SOFA.src}
-                alt={SECONDARY_SOFA.name}
+                alt={`${SECONDARY_SOFA.name} — custom taupe chaise sectional crafted in Bangalore`}
                 loading="eager"
                 decoding="async"
                 width={640}
@@ -181,7 +197,7 @@ const Home = () => {
           >
             <img
               src={FEATURED_SOFA.src}
-              alt={`${FEATURED_SOFA.name} — bespoke modular sectional`}
+              alt={`${FEATURED_SOFA.name} — bespoke L-shaped modular sectional by Yadhu Associates Bangalore`}
               fetchPriority="high"
               loading="eager"
               decoding="sync"
@@ -199,7 +215,7 @@ const Home = () => {
           >
             <img
               src={TERTIARY_SOFA.src}
-              alt={TERTIARY_SOFA.name}
+              alt={`${TERTIARY_SOFA.name} — bespoke champagne modular sofa Bangalore`}
               loading="eager"
               decoding="async"
               width={640}
@@ -316,10 +332,7 @@ const Home = () => {
                   visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] } }
                 }}
               >
-                Every YVD piece is a masterclass in personalized engineering. 
-                Choose from over 500 premium curated fabrics, exotic Italian leathers, 
-                and precision-cut structural components. 
-                Your vision, materialized without compromise.
+                Every Yadhu Associates piece is crafted at our HAL 3rd Stage workshop in Bangalore—whether building a new custom sectional from scratch or restoring your existing sofa with fresh foam and upholstery. Choose from over 500 curated fabrics, Italian leathers, and hardwood frames.
               </motion.p>
               
               <motion.ul 
@@ -411,6 +424,9 @@ const Home = () => {
 
       {/* 5. Google 5-Star Client Reviews */}
       <GoogleReviewsSection />
+
+      {/* 6. Bangalore Services & Workshop FAQ */}
+      <BangaloreServicesFaq />
 
     </div>
   );

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Star, ExternalLink, ShieldCheck } from 'lucide-react';
 import { filterApprovedReviews } from '../utils/reviewFilter';
 import { VERIFIED_GOOGLE_REVIEWS, GOOGLE_MAPS_REVIEWS_URL } from '../data/reviews';
+import { GOOGLE_RATING_VALUE, GOOGLE_REVIEW_COUNT } from '../utils/seo';
 import './GoogleReviewsSection.css';
 
 const INITIAL_VISIBLE_COUNT = 6;
@@ -29,6 +30,15 @@ const GoogleReviewsSection = () => {
           </div>
 
           <div className="reviews-summary-actions">
+            <div className="reviews-score-pill" aria-label={`Rated ${GOOGLE_RATING_VALUE} out of 5 across ${GOOGLE_REVIEW_COUNT} Google reviews`}>
+              <span className="score-number">{GOOGLE_RATING_VALUE}</span>
+              <span className="score-stars" aria-hidden="true">
+                {Array.from({ length: 5 }).map((_, starIdx) => (
+                  <Star key={starIdx} size={13} fill="currentColor" />
+                ))}
+              </span>
+              <span className="score-count">({GOOGLE_REVIEW_COUNT} reviews)</span>
+            </div>
             <a
               href={GOOGLE_MAPS_REVIEWS_URL}
               target="_blank"
