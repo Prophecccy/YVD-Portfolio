@@ -348,7 +348,7 @@ const Library = () => {
                     <div className="product-image-wrapper">
                       <img
                         src={toGridThumbSrc(sofa.src)}
-                        alt={`${sofa.name} — ${sofa.colorLabel} custom ${sofa.category} by Yadhu Associates Bangalore`}
+                        alt={`${sofa.name}, ${sofa.colorLabel} custom ${sofa.category} by Yadhu Associates Bangalore`}
                         loading="lazy"
                         decoding="async"
                         className="card-primary-img"
@@ -356,7 +356,7 @@ const Library = () => {
                       {secondarySrc && (
                         <img
                           src={toGridThumbSrc(secondarySrc)}
-                          alt={`${sofa.name} alternate angle — bespoke ${sofa.category} Bangalore`}
+                          alt={`${sofa.name} alternate angle, bespoke ${sofa.category} Bangalore`}
                           loading="lazy"
                           decoding="async"
                           className="card-secondary-img"

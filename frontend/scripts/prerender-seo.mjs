@@ -101,7 +101,7 @@ function applyHeadSeo(templateHtml, seoConfig, jsonLd) {
 function renderSharedFooterHtml(seo) {
   return `
       <footer>
-        <h2>Yadhu Associates — HAL 3rd Stage, Bangalore</h2>
+        <h2>Yadhu Associates | HAL 3rd Stage, Bangalore</h2>
         <address>
           5th Cross, HAL 3rd Stage, Muniswamappa Layout, B.D.A. Main Road, HAL Bangalore - 560017
         </address>
@@ -145,7 +145,7 @@ function renderHomeSnapshot({
   const categoryLinksHtml = categoryLinks
     .map(
       (c) => `
-        <li><a href="${escapeHtml(c.href)}">${escapeHtml(c.label)}</a> — ${escapeHtml(c.description)}</li>`
+        <li><a href="${escapeHtml(c.href)}">${escapeHtml(c.label)}</a>: ${escapeHtml(c.description)}</li>`
     )
     .join('');
 
@@ -193,7 +193,7 @@ function renderHomeSnapshot({
       (r) => `
         <article>
           <p>&ldquo;${escapeHtml(r.text)}&rdquo;</p>
-          <footer>— ${escapeHtml(r.authorName)} (5/5 Google Review)</footer>
+          <footer>${escapeHtml(r.authorName)} (5/5 Google Review)</footer>
         </article>`
     )
     .join('');
@@ -212,12 +212,12 @@ function renderHomeSnapshot({
       <main>
         <section>
           <h1>Built to your room. Never off a rack.</h1>
-          <p>Commission custom sofas, L-shaped sectionals, and full sofa repair &amp; reupholstery in Bangalore—shaped to your exact dimensions and fabric at Yadhu Associates, HAL 3rd Stage.</p>
+          <p>Commission custom sofas, L-shaped sectionals, and full sofa repair &amp; reupholstery in Bangalore, shaped to your exact dimensions and fabric at Yadhu Associates, HAL 3rd Stage.</p>
           <p><a href="/library">Explore the Detailed Sofa Library</a></p>
         </section>
         <section>
           <h2>Endless Options. Uncompromising Quality.</h2>
-          <p>Every Yadhu Associates piece is crafted at our HAL 3rd Stage workshop in Bangalore—whether building a new custom sectional from scratch or restoring your existing sofa with fresh foam and upholstery. Choose from over 500 curated fabrics, Italian leathers, and hardwood frames.</p>
+          <p>Every Yadhu Associates piece is crafted at our HAL 3rd Stage workshop in Bangalore, whether building a new custom sectional from scratch or restoring your existing sofa with fresh foam and upholstery. Choose from over 500 curated fabrics, Italian leathers, and hardwood frames.</p>
           <ul>
             <li>Signature Hand-Stitching</li>
             <li>Ergonomic Memory Foam</li>
@@ -330,7 +330,7 @@ function buildLlmsFullText({
     .map((r) => `- **${r.authorName}** (5★): "${r.text}"`)
     .join('\n');
 
-  return `# ${seo.BRAND_NAME} — Complete Catalog, Services & FAQ Reference (Bangalore)
+  return `# ${seo.BRAND_NAME} | Complete Catalog, Services & FAQ Reference (Bangalore)
 
 Canonical Website: ${seo.SITE_URL}/
 Sofa Catalog: ${seo.SITE_URL}/library
@@ -339,7 +339,7 @@ Phone & WhatsApp: ${seo.BRAND_PHONE_DISPLAY}
 Email: ${seo.BRAND_EMAIL}
 Hours: Monday - Saturday, 9:00 AM - 7:00 PM (Sunday Closed)
 GSTIN: ${seo.BRAND_GSTIN}
-Google Business Rating: ${seo.GOOGLE_RATING_VALUE}/5 (${seo.GOOGLE_REVIEW_COUNT} reviews) — ${seo.GOOGLE_MAPS_URL}
+Google Business Rating: ${seo.GOOGLE_RATING_VALUE}/5 (${seo.GOOGLE_REVIEW_COUNT} reviews) | ${seo.GOOGLE_MAPS_URL}
 
 ## Bangalore Areas Served
 ${areas.join(', ')}

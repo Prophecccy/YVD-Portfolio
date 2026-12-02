@@ -1,4 +1,4 @@
-# Yadhu Associates — Bespoke Sofas, Sectionals & Sofa Repair in Bangalore
+# Yadhu Associates | Bespoke Sofas, Sectionals & Sofa Repair in Bangalore
 # Canonical host: https://www.yadhuassociates.in
 
 User-agent: *

@@ -120,7 +120,7 @@ export const BESPOKE_PROCESS_STEPS: ProcessStep[] = [
   {
     step: 3,
     title: 'Workshop Build or Restoration',
-    detail: 'Our craftsmen hand-stitch, reinforce, and upholster your piece in Bangalore—with optional mid-build inspection.',
+    detail: 'Our craftsmen hand-stitch, reinforce, and upholster your piece in Bangalore, with optional mid-build inspection.',
   },
   {
     step: 4,
@@ -151,7 +151,7 @@ export const BANGALORE_SERVICES: ServiceOffering[] = [
     eyebrow: '02 · Restoration & Upholstery',
     title: 'Sofa Repair, Foam & Reupholstery',
     summary:
-      'Full sofa restoration across Bangalore—renewing worn upholstery, sagging cushions, weakened hardwood frames, and stitching so solid sofas return looking and feeling brand new.',
+      'Full sofa restoration across Bangalore: renewing worn upholstery, sagging cushions, weakened hardwood frames, and stitching so solid sofas return looking and feeling brand new.',
     highlights: [
       'Complete fabric, velvet, suede, or leatherette reupholstery & piping',
       'Sagging seat cushion & high-density foam / webbing replacement',
@@ -177,7 +177,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     category: 'sofa-repair',
     question: 'Do you handle sofa repair, cushion refilling, and reupholstery in Bangalore?',
     answer:
-      'Yes. Alongside new bespoke sofas, Yadhu Associates repairs and reupholsters existing sofas across Bangalore—covering full fabric or leatherette changes, sagging foam and cushion replacement, hardwood frame repair, stitching renewal, sofa-cum-beds, and branded sofas such as Godrej Interio.',
+      'Yes. Alongside new bespoke sofas, Yadhu Associates repairs and reupholsters existing sofas across Bangalore, covering full fabric or leatherette changes, sagging foam and cushion replacement, hardwood frame repair, stitching renewal, sofa-cum-beds, and branded sofas such as Godrej Interio.',
   },
   {
     id: 'quote-process',
@@ -198,14 +198,14 @@ export const FAQ_ITEMS: FaqItem[] = [
     category: 'custom-sofas',
     question: 'Can you customize sofa seat depth and frame strength for taller or heavier builds?',
     answer:
-      'Yes. Unlike off-the-rack sofas with fixed shallow seats, we tailor seat depth, backrest angle, lumbar support, and high-resilience foam density to your height and weight—reinforcing the hardwood frame so the sofa stays supportive without premature sagging.',
+      'Yes. Unlike off-the-rack sofas with fixed shallow seats, we tailor seat depth, backrest angle, lumbar support, and high-resilience foam density to your height and weight, reinforcing the hardwood frame so the sofa stays supportive without premature sagging.',
   },
   {
     id: 'recliner-branded-repair',
     category: 'sofa-repair',
     question: 'Can you repair branded sofas or sagging recliner mechanisms in HAL Bangalore?',
     answer:
-      'Yes. We restore branded residential sofas (such as Godrej Interio) as well as single and multi-seat cinema recliners—rebuilding weakened wood joints, replacing flattened seat foam, and reupholstering worn leatherette or fabric panels.',
+      'Yes. We restore branded residential sofas (such as Godrej Interio) as well as single and multi-seat cinema recliners, rebuilding weakened wood joints, replacing flattened seat foam, and reupholstering worn leatherette or fabric panels.',
   },
   {
     id: 'workshop-visit',
@@ -226,6 +226,6 @@ export const FAQ_ITEMS: FaqItem[] = [
     category: 'workshop',
     question: 'Which areas in Bangalore do you serve and deliver to?',
     answer:
-      'From our HAL 3rd Stage manufacturing unit, we serve homeowners, interior designers, and commercial spaces across Bengaluru—including HAL, Indiranagar, Domlur, Koramangala, Whitefield, HSR Layout, Marathahalli, Bellandur, Ulsoor, and Jayanagar.',
+      'From our HAL 3rd Stage manufacturing unit, we serve homeowners, interior designers, and commercial spaces across Bengaluru, including HAL, Indiranagar, Domlur, Koramangala, Whitefield, HSR Layout, Marathahalli, Bellandur, Ulsoor, and Jayanagar.',
   },
 ];

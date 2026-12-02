@@ -166,7 +166,7 @@ const Home = () => {
               <span className="glow-text">Never off a rack.</span>
             </h1>
             <p className="hero-subhead">
-              Commission custom sofas, L-shaped sectionals, and full sofa repair &amp; reupholstery in Bangalore—shaped to your exact dimensions and fabric.
+              Commission custom sofas, L-shaped sectionals, and full sofa repair &amp; reupholstery in Bangalore, shaped to your exact dimensions and fabric.
             </p>
           </motion.div>
 
@@ -179,7 +179,7 @@ const Home = () => {
             <div className="hero-thumb-wrap">
               <img
                 src={SECONDARY_SOFA.src}
-                alt={`${SECONDARY_SOFA.name} — custom taupe chaise sectional crafted in Bangalore`}
+                alt={`${SECONDARY_SOFA.name}, custom taupe chaise sectional crafted in Bangalore`}
                 loading="eager"
                 decoding="async"
                 width={640}
@@ -197,7 +197,7 @@ const Home = () => {
           >
             <img
               src={FEATURED_SOFA.src}
-              alt={`${FEATURED_SOFA.name} — bespoke L-shaped modular sectional by Yadhu Associates Bangalore`}
+              alt={`${FEATURED_SOFA.name}, bespoke L-shaped modular sectional by Yadhu Associates Bangalore`}
               fetchPriority="high"
               loading="eager"
               decoding="sync"
@@ -215,7 +215,7 @@ const Home = () => {
           >
             <img
               src={TERTIARY_SOFA.src}
-              alt={`${TERTIARY_SOFA.name} — bespoke champagne modular sofa Bangalore`}
+              alt={`${TERTIARY_SOFA.name}, bespoke champagne modular sofa Bangalore`}
               loading="eager"
               decoding="async"
               width={640}
@@ -332,7 +332,7 @@ const Home = () => {
                   visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] } }
                 }}
               >
-                Every Yadhu Associates piece is crafted at our HAL 3rd Stage workshop in Bangalore—whether building a new{' '}
+                Every Yadhu Associates piece is crafted at our HAL 3rd Stage workshop in Bangalore, whether building a new{' '}
                 <Link to="/library?category=sectional#archive-catalog" className="gold-link">
                   custom L-shaped sectional
                 </Link>{' '}
