@@ -116,6 +116,9 @@ function renderSharedFooterHtml(seo) {
       </footer>`;
 }
 
+const SEO_SNAPSHOT_STYLE =
+  'position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;';
+
 function renderHomeSnapshot({ seo, services, areas, faqs, sofas, reviews }) {
   const servicesHtml = services
     .map(
@@ -160,7 +163,7 @@ function renderHomeSnapshot({ seo, services, areas, faqs, sofas, reviews }) {
     .join('');
 
   return `
-    <div style="background:#0B0B0B;color:#F5F5F5;min-height:100vh;padding:2rem;font-family:sans-serif">
+    <div data-seo-snapshot="true" style="${SEO_SNAPSHOT_STYLE}">
       <header>
         <nav aria-label="Site navigation">
           <a href="/">Yadhu Associates</a> |
@@ -221,7 +224,7 @@ function renderLibrarySnapshot({ seo, sofas }) {
     .join('');
 
   return `
-    <div style="background:#0B0B0B;color:#F5F5F5;min-height:100vh;padding:2rem;font-family:sans-serif">
+    <div data-seo-snapshot="true" style="${SEO_SNAPSHOT_STYLE}">
       <header>
         <nav aria-label="Site navigation">
           <a href="/">Home</a> |
