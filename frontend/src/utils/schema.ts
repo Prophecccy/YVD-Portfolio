@@ -123,7 +123,8 @@ export function buildWebsiteSchema() {
     '@type': 'WebSite',
     '@id': WEBSITE_ID,
     url: `${SITE_URL}/`,
-    name: `${BRAND_NAME} | Bespoke Sofas & Sofa Repair Bangalore`,
+    name: BRAND_NAME,
+    alternateName: ['Yadhu Associates Bangalore', 'yadhuassociates.in'],
     publisher: { '@id': BUSINESS_ID },
     inLanguage: 'en-IN',
   };
