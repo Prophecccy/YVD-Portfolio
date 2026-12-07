@@ -299,7 +299,7 @@ const HyperspaceArchiveIntro: React.FC<HyperspaceArchiveIntroProps> = ({ onSelec
 
   if (prefersReducedMotion) {
     return (
-      <section className="hyperspace-reduced" aria-label="The Detailed Archive">
+      <section className="hyperspace-reduced" aria-label="The Detailed Gallery">
         <div className="hyperspace-topbar">
           <Link to="/" className="btn-secondary hyperspace-back-btn">
             <ArrowLeft size={14} aria-hidden="true" />
@@ -308,7 +308,7 @@ const HyperspaceArchiveIntro: React.FC<HyperspaceArchiveIntroProps> = ({ onSelec
         </div>
         <header className="library-header">
           <span className="tech-badge">The Curated Product Index</span>
-          <h2>THE DETAILED ARCHIVE</h2>
+          <h2>THE DETAILED GALLERY</h2>
           <div className="separator" />
           <p>
             A comprehensive database showcasing the meticulous design, custom proportions, and luxury material options for each custom-engineered piece in the Yadhu Associates catalog.

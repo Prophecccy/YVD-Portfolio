@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { Home, Layers, MessageCircle, Menu as MenuIcon } from 'lucide-react';
 import './Navbar.css';
 
 const Navbar = () => {
@@ -95,6 +96,59 @@ const Navbar = () => {
           </motion.div>
         )}
       </AnimatePresence>
+
+      {/* Mobile-Only Floating Glassmorphic Bottom Dock */}
+      <motion.nav
+        className="mobile-floating-dock"
+        aria-label="Mobile quick navigation"
+        initial={{ y: 80, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        transition={{ delay: 0.3, type: 'spring', stiffness: 260, damping: 24 }}
+      >
+        <motion.button
+          whileTap={{ scale: 0.88 }}
+          className={`dock-item ${location.pathname === '/' ? 'active' : ''}`}
+          onClick={() => {
+            setMenuOpen(false);
+            if (location.pathname !== '/') navigate('/');
+            else window.scrollTo({ top: 0, behavior: 'smooth' });
+          }}
+        >
+          <Home size={18} />
+          <span>Home</span>
+        </motion.button>
+
+        <motion.button
+          whileTap={{ scale: 0.88 }}
+          className={`dock-item ${location.pathname === '/library' ? 'active' : ''}`}
+          onClick={() => {
+            setMenuOpen(false);
+            navigate('/library');
+          }}
+        >
+          <Layers size={18} />
+          <span>Gallery</span>
+        </motion.button>
+
+        <motion.a
+          whileTap={{ scale: 0.88 }}
+          href="#contact"
+          className="dock-item"
+          onClick={(e) => handleHashNav(e, '#contact')}
+        >
+          <MessageCircle size={18} />
+          <span>Contact</span>
+        </motion.a>
+
+        <motion.button
+          whileTap={{ scale: 0.88 }}
+          className="dock-item"
+          onClick={() => setMenuOpen(true)}
+        >
+          <MenuIcon size={18} />
+          <span>Menu</span>
+        </motion.button>
+      </motion.nav>
     </>
   );
 };

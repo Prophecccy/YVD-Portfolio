@@ -458,7 +458,32 @@
 
 @media (max-width: 768px) {
   .services-faq-section {
-    padding: 4.5rem 1.25rem;
+    padding: 4.5rem 1rem;
+    box-sizing: border-box;
+    max-width: 100vw;
+  }
+
+  .services-faq-inner,
+  .snippet-card,
+  .process-card,
+  .faq-card,
+  .service-card {
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+
+  .comparison-table-wrap {
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .comparison-table th,
+  .comparison-table td {
+    font-size: 0.78rem;
+    padding: 0.65rem 0.5rem;
+    word-break: break-word;
   }
 
   .category-sculpt-grid {
@@ -466,11 +491,45 @@
   }
 
   .service-card,
-  .snippet-card {
-    padding: 1.5rem;
+  .snippet-card,
+  .process-card {
+    padding: 1.25rem;
   }
 
   .faq-card {
-    padding: 1.3rem;
+    padding: 1.2rem;
+  }
+}
+
+.faq-see-more-btn {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .faq-grid--collapsed .faq-card:nth-child(n + 3) {
+    display: none !important;
+  }
+
+  .faq-see-more-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin: 1.25rem auto 0;
+    padding: 0.75rem 1.5rem;
+    border-radius: 9999px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--color-accent, #f2c200);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.15s ease;
+  }
+
+  .faq-see-more-btn:active {
+    transform: scale(0.95);
+    background: rgba(255, 255, 255, 0.12);
   }
 }

@@ -49,7 +49,7 @@ const HOME_LOD_CARDS = [
 const LIBRARY_LOD_CARDS = [
   {
     code: '01',
-    title: 'The Detailed Archive',
+    title: 'The Detailed Gallery',
     kicker: 'Intro • Curved Cylinder',
     layout: 'tunnel',
   },
@@ -61,7 +61,7 @@ const LIBRARY_LOD_CARDS = [
   },
   {
     code: '03',
-    title: 'Archive Collection',
+    title: 'Gallery Collection',
     kicker: 'Catalog • 32 Custom Silhouettes',
     layout: 'grid',
   },

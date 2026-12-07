@@ -142,7 +142,7 @@ export const BANGALORE_SERVICES: ServiceOffering[] = [
       'Over 500 fabric, velvet, suede, and Italian leather options',
       'Built for apartments, villas, home theaters, and commercial lounges',
     ],
-    ctaLabel: 'Browse Sofa Archive',
+    ctaLabel: 'Browse Sofa Gallery',
     ctaHref: '/library',
     ctaType: 'internal',
   },

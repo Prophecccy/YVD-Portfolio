@@ -31,6 +31,7 @@ const MagneticButton = ({ children, className = '', onClick }: MagneticButtonPro
       onPointerMove={handleMouse}
       onPointerLeave={reset}
       animate={{ x: position.x, y: position.y }}
+      whileTap={{ scale: 0.92 }}
       transition={{ type: "spring", stiffness: 150, damping: 15, mass: 0.1 }}
       className={`magnetic-btn ${className}`}
       onClick={onClick}

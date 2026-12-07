@@ -1,3 +1,4 @@
+import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight, Check, MapPin, MessageCircle } from 'lucide-react';
 import {
@@ -14,6 +15,20 @@ import { GOOGLE_RATING_VALUE, GOOGLE_REVIEW_COUNT } from '../utils/seo';
 import './BangaloreServicesFaq.css';
 
 const BangaloreServicesFaq = () => {
+  const [showAllFaqMobile, setShowAllFaqMobile] = useState(false);
+  const [isMobile, setIsMobile] = useState(() =>
+    typeof window !== 'undefined' ? window.innerWidth <= 768 : false
+  );
+
+  useEffect(() => {
+    const onResize = () => setIsMobile(window.innerWidth <= 768);
+    window.addEventListener('resize', onResize, { passive: true });
+    return () => window.removeEventListener('resize', onResize);
+  }, []);
+
+  const visibleFaqItems =
+    isMobile && !showAllFaqMobile ? FAQ_ITEMS.slice(0, 2) : FAQ_ITEMS;
+
   return (
     <section
       className="services-faq-section"
@@ -167,13 +182,23 @@ const BangaloreServicesFaq = () => {
           </div>
 
           <div className="faq-grid">
-            {FAQ_ITEMS.map((item) => (
+            {visibleFaqItems.map((item) => (
               <article key={item.id} className="faq-card">
                 <h4>{item.question}</h4>
                 <p>{item.answer}</p>
               </article>
             ))}
           </div>
+
+          {FAQ_ITEMS.length > 2 && (
+            <button
+              type="button"
+              className="faq-see-more-btn"
+              onClick={() => setShowAllFaqMobile((prev) => !prev)}
+            >
+              {showAllFaqMobile ? 'Show Less' : `See More (${FAQ_ITEMS.length - 2} more)`}
+            </button>
+          )}
         </div>
       </div>
     </section>

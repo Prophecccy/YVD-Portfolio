@@ -293,7 +293,7 @@
 /* Hide label pill on small mobile screens so it stays sleek and non-intrusive */
 @media (max-width: 768px) {
   .scroll-companion {
-    right: 0.75rem;
+    right: 1.15rem;
     height: 40vh;
   }
 

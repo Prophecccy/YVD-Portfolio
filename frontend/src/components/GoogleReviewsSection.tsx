@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Star, ExternalLink, ShieldCheck } from 'lucide-react';
 import { filterApprovedReviews } from '../utils/reviewFilter';
 import { VERIFIED_GOOGLE_REVIEWS, GOOGLE_MAPS_REVIEWS_URL } from '../data/reviews';
@@ -9,10 +9,21 @@ const INITIAL_VISIBLE_COUNT = 6;
 
 const GoogleReviewsSection = () => {
   const [showAll, setShowAll] = useState(false);
+  const [isMobile, setIsMobile] = useState(() =>
+    typeof window !== 'undefined' ? window.innerWidth <= 768 : false
+  );
+
+  useEffect(() => {
+    const onResize = () => setIsMobile(window.innerWidth <= 768);
+    window.addEventListener('resize', onResize, { passive: true });
+    return () => window.removeEventListener('resize', onResize);
+  }, []);
+
+  const initialCount = isMobile ? 2 : INITIAL_VISIBLE_COUNT;
   const approvedReviews = filterApprovedReviews(VERIFIED_GOOGLE_REVIEWS);
   const visibleReviews = showAll
     ? approvedReviews
-    : approvedReviews.slice(0, INITIAL_VISIBLE_COUNT);
+    : approvedReviews.slice(0, initialCount);
 
   return (
     <section className="reviews-section" id="reviews" aria-label="Google 5-Star Client Reviews">
@@ -89,7 +100,7 @@ const GoogleReviewsSection = () => {
               ))}
             </div>
 
-            {approvedReviews.length > INITIAL_VISIBLE_COUNT && (
+            {approvedReviews.length > initialCount && (
               <div className="reviews-toggle-wrap">
                 <button
                   type="button"
@@ -98,7 +109,7 @@ const GoogleReviewsSection = () => {
                 >
                   {showAll
                     ? 'Show Fewer Reviews'
-                    : `Show All ${approvedReviews.length} Five-Star Reviews`}
+                    : `Show ${approvedReviews.length - initialCount} More Five-Star Reviews`}
                 </button>
               </div>
             )}

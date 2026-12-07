@@ -1062,6 +1062,23 @@ const SceneContent: React.FC<SceneContentProps> = ({ isMobile, isLowPower, isMod
   const glbOpacityRef = useRef(0);
   const proceduralOpacityRef = useRef(1);
   const [proceduralOpacity, setProceduralOpacity] = useState(1);
+  const tiltRef = useRef({ x: 0, y: 0 });
+
+  useEffect(() => {
+    if (!isMobile) return;
+
+    const handleOrientation = (e: DeviceOrientationEvent) => {
+      if (e.beta === null || e.gamma === null) return;
+      // Normalize beta (front-back tilt around ~45deg holding angle) and gamma (left-right)
+      const normY = THREE.MathUtils.clamp((e.gamma || 0) / 35, -1, 1);
+      const normX = THREE.MathUtils.clamp(((e.beta || 45) - 45) / 35, -1, 1);
+      tiltRef.current.x = normX;
+      tiltRef.current.y = normY;
+    };
+
+    window.addEventListener('deviceorientation', handleOrientation, { passive: true });
+    return () => window.removeEventListener('deviceorientation', handleOrientation);
+  }, [isMobile]);
 
   useFrame(() => {
     if (document.body.classList.contains('is-flythrough-dragging')) return;
@@ -1085,6 +1102,24 @@ const SceneContent: React.FC<SceneContentProps> = ({ isMobile, isLowPower, isMod
       const currentY = rotRef.current.position.y;
       const nextY = THREE.MathUtils.lerp(currentY, targetY, 0.05);
       rotRef.current.position.y = nextY;
+
+      if (isMobile) {
+        rotRef.current.rotation.x = THREE.MathUtils.lerp(
+          rotRef.current.rotation.x,
+          tiltRef.current.x * 0.16,
+          0.06
+        );
+        rotRef.current.rotation.z = THREE.MathUtils.lerp(
+          rotRef.current.rotation.z,
+          -tiltRef.current.y * 0.12,
+          0.06
+        );
+        rotRef.current.position.x = THREE.MathUtils.lerp(
+          rotRef.current.position.x,
+          tiltRef.current.y * 0.25,
+          0.06
+        );
+      }
     }
 
     // Smoothly animate the cross-fade opacity values

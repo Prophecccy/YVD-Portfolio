@@ -506,7 +506,12 @@ const LiquidCursorReveal: React.FC<LiquidCursorRevealProps> = ({
       }
     };
 
+    const isCoarsePointer =
+      window.matchMedia('(pointer: coarse)').matches || window.innerWidth <= 768;
+    let lastUserInteraction = 0;
+
     const handlePointerDown = (e: PointerEvent) => {
+      lastUserInteraction = performance.now();
       refreshRect();
       if (cachedRect.width <= 0 || cachedRect.height <= 0) return;
       const u = (e.clientX - cachedRect.left) / cachedRect.width;
@@ -514,12 +519,25 @@ const LiquidCursorReveal: React.FC<LiquidCursorRevealProps> = ({
       hasLast = true;
       lastX = u;
       lastY = v;
-      spawnBlob(u, v, 0, 0, 0.21);
+      spawnBlob(u, v, 0, 0, isCoarsePointer ? 0.28 : 0.21);
     };
 
     const handlePointerLeave = () => {
       hasLast = false;
     };
+
+    let ambientTimer: number | null = null;
+    if (isCoarsePointer) {
+      let phase = 0;
+      ambientTimer = window.setInterval(() => {
+        if (disposed || document.hidden) return;
+        if (performance.now() - lastUserInteraction < 2200) return;
+        phase += 0.55;
+        const u = 0.5 + 0.28 * Math.sin(phase);
+        const v = 0.5 + 0.22 * Math.sin(phase * 1.6 + 0.8);
+        spawnBlob(u, v, Math.cos(phase) * 0.12, Math.cos(phase * 1.6) * 0.1, 0.17);
+      }, 480);
+    }
 
     const releaseContextOnPageHide = () => {
       gl.getExtension('WEBGL_lose_context')?.loseContext();
@@ -535,6 +553,7 @@ const LiquidCursorReveal: React.FC<LiquidCursorRevealProps> = ({
 
     return () => {
       disposed = true;
+      if (ambientTimer !== null) window.clearInterval(ambientTimer);
       cancelAnimationFrame(rafId);
       ro.disconnect();
       window.removeEventListener('pagehide', releaseContextOnPageHide);

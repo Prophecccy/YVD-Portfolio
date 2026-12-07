@@ -231,7 +231,7 @@ const Home = () => {
           >
             <span className="hero-meta-label">Tailored Fit</span>
             <p className="hero-note-text">
-              Start from any silhouette in the archive and adjust width, seat depth, and fabric to fit your floor plan.
+              Start from any silhouette in the gallery and adjust width, seat depth, and fabric to fit your floor plan.
             </p>
           </motion.div>
 

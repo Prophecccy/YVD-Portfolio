@@ -232,7 +232,7 @@ const Library = () => {
 
         <header className="library-header">
           <span className="tech-badge">Bangalore Custom Sofa Catalog</span>
-          <h1>Bespoke Sofa Archive</h1>
+          <h1>Bespoke Sofa Gallery</h1>
           <div className="separator" />
           <p>
             Every L-shaped sectional, grand sofa, sofa-cum-bed, loveseat, and accent chair can be built to your room measurements and upholstered in 500+ fabrics or Italian leathers at our HAL 3rd Stage, Bangalore shop.

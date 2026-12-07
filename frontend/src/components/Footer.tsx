@@ -78,7 +78,7 @@ const Footer = () => {
         </div>
         <nav aria-label="Footer navigation" className="footer-nav-links">
           <Link to="/">Home</Link>
-          <Link to="/library">Sofa Archive</Link>
+          <Link to="/library">Sofa Gallery</Link>
           <a href="/#services">Services &amp; FAQ</a>
         </nav>
         <div className="footer-copyright">

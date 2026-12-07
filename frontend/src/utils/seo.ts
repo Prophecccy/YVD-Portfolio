@@ -38,12 +38,12 @@ export const HOME_SEO: RouteSeoConfig = {
 export const LIBRARY_SEO: RouteSeoConfig = {
   path: '/library',
   canonicalUrl: `${SITE_URL}/library`,
-  title: 'Custom Sofa Catalog & Archive | Yadhu Associates Bangalore',
+  title: 'Custom Sofa Catalog & Gallery | Yadhu Associates Bangalore',
   description:
-    'Browse Yadhu Associates’ sofa archive in Bangalore: L-shaped sectionals, grand sofas, pull-out sofa beds, loveseats, wingback chairs & cinema recliners made in 500+ fabrics.',
+    'Browse Yadhu Associates’ sofa gallery in Bangalore: L-shaped sectionals, grand sofas, pull-out sofa beds, loveseats, wingback chairs & cinema recliners made in 500+ fabrics.',
   keywords:
-    'sofa catalog Bangalore, L shaped sectional designs, custom sofa archive, cinema recliner Bangalore, loveseat sofa designs, Yadhu Associates library',
+    'sofa catalog Bangalore, L shaped sectional designs, custom sofa gallery, cinema recliner Bangalore, loveseat sofa designs, Yadhu Associates gallery',
   ogImage: `${SITE_URL}/portfolio/sofa-28.jpg`,
-  ogImageAlt: 'Ivory curved-arm sectional suite in the Yadhu Associates Bangalore sofa archive',
+  ogImageAlt: 'Ivory curved-arm sectional suite in the Yadhu Associates Bangalore sofa gallery',
   ogType: 'website',
 };

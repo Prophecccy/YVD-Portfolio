@@ -21,7 +21,7 @@ const HOME_SECTIONS: SectionItem[] = [
 ];
 
 const LIBRARY_SECTIONS: SectionItem[] = [
-  { id: 'top', code: '01', label: 'Archive' },
+  { id: 'top', code: '01', label: 'Gallery' },
   { id: 'archive-catalog', code: '02', label: 'Catalog' },
   { id: 'contact', code: '03', label: 'Contact' },
 ];
