@@ -101,7 +101,7 @@ const GuideDetail = () => {
           <nav className="intent-jump-links" aria-label="Guide sections">
             {guide.sections.map((sec) => (
               <a key={sec.id} href={`#${sec.id}`} className="intent-jump-pill">
-                {sec.heading.split(':')[0].slice(0, 26)}
+                {sec.jumpLabel}
               </a>
             ))}
           </nav>

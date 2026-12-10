@@ -1,5 +1,6 @@
 export interface GuideSection {
   id: string;
+  jumpLabel: string;
   heading: string;
   paragraphs: string[];
   bullets?: string[];
@@ -38,22 +39,22 @@ export const BANGALORE_GUIDES: GuideArticle[] = [
   {
     slug: 'sofa-foam-density-fabric-guide-bangalore',
     title: 'Sofa Foam Density & Upholstery Fabric Guide for Bangalore Homes',
-    shortTitle: 'Foam Density & Fabric Guide',
+    shortTitle: 'Foam & Fabric Guide',
     metaDescription:
-      'How to pick high-density foam, pet-friendly weaves, and humid-weather upholstery for custom sofas and sofa reupholstery in Bangalore.',
+      'How to pick sofa foam density, pet-friendly fabrics, and durable upholstery for Bangalore homes.',
     keywords:
       'sofa foam density bangalore, best sofa fabric bangalore, pet friendly sofa upholstery bangalore, 40 density sofa foam, custom sofa fabric hal bangalore',
     categoryLabel: 'Materials & Cushioning',
-    readTime: '4 min read',
+    readTime: '3 min read',
     datePublished: '2026-12-10',
     dateModified: '2026-12-10',
     heroImage: '/portfolio/sofa-2.jpg',
     heroAlt: 'Ochre and royal blue velvet sofa set upholstered in Bangalore by Yadhu Associates',
-    tldr: 'For daily living room seating in Bangalore, 40-density high-resilience base foam with a softer top layer holds its shape for years without feeling like a bench. Pair it with tight-weave performance fabric or heavy velvet if you have pets or kids.',
+    tldr: 'For daily living room seating in Bangalore, 40-density foam with a softer top layer holds its shape for years. If you have pets or kids, go for a tight-weave fabric or heavy velvet so claws do not pull threads.',
     primaryTarget: {
       label: 'Custom Sofas Bangalore',
       to: '/custom-sofas-bangalore',
-      description: 'Commission a sofa with your exact foam firmness and fabric from 500+ swatch books.',
+      description: 'Order a custom sofa with the exact foam firmness and fabric you want from 500+ swatch books.',
     },
     secondaryTarget: {
       label: 'Sofa Repair & Foam Refilling',
@@ -62,37 +63,40 @@ export const BANGALORE_GUIDES: GuideArticle[] = [
     sections: [
       {
         id: 'foam-density',
-        heading: 'Choosing the Right Sofa Foam Density (32 vs. 40 vs. 50)',
+        jumpLabel: 'Foam Density',
+        heading: '32 vs. 40 vs. 50 Foam Density',
         paragraphs: [
-          'Most sofa sag happens because cheap ready-made sofas pack low-density sponge that flattens within 12 to 18 months. Density (measured in kg per cubic meter) tells you how much foam material is inside, not just how hard it feels on day one.',
-          'At our HAL 3rd Stage shop, we usually layer high-density base foam with a slightly softer comfort layer or memory foam top so you get both posture support and sink-in comfort.',
+          'Cheap showroom sofas sag in a year or two because they use low-density sponge. Density just tells you how much foam is packed in, which decides how long the seat keeps its bounce.',
+          'At our HAL 3rd Stage shop, we usually put firmer 40-density foam at the base and a softer layer on top so the sofa supports your back without feeling hard.',
         ],
         table: {
-          headers: ['Foam Grade', 'Feel & Support', 'Best Used For'],
+          headers: ['Foam Grade', 'How It Feels', 'Where We Use It'],
           rows: [
-            ['32 Density', 'Soft to medium, lighter support', 'Backrest cushions, guest room loveseats'],
-            ['40 Density HR', 'Balanced medium-firm bounce', 'Daily living room sofas & L-shaped sectionals'],
-            ['50 Density / Layered', 'Firm, heavy-duty support', 'Taller/heavier builds & high-traffic family rooms'],
+            ['32 Density', 'Soft to medium', 'Back cushions and guest room sofas'],
+            ['40 Density HR', 'Medium-firm bounce', 'Daily living room sofas & L-shaped sectionals'],
+            ['50 Density / Layered', 'Firm support', 'Taller or heavier people & busy family rooms'],
           ],
         },
       },
       {
         id: 'bangalore-fabrics',
-        heading: 'Best Upholstery Fabrics for Bangalore Weather, Pets & Kids',
+        jumpLabel: 'Fabrics for Bangalore',
+        heading: 'Which Fabrics Hold Up Best in Bangalore',
         paragraphs: [
-          'Bangalore stays mild most of the year, with sticky monsoon months and dusty summer winds near main roads. Loose-weave linen snags easily on pet claws and traps dust, while thin bonded PU leatherette peels after two or three summers.',
+          'Loose linen snags on pet nails and collects road dust pretty quickly. Thin PU leatherette also tends to peel after two or three summers.',
         ],
         bullets: [
-          'Tight-weave performance polyester/chenille: Easy to wipe clean, resists pet nails, and stays cool.',
-          'Heavy-GSM velvet & suede blends: Rich look without loose threads for cats or dogs to pull.',
-          'Genuine Italian leather or commercial-grade leatherette: Wipe-clean surface for cinema recliners and lounges.',
+          'Tight-weave polyester or chenille: Wipes clean easily and does not snag on dog or cat claws.',
+          'Heavy velvet or suede: Soft feel without loose loops for pets to pull.',
+          'Genuine leather or thick commercial leatherette: Best if you want wipe-clean seating for a home theater.',
         ],
       },
       {
         id: 'swatch-check',
-        heading: 'How to Test Materials Before Ordering',
+        jumpLabel: 'Testing Swatches',
+        heading: 'Check the Swatches in Person',
         paragraphs: [
-          'Photos never show weave tightness or cushion rebound. When you visit our HAL 3rd Stage workshop, sit on actual foam blocks and pull a corner of the swatch against light to check weave density before locking your order.',
+          'Photos never tell you how a cushion actually feels. Drop by our HAL 3rd Stage shop to sit on the foam samples and stretch the cloth swatches in your hand before ordering.',
         ],
       },
     ],
@@ -100,22 +104,22 @@ export const BANGALORE_GUIDES: GuideArticle[] = [
   {
     slug: 'l-shaped-sofa-measurements-bangalore-apartments',
     title: 'How to Measure Your Living Room for an L-Shaped Sofa in Bangalore',
-    shortTitle: 'L-Shaped Sofa Sizing Guide',
+    shortTitle: 'L-Shaped Sizing Guide',
     metaDescription:
-      'Step-by-step measurement guide for custom L-shaped sectional sofas in Bangalore apartments: wall clearances, chaise side, and elevator checks.',
+      'Wall clearances, left vs. right chaise orientation, and lift checks for custom L-shaped sofas in Bangalore apartments.',
     keywords:
       'L shaped sofa size bangalore, custom L shape sofa measurements, sectional sofa bangalore apartment, left vs right chaise sofa bangalore',
     categoryLabel: 'Room Sizing & Layouts',
-    readTime: '4 min read',
+    readTime: '3 min read',
     datePublished: '2026-12-10',
     dateModified: '2026-12-10',
     heroImage: '/portfolio/sofa-1.jpg',
     heroAlt: 'Taupe five-seat L-shaped sectional sofa and ottoman built for a Bangalore living room',
-    tldr: 'Leave at least 30 inches of walking clearance around an L-shaped sectional and verify your apartment lift height before building a single-piece frame. Custom sizing lets you lock exact wall lengths and left/right chaise orientation down to the inch.',
+    tldr: 'Keep about 30 inches of walking space around the sofa and check your apartment lift size before finalizing the length. Custom sizing lets you match the exact wall and balcony door layout.',
     primaryTarget: {
       label: 'Browse L-Shaped Sectionals',
       to: '/library?category=sectional#archive-catalog',
-      description: 'View our L-shaped and corner sectional builds ready to size to your floor plan.',
+      description: 'See our L-shaped and corner builds that can be sized to your living room.',
     },
     secondaryTarget: {
       label: 'Custom Sofas Bangalore',
@@ -124,37 +128,40 @@ export const BANGALORE_GUIDES: GuideArticle[] = [
     sections: [
       {
         id: 'wall-and-walkway',
-        heading: 'Measure Wall Lengths & Walking Clearances First',
+        jumpLabel: 'Wall & Walkway',
+        heading: 'Measure Your Walls and Walking Space',
         paragraphs: [
-          'In Bangalore apartments around Indiranagar, Whitefield, HSR, and Bellandur, living-dining rooms often share one open wall or sit beside a balcony sliding door. Buying a fixed 9ft x 6ft showroom L-shape often blocks the balcony track or leaves an awkward gap.',
+          'In most Bangalore flats around Indiranagar, Whitefield, HSR, and Bellandur, the living room opens straight to a balcony sliding door. Fixed 9ft x 6ft showroom sofas often end up blocking half that door.',
         ],
         bullets: [
-          'Measure the main back wall and return wall from skirting board to doorway trim.',
-          'Keep 16 to 18 inches between the sofa front and your coffee table.',
-          'Leave at least 30 inches of clear walkway path toward the balcony or dining table.',
-          'Standard seat depth is 22–24 inches (total sofa depth 34–38 inches); go deeper (26+ inches) if someone in the home is over 6 feet tall.',
+          'Measure both walls from the corner out to the door frame or switchboard.',
+          'Leave 16 to 18 inches between the sofa and your coffee table.',
+          'Keep at least 30 inches clear for walking to the balcony or dining area.',
+          'Standard seat depth is 22 to 24 inches; go 26+ inches if someone at home is over 6 feet tall.',
         ],
       },
       {
         id: 'chaise-orientation',
-        heading: 'Left-Hand vs. Right-Hand Chaise: Avoid the Classic Mistake',
+        jumpLabel: 'Left vs. Right Chaise',
+        heading: 'Left-Hand vs. Right-Hand Chaise',
         paragraphs: [
-          'Always stand directly facing the front of where the sofa will sit (looking at the backrest). If the extended lounge chaise is on your left hand, that is a Left-Arm Facing (LAF) chaise; if it extends on your right hand, it is Right-Arm Facing (RAF).',
+          'Stand facing where the sofa will go (looking at the backrest). If the long lounge side is on your left hand, ask for a left-side chaise. If it is on your right hand, ask for a right-side chaise.',
         ],
         table: {
-          headers: ['Room Layout', 'Recommended Setup', 'Why It Works'],
+          headers: ['Room Setup', 'What Works Best', 'Why'],
           rows: [
-            ['Balcony door on the right', 'Left-side chaise or open end', 'Keeps sliding door track unobstructed'],
-            ['Corner wall on both sides', 'Symmetrical corner suite + ottoman', 'Maximizes seating for 5–6 people'],
-            ['Narrow apartment living room', '3-seat sofa + movable bench ottoman', 'Acts as a chaise without locking one side'],
+            ['Balcony door on the right', 'Left-side chaise', 'Keeps the sliding door clear'],
+            ['Corner wall on both sides', 'Corner L-shape + ottoman', 'Fits 5 to 6 people easily'],
+            ['Narrow living room', '3-seat sofa + movable ottoman', 'Gives you a chaise without locking one side'],
           ],
         },
       },
       {
         id: 'lift-clearance',
-        heading: 'Check Your Lift, Stairwell & Front Door',
+        jumpLabel: 'Lift & Door Check',
+        heading: 'Check Your Lift and Main Door',
         paragraphs: [
-          'Before building a long 8-foot or 9-foot sectional, measure your apartment service lift diagonal and main door width. When lifts are tight, we split the L-shape into two interlocking solid-wood sections with hidden brackets so it moves in easily and locks rock-solid inside your flat.',
+          'If you are ordering an 8-foot or 9-foot sofa, measure your service lift and main door first. When lifts are small, we build the L-shape in two separate wood sections that lock together inside your flat.',
         ],
       },
     ],
@@ -162,9 +169,9 @@ export const BANGALORE_GUIDES: GuideArticle[] = [
   {
     slug: 'when-to-reupholster-vs-replace-sofa-bangalore',
     title: 'When to Reupholster vs. Replace an Old Sofa in Bangalore',
-    shortTitle: 'Reupholster vs. Replace Guide',
+    shortTitle: 'Reupholster vs. Replace',
     metaDescription:
-      '4-point frame and cushion checklist to decide whether sofa reupholstery or buying a new custom sofa makes more sense in Bangalore.',
+      'How to tell if your old sofa in Bangalore is worth repairing and reupholstering or if you should replace it.',
     keywords:
       'sofa reupholstery vs new sofa bangalore, sofa repair cost bangalore, should I reupholster my sofa bangalore, godrej sofa repair hal bangalore',
     categoryLabel: 'Repair & Restoration',
@@ -173,11 +180,11 @@ export const BANGALORE_GUIDES: GuideArticle[] = [
     dateModified: '2026-12-10',
     heroImage: '/portfolio/sofa-28.jpg',
     heroAlt: 'Reupholstered ivory corner sofa suite finished at Yadhu Associates HAL Bangalore',
-    tldr: 'Reupholster if the sofa has a heavy solid wood frame, comfortable proportions, and only suffers from peeling leatherette or flat cushions. Replace if the inner frame is swollen particleboard, termite-damaged, or does not fit your room.',
+    tldr: 'If the wood frame is still heavy and solid, reupholstering usually saves 40 to 60% compared to buying a new sofa of the same quality. Replace it if the frame is swollen particleboard or eaten by termites.',
     primaryTarget: {
       label: 'Sofa Repair & Reupholstery Bangalore',
       to: '/sofa-repair-bangalore',
-      description: 'Send photos on WhatsApp (+91 9341133441) for an honest repair vs. replace check.',
+      description: 'Send photos on WhatsApp (+91 9341133441) and we will tell you honestly if it is worth repairing.',
     },
     secondaryTarget: {
       label: 'Custom Sofas Bangalore',
@@ -185,31 +192,33 @@ export const BANGALORE_GUIDES: GuideArticle[] = [
     },
     sections: [
       {
-        id: 'four-point-check',
-        heading: 'The 4-Point Sofa Frame & Cushion Check',
+        id: 'frame-check',
+        jumpLabel: 'Frame Check',
+        heading: 'How to Check If Your Sofa Frame Is Worth Saving',
         paragraphs: [
-          'Older Bangalore sofas and branded units (like Godrej Interio or solid teak frames) were often built with heavier timber than budget online sofas sold today. A quick check tells you whether restoring it will save you 40 to 60%.',
+          'Older Bangalore sofas and branded ones like Godrej Interio often have much thicker wood inside than budget sofas sold online today. A quick look tells you whether repair makes sense.',
         ],
         table: {
-          headers: ['Check', 'Worth Reupholstering', 'Better to Replace'],
+          headers: ['Part', 'Worth Repairing', 'Better to Replace'],
           rows: [
-            ['Frame Weight & Timber', 'Heavy, rigid solid wood with minor joint wobble', 'Water-swollen MDF/particleboard or termite dust'],
-            ['Seat Cushion Feel', 'Sagging foam or stretched webbing only', 'Broken proprietary metal recliner chassis beyond repair'],
-            ['Outer Cover', 'Peeling PU leatherette, pet scratches, faded cloth', 'Layout/size no longer fits your new living room'],
-            ['Proportions', 'Seat height and back angle still feel comfortable', 'Seat is too shallow, low, or cramped for your family'],
+            ['Inner Frame', 'Heavy solid wood (even if a joint is loose)', 'Swollen MDF/particleboard or termite damage'],
+            ['Cushions', 'Flat foam or loose webbing', 'Broken imported recliner mechanism with no parts'],
+            ['Cover', 'Peeling leatherette, pet scratches, or stains', 'Sofa size does not fit your new flat'],
+            ['Comfort', 'Seat height and back angle still feel good', 'Frame is too low or shallow for you'],
           ],
         },
       },
       {
-        id: 'what-happens-during-repair',
-        heading: 'What Actually Gets Replaced During Reupholstery',
+        id: 'what-gets-replaced',
+        jumpLabel: 'What Gets Replaced',
+        heading: 'What We Actually Change During Repair',
         paragraphs: [
-          'Real reupholstery is not stitching a loose slipcover over old foam. At our HAL 3rd Stage shop, we strip the old cover down to the bare wood, tighten corner blocks, swap worn elastic webbing, fit new high-density foam, and tailor fresh upholstery with neat piping and double-stitching.',
+          'We strip the old cloth or leatherette down to the bare wood frame, tighten loose joints, swap out old webbing, put in fresh high-density foam, and stitch the new cover.',
         ],
         bullets: [
-          'Upgrade cushion firmness (firmer seat or softer back pillows) during the same job.',
-          'Switch peeling faux leather to pet-friendly fabric or higher-grade upholstery.',
-          'Drop by HAL 3rd Stage mid-repair to see the bare frame and new foam before closing.',
+          'You can change the cushion feel (firmer or softer) while we redo it.',
+          'Easy to switch from peeling faux leather to fabric or better leatherette.',
+          'You can visit our HAL 3rd Stage shop mid-repair to see the bare frame and new foam.',
         ],
       },
     ],
