@@ -12,7 +12,7 @@
   margin: 0 auto;
   display: flex;
   flex-direction: column;
-  gap: 4rem;
+  gap: 3rem;
 }
 
 .intent-breadcrumb {
@@ -315,6 +315,38 @@
   gap: 1.25rem;
 }
 
+.intent-steps-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  list-style: none;
+}
+
+.intent-step-chip {
+  background-color: var(--color-surface-card);
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  padding: 1.1rem 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.intent-step-chip h3 {
+  font-family: var(--font-sans);
+  font-size: 0.94rem;
+  font-weight: 600;
+  text-transform: none;
+  color: var(--color-text);
+}
+
+.intent-step-chip p {
+  font-size: 0.84rem;
+  line-height: 1.48;
+  color: var(--color-text-muted);
+  font-weight: 300;
+}
+
 .intent-crosslink-banner {
   background-color: var(--color-bg-alt);
   border: 1px solid var(--color-border-strong);
@@ -346,7 +378,8 @@
     grid-template-columns: 1fr;
   }
 
-  .intent-showcase-grid {
+  .intent-showcase-grid,
+  .intent-steps-row {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
@@ -366,6 +399,7 @@
 
   .intent-cards-grid,
   .intent-showcase-grid,
+  .intent-steps-row,
   .intent-reviews-grid {
     grid-template-columns: 1fr;
   }

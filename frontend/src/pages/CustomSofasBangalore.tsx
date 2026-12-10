@@ -11,28 +11,26 @@ import { buildCustomSofasJsonLd } from '../utils/schema';
 
 const CUSTOM_BUILD_SPECS = [
   {
-    title: 'Exact Room Sizing & Layout Fit',
-    summary:
-      'Every apartment and villa living room in Bangalore has different wall clearances, pillar offsets, and balcony doors. We build to your floor plan instead of forcing fixed showroom sizes.',
+    title: 'Exact Room Sizing & Layout',
+    summary: 'Built to your floor plan instead of fixed showroom dimensions.',
     bullets: [
-      'Custom wall-to-wall length, seat depth, and back height',
-      'Left-hand or right-hand chaise orientation for L-shape sectionals',
-      'Custom seat height and firmer foam support for taller builds',
+      'Custom wall length, seat depth & back height',
+      'Left or right chaise for L-shape sectionals',
+      'Tailored support for taller or heavier builds',
     ],
   },
   {
-    title: 'Hardwood Frame, Foam & 500+ Swatches',
-    summary:
-      'Drop by our HAL 3rd Stage & Murugeshpalya shop to compare frame timber, test cushion firmness, and flip through over 500 fabric, suede, velvet, and Italian leather books.',
+    title: 'Hardwood Frame & 500+ Swatches',
+    summary: 'Compare timber, foam firmness, and fabrics at our HAL 3rd Stage shop.',
     bullets: [
-      'Solid hardwood inner framework built for multi-year daily use',
-      'High-density and memory foam combinations tailored to preference',
-      'Pet-friendly tight weaves, spill-resistant fabrics, and genuine leather',
+      'Solid hardwood inner frame',
+      'High-density and memory foam layers',
+      'Pet-friendly weaves, velvets & Italian leather',
     ],
   },
 ];
 
-const FEATURED_CUSTOM_IDS = [1, 28, 2, 30, 25, 32, 40, 42];
+const FEATURED_CUSTOM_IDS = [1, 28, 30, 42];
 
 const CustomSofasBangalore = () => {
   const jsonLd = useMemo(() => buildCustomSofasJsonLd(), []);
@@ -49,7 +47,7 @@ const CustomSofasBangalore = () => {
     () =>
       VERIFIED_GOOGLE_REVIEWS.filter((r) =>
         /custom|l shaped|l-shaped|sofa with bed|made for me|share.*design/i.test(r.text)
-      ).slice(0, 6),
+      ).slice(0, 3),
     []
   );
 

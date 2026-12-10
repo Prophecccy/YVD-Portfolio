@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowLeft, ArrowUpRight, MapPin, MessageCircle, Phone, Star } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight, ChevronDown, MapPin, MessageCircle, Phone, Star } from 'lucide-react';
 import SeoHead from './SeoHead';
 import { BANGALORE_SERVICE_AREAS, BESPOKE_PROCESS_STEPS } from '../data/faq';
 import type { FaqItem } from '../data/faq';
@@ -129,12 +129,12 @@ const IntentPageShell: React.FC<IntentPageShellProps> = ({
         {/* Shared 4-Step Bangalore Workshop Workflow */}
         <section aria-label="Bangalore Workshop Process">
           <div className="intent-section-head">
-            <span className="intent-eyebrow">HAL 3rd Stage Workshop Process</span>
-            <h2>How It Works in Bangalore</h2>
+            <span className="intent-eyebrow">HAL 3rd Stage Workshop</span>
+            <h2>How It Works</h2>
           </div>
-          <ol className="intent-cards-grid">
+          <ol className="intent-steps-row">
             {BESPOKE_PROCESS_STEPS.map((item) => (
-              <li key={item.step} className="intent-card">
+              <li key={item.step} className="intent-step-chip">
                 <span className="intent-sofa-meta">Step 0{item.step}</span>
                 <h3>{item.title}</h3>
                 <p>{item.detail}</p>
@@ -187,18 +187,21 @@ const IntentPageShell: React.FC<IntentPageShellProps> = ({
           </ul>
         </div>
 
-        {/* Focused FAQs */}
+        {/* Focused FAQs (Collapsed Accordion) */}
         <section aria-label={faqTitle}>
           <div className="intent-section-head">
-            <span className="intent-eyebrow">Frequently Asked Questions</span>
+            <span className="intent-eyebrow">Quick Answers</span>
             <h2>{faqTitle}</h2>
           </div>
-          <div className="faq-grid">
+          <div className="faq-accordion-list">
             {faqs.map((item) => (
-              <article key={item.id} className="faq-card">
-                <h4>{item.question}</h4>
-                <p>{item.answer}</p>
-              </article>
+              <details key={item.id} className="faq-accordion-item">
+                <summary className="faq-accordion-trigger">
+                  <span>{item.question}</span>
+                  <ChevronDown size={16} className="faq-accordion-icon" aria-hidden="true" />
+                </summary>
+                <p className="faq-accordion-answer">{item.answer}</p>
+              </details>
             ))}
           </div>
         </section>

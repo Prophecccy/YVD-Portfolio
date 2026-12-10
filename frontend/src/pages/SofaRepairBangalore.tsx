@@ -8,23 +8,21 @@ import { buildSofaRepairJsonLd } from '../utils/schema';
 
 const REPAIR_SCOPE_CARDS = [
   {
-    title: 'Full Reupholstery & Stitching Renewal',
-    summary:
-      'Strip worn, peeled leatherette or stained cloth right down to the frame and recover your sofa in fresh fabric, velvet, suede, or durable leatherette.',
+    title: 'Full Reupholstery & Stitching',
+    summary: 'Strip worn leatherette or cloth down to the frame and recover in fresh fabric.',
     bullets: [
-      'Over 500 swatch books including pet-friendly & stain-resistant weaves',
-      'Neat double-stitching, piping, button tufting, and channel fluting',
-      'Matching cushion covers, bolsters, and dining chair recovering',
+      '500+ pet-friendly, velvet & leatherette swatches',
+      'Double-stitching, piping & button tufting',
+      'Cushion covers, bolsters & dining chairs',
     ],
   },
   {
-    title: 'Foam, Frame & Branded Sofa Repair',
-    summary:
-      'Sagging seats and creaking joints usually do not mean the whole sofa is waste. We rebuild the support inside so your solid frame outlasts a cheap replacement.',
+    title: 'Foam, Frame & Branded Sofas',
+    summary: 'Rebuild sagging support inside so a solid wood frame outlasts cheap replacements.',
     bullets: [
-      'High-density seat & backrest foam refilling plus elastic webbing replacement',
-      'Hardwood frame joint tightening, leg replacement, and pull-out bed repair',
-      'Branded sofa & recliner restoration (including Godrej Interio)',
+      'High-density foam & elastic webbing replacement',
+      'Wood joint tightening & pull-out bed repair',
+      'Branded sofa & recliner repair (including Godrej Interio)',
     ],
   },
 ];
@@ -36,7 +34,7 @@ const SofaRepairBangalore = () => {
     () =>
       VERIFIED_GOOGLE_REVIEWS.filter((r) =>
         /repair|reupholster|upholster|restored|renew|godrej|discard/i.test(r.text)
-      ).slice(0, 6),
+      ).slice(0, 3),
     []
   );
 

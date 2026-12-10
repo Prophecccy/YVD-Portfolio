@@ -128,10 +128,6 @@ function renderHomeSnapshot({
   faqs,
   sofas,
   reviews,
-  categoryLinks,
-  comparisonRows,
-  processSteps,
-  reupholsterySnippet,
 }) {
   const servicesHtml = services
     .map(
@@ -140,32 +136,8 @@ function renderHomeSnapshot({
           <h3>${escapeHtml(s.title)}</h3>
           <p>${escapeHtml(s.summary)}</p>
           <ul>${s.highlights.map((h) => `<li>${escapeHtml(h)}</li>`).join('')}</ul>
+          <p><a href="${escapeHtml(s.ctaHref)}">${escapeHtml(s.ctaLabel)}</a></p>
         </article>`
-    )
-    .join('');
-
-  const categoryLinksHtml = categoryLinks
-    .map(
-      (c) => `
-        <li><a href="${escapeHtml(c.href)}">${escapeHtml(c.label)}</a>: ${escapeHtml(c.description)}</li>`
-    )
-    .join('');
-
-  const comparisonHtml = comparisonRows
-    .map(
-      (row) => `
-        <tr>
-          <th scope="row">${escapeHtml(row.feature)}</th>
-          <td>${escapeHtml(row.yadhu)}</td>
-          <td>${escapeHtml(row.showroom)}</td>
-        </tr>`
-    )
-    .join('');
-
-  const processHtml = processSteps
-    .map(
-      (p) => `
-        <li><strong>${escapeHtml(p.title)}:</strong> ${escapeHtml(p.detail)}</li>`
     )
     .join('');
 
@@ -228,20 +200,8 @@ function renderHomeSnapshot({
           </ul>
         </section>
         <section id="services">
-          <h2>Custom Sofas &amp; Sofa Restoration in Bangalore</h2>
+          <h2>Custom Sofas &amp; Sofa Repair in Bangalore</h2>
           ${servicesHtml}
-          <h3>Explore Made-to-Order Silhouettes</h3>
-          <ul>${categoryLinksHtml}</ul>
-          <h3>${escapeHtml(reupholsterySnippet.question)}</h3>
-          <p>${escapeHtml(reupholsterySnippet.answer)}</p>
-          <table>
-            <thead>
-              <tr><th scope="col">Criteria</th><th scope="col">Yadhu Associates</th><th scope="col">Off-the-Rack Showroom</th></tr>
-            </thead>
-            <tbody>${comparisonHtml}</tbody>
-          </table>
-          <h3>How to Commission a Custom Sofa or Repair in Bangalore</h3>
-          <ol>${processHtml}</ol>
           <p>Areas served in Bangalore: ${escapeHtml(areas.join(', '))}</p>
         </section>
         <section id="portfolio">
@@ -439,10 +399,6 @@ async function run() {
       faqs: faqMod.FAQ_ITEMS,
       sofas: sofasMod.SOFA_CATALOG,
       reviews: reviewsMod.VERIFIED_GOOGLE_REVIEWS,
-      categoryLinks: faqMod.CATEGORY_QUICK_LINKS,
-      comparisonRows: faqMod.SOFA_COMPARISON_ROWS,
-      processSteps: faqMod.BESPOKE_PROCESS_STEPS,
-      reupholsterySnippet: faqMod.REUPHOLSTERY_VS_NEW_SNIPPET,
     });
 
     const librarySnapshot = renderLibrarySnapshot({
