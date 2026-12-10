@@ -5,6 +5,8 @@ import {
   SITE_URL,
   BRAND_NAME,
   BRAND_ALTERNATE_NAME,
+  FOUNDER_NAME,
+  FOUNDER_TITLE,
   BRAND_PHONE,
   BRAND_EMAIL,
   GOOGLE_MAPS_URL,
@@ -17,6 +19,7 @@ import {
 
 const BUSINESS_ID = `${SITE_URL}/#business`;
 const WEBSITE_ID = `${SITE_URL}/#website`;
+const FOUNDER_ID = `${SITE_URL}/#founder`;
 
 const CATEGORY_NAME_MAP: Record<string, string> = {
   sectional: 'Custom L-Shaped & Corner Sectional',
@@ -24,6 +27,16 @@ const CATEGORY_NAME_MAP: Record<string, string> = {
   loveseat: 'Custom Two-Seat Loveseat',
   chair: 'Custom Accent Chair & Cinema Recliner',
 };
+
+export function buildFounderSchema() {
+  return {
+    '@type': 'Person',
+    '@id': FOUNDER_ID,
+    name: FOUNDER_NAME,
+    jobTitle: FOUNDER_TITLE,
+    worksFor: { '@id': BUSINESS_ID },
+  };
+}
 
 export function buildLocalBusinessSchema() {
   const featuredReviews = VERIFIED_GOOGLE_REVIEWS.slice(0, 8).map((review) => ({
@@ -46,6 +59,7 @@ export function buildLocalBusinessSchema() {
     '@id': BUSINESS_ID,
     name: BRAND_NAME,
     alternateName: BRAND_ALTERNATE_NAME,
+    founder: { '@id': FOUNDER_ID },
     url: `${SITE_URL}/`,
     logo: `${SITE_URL}/logo.png`,
     image: [
@@ -136,6 +150,7 @@ export function buildHomeJsonLd() {
     '@context': 'https://schema.org',
     '@graph': [
       buildWebsiteSchema(),
+      buildFounderSchema(),
       buildLocalBusinessSchema(),
       {
         '@type': 'WebPage',
@@ -144,6 +159,7 @@ export function buildHomeJsonLd() {
         name: 'Yadhu Associates | Custom Sofas, Sectionals & Sofa Repair in Bangalore',
         datePublished: CONTENT_DATE_PUBLISHED,
         dateModified: CONTENT_DATE_MODIFIED,
+        author: { '@id': FOUNDER_ID },
         isPartOf: { '@id': WEBSITE_ID },
         about: { '@id': BUSINESS_ID },
         inLanguage: 'en-IN',
@@ -228,6 +244,7 @@ export function buildCustomSofasJsonLd() {
     '@context': 'https://schema.org',
     '@graph': [
       buildWebsiteSchema(),
+      buildFounderSchema(),
       buildLocalBusinessSchema(),
       {
         '@type': 'WebPage',
@@ -236,6 +253,7 @@ export function buildCustomSofasJsonLd() {
         name: 'Custom Sofas & L-Shaped Sectionals in Bangalore | Yadhu Associates',
         datePublished: CONTENT_DATE_PUBLISHED,
         dateModified: CONTENT_DATE_MODIFIED,
+        author: { '@id': FOUNDER_ID },
         isPartOf: { '@id': WEBSITE_ID },
         about: { '@id': BUSINESS_ID },
         inLanguage: 'en-IN',
@@ -284,6 +302,7 @@ export function buildSofaRepairJsonLd() {
     '@context': 'https://schema.org',
     '@graph': [
       buildWebsiteSchema(),
+      buildFounderSchema(),
       buildLocalBusinessSchema(),
       {
         '@type': 'WebPage',
@@ -292,6 +311,7 @@ export function buildSofaRepairJsonLd() {
         name: 'Sofa Repair, Cushion Refilling & Reupholstery in Bangalore | Yadhu Associates',
         datePublished: CONTENT_DATE_PUBLISHED,
         dateModified: CONTENT_DATE_MODIFIED,
+        author: { '@id': FOUNDER_ID },
         isPartOf: { '@id': WEBSITE_ID },
         about: { '@id': BUSINESS_ID },
         inLanguage: 'en-IN',

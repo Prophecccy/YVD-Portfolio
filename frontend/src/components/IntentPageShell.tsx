@@ -7,6 +7,8 @@ import type { FaqItem } from '../data/faq';
 import type { GoogleReview } from '../utils/reviewFilter';
 import {
   BRAND_PHONE_DISPLAY,
+  FOUNDER_NAME,
+  FOUNDER_TITLE,
   GOOGLE_RATING_VALUE,
   GOOGLE_REVIEW_COUNT,
   type RouteSeoConfig,
@@ -20,6 +22,8 @@ interface IntentPageShellProps {
   headlineLead: string;
   headlineAccent: string;
   leadText: string;
+  tldr: string;
+  specsAnchorLabel: string;
   heroImageSrc: string;
   heroImageAlt: string;
   whatsappHref: string;
@@ -45,6 +49,8 @@ const IntentPageShell: React.FC<IntentPageShellProps> = ({
   headlineLead,
   headlineAccent,
   leadText,
+  tldr,
+  specsAnchorLabel,
   heroImageSrc,
   heroImageAlt,
   whatsappHref,
@@ -123,11 +129,27 @@ const IntentPageShell: React.FC<IntentPageShellProps> = ({
           </figure>
         </section>
 
+        {/* TL;DR + Jump Links + Workshop Accountability */}
+        <div className="intent-tldr-bar" aria-label="Page summary and quick navigation">
+          <div className="intent-tldr-copy">
+            <span className="intent-tldr-meta">
+              TL;DR &bull; Supervised by {FOUNDER_NAME} ({FOUNDER_TITLE}) &bull; Updated Dec 2026
+            </span>
+            <p>{tldr}</p>
+          </div>
+          <nav className="intent-jump-links" aria-label="Jump to section">
+            <a href="#specs" className="intent-jump-pill">{specsAnchorLabel}</a>
+            <a href="#process" className="intent-jump-pill">How It Works</a>
+            <a href="#reviews" className="intent-jump-pill">Reviews</a>
+            <a href="#faq" className="intent-jump-pill">FAQs</a>
+          </nav>
+        </div>
+
         {/* Page-Specific Sections */}
         {children}
 
         {/* Shared 4-Step Bangalore Workshop Workflow */}
-        <section aria-label="Bangalore Workshop Process">
+        <section id="process" aria-label="Bangalore Workshop Process">
           <div className="intent-section-head">
             <span className="intent-eyebrow">HAL 3rd Stage Workshop</span>
             <h2>How It Works</h2>
@@ -144,7 +166,7 @@ const IntentPageShell: React.FC<IntentPageShellProps> = ({
         </section>
 
         {/* Verified Bangalore Client Reviews */}
-        <section aria-label={reviewsTitle}>
+        <section id="reviews" aria-label={reviewsTitle}>
           <div className="intent-section-head">
             <span className="intent-eyebrow">Verified Google 5-Star Reviews</span>
             <h2>{reviewsTitle}</h2>
@@ -188,7 +210,7 @@ const IntentPageShell: React.FC<IntentPageShellProps> = ({
         </div>
 
         {/* Focused FAQs (Collapsed Accordion) */}
-        <section aria-label={faqTitle}>
+        <section id="faq" aria-label={faqTitle}>
           <div className="intent-section-head">
             <span className="intent-eyebrow">Quick Answers</span>
             <h2>{faqTitle}</h2>

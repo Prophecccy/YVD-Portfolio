@@ -51,6 +51,8 @@ const SofaRepairBangalore = () => {
       headlineLead="Sofa Repair & Reupholstery"
       headlineAccent="in Bangalore."
       leadText="Give a solid sofa frame a second life. From sagging seat cushions and peeling leatherette to broken wood joints and branded sofa restoration (including Godrej Interio), our HAL 3rd Stage workshop handles complete repairs across Bangalore."
+      tldr="Complete sofa reupholstery, high-density foam refilling, frame joint repair, and branded sofa restoration in HAL 3rd Stage, Bangalore, often saving 40–60% vs. buying new. WhatsApp photos to +91 9341133441."
+      specsAnchorLabel="Repair Scope"
       heroImageSrc="/portfolio/sofa-28.jpg"
       heroImageAlt="Restored and upholstered ivory sofa suite by Yadhu Associates Bangalore"
       whatsappHref="https://wa.me/919341133441?text=Hi%20Yadhu%20Associates%2C%20I%20am%20sharing%20photos%20for%20a%20sofa%20repair%20%2F%20reupholstery%20quote%20in%20Bangalore."
@@ -68,7 +70,7 @@ const SofaRepairBangalore = () => {
       crosslinkTo="/library"
     >
       {/* What We Repair */}
-      <section aria-label="Sofa Repair Services">
+      <section id="specs" aria-label="Sofa Repair Services">
         <div className="intent-section-head">
           <span className="intent-eyebrow">What Our Workshop Fixes</span>
           <h2>Complete Sofa Restoration Under One Roof</h2>

@@ -64,6 +64,8 @@ const CustomSofasBangalore = () => {
       headlineLead="Custom Sofas & Sectionals"
       headlineAccent="in Bangalore."
       leadText="Made-to-measure L-shaped sectionals, three-seat and four-seat grand sofas, pull-out sofa-cum-beds, loveseats, and home theater recliners built directly in our HAL 3rd Stage workshop for Bangalore homes and commercial lounges."
+      tldr="Custom-sized sofas built from scratch in HAL 3rd Stage, Bangalore on solid hardwood frames with 500+ fabric and leather swatches. WhatsApp room measurements to +91 9341133441 for a quote."
+      specsAnchorLabel="Specs & Builds"
       heroImageSrc="/portfolio/sofa-1.jpg"
       heroImageAlt="Custom taupe five-seat L-shaped sectional sofa built in Bangalore by Yadhu Associates"
       whatsappHref="https://wa.me/919341133441?text=Hi%20Yadhu%20Associates%2C%20I%20want%20a%20quote%20for%20a%20custom%20sofa%20in%20Bangalore."
@@ -81,7 +83,7 @@ const CustomSofasBangalore = () => {
       crosslinkTo="/sofa-repair-bangalore"
     >
       {/* Engineering & Materials Specs */}
-      <section aria-label="Custom Sofa Specifications">
+      <section id="specs" aria-label="Custom Sofa Specifications">
         <div className="intent-section-head">
           <span className="intent-eyebrow">Built From Scratch in Bangalore</span>
           <h2>Tailored Fit, Not Off-the-Rack Compromise</h2>

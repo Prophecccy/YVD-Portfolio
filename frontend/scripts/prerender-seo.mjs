@@ -256,6 +256,8 @@ function renderCustomSofasSnapshot({ seo, areas, faqs, sofas, categoryLinks, pro
     <div data-seo-snapshot="true" style="${SEO_SNAPSHOT_STYLE}">
       <main>
         <h1>Custom Sofas &amp; Sectionals in Bangalore.</h1>
+        <p>Supervised by ${escapeHtml(seo.FOUNDER_NAME)} (${escapeHtml(seo.FOUNDER_TITLE)}) | Updated Dec 2026</p>
+        <p>TL;DR: Custom-sized sofas built from scratch in HAL 3rd Stage, Bangalore on solid hardwood frames with 500+ fabric and leather swatches. WhatsApp room measurements to +91 9341133441 for a quote.</p>
         <p>Made-to-measure L-shaped sectionals, three-seat and four-seat grand sofas, pull-out sofa-cum-beds, loveseats, and home theater recliners built directly in our HAL 3rd Stage &amp; Murugeshpalya workshop for Bangalore homes.</p>
         <ul>${categoryLinks.map((c) => `<li><a href="${escapeHtml(c.href)}">${escapeHtml(c.label)}</a>: ${escapeHtml(c.description)}</li>`).join('')}</ul>
         <ol>${processSteps.map((p) => `<li><strong>${escapeHtml(p.title)}:</strong> ${escapeHtml(p.detail)}</li>`).join('')}</ol>
@@ -272,6 +274,8 @@ function renderSofaRepairSnapshot({ seo, areas, faqs, comparisonRows, reupholste
     <div data-seo-snapshot="true" style="${SEO_SNAPSHOT_STYLE}">
       <main>
         <h1>Sofa Repair &amp; Reupholstery in Bangalore.</h1>
+        <p>Supervised by ${escapeHtml(seo.FOUNDER_NAME)} (${escapeHtml(seo.FOUNDER_TITLE)}) | Updated Dec 2026</p>
+        <p>TL;DR: Complete sofa reupholstery, high-density foam refilling, frame joint repair, and branded sofa restoration in HAL 3rd Stage, Bangalore, often saving 40–60% vs. buying new. WhatsApp photos to +91 9341133441.</p>
         <p>From sagging seat cushions and peeling leatherette to broken wood joints and branded sofa restoration (including Godrej Interio), our HAL 3rd Stage &amp; Murugeshpalya workshop handles complete sofa repairs across Bangalore.</p>
         <h2>${escapeHtml(reupholsterySnippet.question)}</h2>
         <p>${escapeHtml(reupholsterySnippet.answer)}</p>
