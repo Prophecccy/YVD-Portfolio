@@ -332,15 +332,15 @@ const Home = () => {
                   visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] } }
                 }}
               >
-                Every Yadhu Associates piece is built in our HAL 3rd Stage shop in Bangalore, whether we are making a new{' '}
-                <Link to="/library?category=sectional#archive-catalog" className="gold-link">
-                  custom L-shaped sectional
+                Every Yadhu Associates piece is built in our HAL 3rd Stage &amp; Murugeshpalya shop in Bangalore, whether we are making a{' '}
+                <Link to="/custom-sofas-bangalore" className="gold-link">
+                  custom sofa or L-shaped sectional
                 </Link>{' '}
-                or{' '}
-                <Link to="/library?category=chair#archive-catalog" className="gold-link">
-                  recliner &amp; accent chair
+                from scratch, or handling{' '}
+                <Link to="/sofa-repair-bangalore" className="gold-link">
+                  sofa repair &amp; reupholstery
                 </Link>{' '}
-                from scratch, or reupholstering your old sofa with fresh foam and fabric. Pick from over 500 fabric and Italian leather books on solid hardwood frames.
+                with fresh foam and fabric. Pick from over 500 fabric and Italian leather books on solid hardwood frames.
               </motion.p>
               
               <motion.ul 

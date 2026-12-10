@@ -109,7 +109,9 @@ function renderSharedFooterHtml(seo) {
         <p>Hours: Mon - Sat: 9:00 AM – 7:00 PM (Sun: Closed) | GSTIN: ${escapeHtml(seo.BRAND_GSTIN)}</p>
         <nav aria-label="Primary links">
           <a href="/">Home</a> |
-          <a href="/library">Bespoke Sofa Archive</a> |
+          <a href="/custom-sofas-bangalore">Custom Sofas Bangalore</a> |
+          <a href="/sofa-repair-bangalore">Sofa Repair Bangalore</a> |
+          <a href="/library">Bespoke Sofa Gallery</a> |
           <a href="/#services">Bangalore Services &amp; FAQ</a> |
           <a href="${escapeHtml(seo.GOOGLE_MAPS_URL)}">Google Business Profile</a>
         </nav>
@@ -288,6 +290,43 @@ function renderLibrarySnapshot({ seo, sofas }) {
     </div>`;
 }
 
+function renderCustomSofasSnapshot({ seo, areas, faqs, sofas, categoryLinks, processSteps }) {
+  const customFaqs = faqs.filter((f) => f.category !== 'sofa-repair');
+  return `
+    <div data-seo-snapshot="true" style="${SEO_SNAPSHOT_STYLE}">
+      <main>
+        <h1>Custom Sofas &amp; Sectionals in Bangalore.</h1>
+        <p>Made-to-measure L-shaped sectionals, three-seat and four-seat grand sofas, pull-out sofa-cum-beds, loveseats, and home theater recliners built directly in our HAL 3rd Stage &amp; Murugeshpalya workshop for Bangalore homes.</p>
+        <ul>${categoryLinks.map((c) => `<li><a href="${escapeHtml(c.href)}">${escapeHtml(c.label)}</a>: ${escapeHtml(c.description)}</li>`).join('')}</ul>
+        <ol>${processSteps.map((p) => `<li><strong>${escapeHtml(p.title)}:</strong> ${escapeHtml(p.detail)}</li>`).join('')}</ol>
+        <p>Catalog size: ${sofas.length} customizable sofa designs. Areas served: ${escapeHtml(areas.join(', '))}</p>
+        <section>${customFaqs.map((f) => `<article><h3>${escapeHtml(f.question)}</h3><p>${escapeHtml(f.answer)}</p></article>`).join('')}</section>
+      </main>
+      ${renderSharedFooterHtml(seo)}
+    </div>`;
+}
+
+function renderSofaRepairSnapshot({ seo, areas, faqs, comparisonRows, reupholsterySnippet, processSteps }) {
+  const repairFaqs = faqs.filter((f) => f.category !== 'custom-sofas');
+  return `
+    <div data-seo-snapshot="true" style="${SEO_SNAPSHOT_STYLE}">
+      <main>
+        <h1>Sofa Repair &amp; Reupholstery in Bangalore.</h1>
+        <p>From sagging seat cushions and peeling leatherette to broken wood joints and branded sofa restoration (including Godrej Interio), our HAL 3rd Stage &amp; Murugeshpalya workshop handles complete sofa repairs across Bangalore.</p>
+        <h2>${escapeHtml(reupholsterySnippet.question)}</h2>
+        <p>${escapeHtml(reupholsterySnippet.answer)}</p>
+        <table>
+          <thead><tr><th scope="col">Criteria</th><th scope="col">Yadhu Associates</th><th scope="col">Off-the-Rack Showroom</th></tr></thead>
+          <tbody>${comparisonRows.map((row) => `<tr><th scope="row">${escapeHtml(row.feature)}</th><td>${escapeHtml(row.yadhu)}</td><td>${escapeHtml(row.showroom)}</td></tr>`).join('')}</tbody>
+        </table>
+        <ol>${processSteps.map((p) => `<li><strong>${escapeHtml(p.title)}:</strong> ${escapeHtml(p.detail)}</li>`).join('')}</ol>
+        <p>Areas served: ${escapeHtml(areas.join(', '))}</p>
+        <section>${repairFaqs.map((f) => `<article><h3>${escapeHtml(f.question)}</h3><p>${escapeHtml(f.answer)}</p></article>`).join('')}</section>
+      </main>
+      ${renderSharedFooterHtml(seo)}
+    </div>`;
+}
+
 function buildLlmsFullText({
   seo,
   services,
@@ -390,6 +429,8 @@ async function run() {
 
     const homeJsonLd = schema.buildHomeJsonLd();
     const libraryJsonLd = schema.buildLibraryJsonLd();
+    const customSofasJsonLd = schema.buildCustomSofasJsonLd();
+    const sofaRepairJsonLd = schema.buildSofaRepairJsonLd();
 
     const homeSnapshot = renderHomeSnapshot({
       seo,
@@ -419,6 +460,32 @@ async function run() {
     libraryHtml = libraryHtml.replace('<div id="root"></div>', `<div id="root">${librarySnapshot}</div>`);
     fs.writeFileSync(path.join(distDir, 'library.html'), libraryHtml, 'utf8');
 
+    // 3. Pre-render Custom Sofas Bangalore -> dist/custom-sofas-bangalore.html
+    const customSofasSnapshot = renderCustomSofasSnapshot({
+      seo,
+      areas: faqMod.BANGALORE_SERVICE_AREAS,
+      faqs: faqMod.FAQ_ITEMS,
+      sofas: sofasMod.SOFA_CATALOG,
+      categoryLinks: faqMod.CATEGORY_QUICK_LINKS,
+      processSteps: faqMod.BESPOKE_PROCESS_STEPS,
+    });
+    let customSofasHtml = applyHeadSeo(baseTemplate, seo.CUSTOM_SOFAS_SEO, customSofasJsonLd);
+    customSofasHtml = customSofasHtml.replace('<div id="root"></div>', `<div id="root">${customSofasSnapshot}</div>`);
+    fs.writeFileSync(path.join(distDir, 'custom-sofas-bangalore.html'), customSofasHtml, 'utf8');
+
+    // 4. Pre-render Sofa Repair Bangalore -> dist/sofa-repair-bangalore.html
+    const sofaRepairSnapshot = renderSofaRepairSnapshot({
+      seo,
+      areas: faqMod.BANGALORE_SERVICE_AREAS,
+      faqs: faqMod.FAQ_ITEMS,
+      comparisonRows: faqMod.SOFA_COMPARISON_ROWS,
+      reupholsterySnippet: faqMod.REUPHOLSTERY_VS_NEW_SNIPPET,
+      processSteps: faqMod.BESPOKE_PROCESS_STEPS,
+    });
+    let sofaRepairHtml = applyHeadSeo(baseTemplate, seo.SOFA_REPAIR_SEO, sofaRepairJsonLd);
+    sofaRepairHtml = sofaRepairHtml.replace('<div id="root"></div>', `<div id="root">${sofaRepairSnapshot}</div>`);
+    fs.writeFileSync(path.join(distDir, 'sofa-repair-bangalore.html'), sofaRepairHtml, 'utf8');
+
     // 3. Generate llms-full.txt in both public/ and dist/
     const llmsFull = buildLlmsFullText({
       seo,
@@ -435,7 +502,7 @@ async function run() {
     fs.writeFileSync(path.join(distDir, 'llms-full.txt'), llmsFull, 'utf8');
 
     console.log(
-      `[prerender-seo] Generated dist/index.html, dist/library.html, and llms-full.txt (${sofasMod.SOFA_CATALOG.length} catalog items, ${faqMod.FAQ_ITEMS.length} FAQs).`
+      `[prerender-seo] Generated dist/index.html, dist/library.html, dist/custom-sofas-bangalore.html, dist/sofa-repair-bangalore.html, and llms-full.txt (${sofasMod.SOFA_CATALOG.length} catalog items, ${faqMod.FAQ_ITEMS.length} FAQs).`
     );
   } finally {
     await vite.close();

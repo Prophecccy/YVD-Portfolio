@@ -36,6 +36,7 @@ export interface CategoryQuickLink {
 
 export const BANGALORE_SERVICE_AREAS = [
   'HAL 3rd Stage',
+  'Murugeshpalya',
   'Indiranagar',
   'Domlur',
   'Koramangala',
@@ -46,6 +47,9 @@ export const BANGALORE_SERVICE_AREAS = [
   'Jayanagar',
   'JP Nagar',
   'Ulsoor',
+  'Sarjapur Road',
+  'Hebbal',
+  'Yelahanka',
   'Bengaluru',
 ] as const;
 
@@ -135,15 +139,15 @@ export const BANGALORE_SERVICES: ServiceOffering[] = [
     eyebrow: '01 · New Commissions',
     title: 'Custom Sofas & L-Shaped Sectionals',
     summary:
-      'Made-to-measure L-shaped sectionals, corner sofas, pull-out sofa-cum-beds, loveseats, and cinema recliners built at our HAL 3rd Stage workshop in Bangalore.',
+      'Made-to-measure L-shaped sectionals, corner sofas, pull-out sofa-cum-beds, loveseats, and cinema recliners built at our HAL 3rd Stage & Murugeshpalya workshop in Bangalore.',
     highlights: [
       'Exact length, seat depth, back height, and left or right chaise',
       'Solid hardwood frames with high-density or memory foam',
       'Over 500 fabric, velvet, suede, and Italian leather options',
       'Built for apartments, villas, home theaters, and commercial lounges',
     ],
-    ctaLabel: 'Browse Sofa Gallery',
-    ctaHref: '/library',
+    ctaLabel: 'Custom Sofas Bangalore',
+    ctaHref: '/custom-sofas-bangalore',
     ctaType: 'internal',
   },
   {
@@ -158,9 +162,9 @@ export const BANGALORE_SERVICES: ServiceOffering[] = [
       'Wood frame reinforcement, leg repair, and recliner servicing',
       'Repairs for custom and branded sofas (including Godrej Interio)',
     ],
-    ctaLabel: 'Send Sofa Photos on WhatsApp',
-    ctaHref: 'https://wa.me/919341133441?text=Hi%20Yadhu%20Associates%2C%20I%20would%20like%20a%20quote%20for%20sofa%20repair%20%2F%20custom%20sofa%20in%20Bangalore.',
-    ctaType: 'external',
+    ctaLabel: 'Sofa Repair Bangalore',
+    ctaHref: '/sofa-repair-bangalore',
+    ctaType: 'internal',
   },
 ];
 
@@ -226,6 +230,6 @@ export const FAQ_ITEMS: FaqItem[] = [
     category: 'workshop',
     question: 'Which areas in Bangalore do you serve and deliver to?',
     answer:
-      'From our HAL 3rd Stage workshop, we serve homes, interior designers, and commercial spaces across Bengaluru, including HAL, Indiranagar, Domlur, Koramangala, Whitefield, HSR Layout, Marathahalli, Bellandur, Ulsoor, and Jayanagar.',
+      'From our HAL 3rd Stage and Murugeshpalya workshop, we serve homes, interior designers, and commercial spaces across Bengaluru, including HAL, Murugeshpalya, Indiranagar, Domlur, Koramangala, Whitefield, HSR Layout, Marathahalli, Bellandur, Ulsoor, Jayanagar, Sarjapur Road, Hebbal, and Yelahanka.',
   },
 ];

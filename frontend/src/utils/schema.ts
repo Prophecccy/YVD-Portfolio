@@ -8,6 +8,7 @@ import {
   BRAND_PHONE,
   BRAND_EMAIL,
   GOOGLE_MAPS_URL,
+  INSTAGRAM_URL,
   GOOGLE_RATING_VALUE,
   GOOGLE_REVIEW_COUNT,
   CONTENT_DATE_PUBLISHED,
@@ -58,7 +59,7 @@ export function buildLocalBusinessSchema() {
     email: BRAND_EMAIL,
     priceRange: '₹₹–₹₹₹',
     hasMap: GOOGLE_MAPS_URL,
-    sameAs: [GOOGLE_MAPS_URL],
+    sameAs: [GOOGLE_MAPS_URL, INSTAGRAM_URL],
     address: {
       '@type': 'PostalAddress',
       streetAddress: '5th Cross, HAL 3rd Stage, Muniswamappa Layout, B.D.A. Main Road, HAL',
@@ -215,6 +216,118 @@ export function buildLibraryJsonLd() {
             url: `${SITE_URL}/library?category=${sofa.category}#archive-catalog`,
             creator: { '@id': BUSINESS_ID },
           },
+        })),
+      },
+    ],
+  };
+}
+
+export function buildCustomSofasJsonLd() {
+  const customFaqs = FAQ_ITEMS.filter((item) => item.category !== 'sofa-repair');
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      buildWebsiteSchema(),
+      buildLocalBusinessSchema(),
+      {
+        '@type': 'WebPage',
+        '@id': `${SITE_URL}/custom-sofas-bangalore#webpage`,
+        url: `${SITE_URL}/custom-sofas-bangalore`,
+        name: 'Custom Sofas & L-Shaped Sectionals in Bangalore | Yadhu Associates',
+        datePublished: CONTENT_DATE_PUBLISHED,
+        dateModified: CONTENT_DATE_MODIFIED,
+        isPartOf: { '@id': WEBSITE_ID },
+        about: { '@id': BUSINESS_ID },
+        inLanguage: 'en-IN',
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: 'Custom Sofas Bangalore',
+            item: `${SITE_URL}/custom-sofas-bangalore`,
+          },
+        ],
+      },
+      {
+        '@type': 'Service',
+        '@id': `${SITE_URL}/custom-sofas-bangalore#service`,
+        name: 'Custom Sofas & L-Shaped Sectionals in Bangalore',
+        serviceType: 'Custom Sofa Manufacturing',
+        provider: { '@id': BUSINESS_ID },
+        areaServed: BANGALORE_SERVICE_AREAS.map((area) => ({
+          '@type': 'Place',
+          name: `${area}, Bangalore, Karnataka, India`,
+        })),
+        description:
+          'Made-to-measure L-shaped sectionals, grand sofas, pull-out sofa-cum-beds, loveseats, wingback chairs, and cinema recliners crafted in HAL 3rd Stage, Bangalore.',
+      },
+      {
+        '@type': 'FAQPage',
+        '@id': `${SITE_URL}/custom-sofas-bangalore#faq`,
+        mainEntity: customFaqs.map((item) => ({
+          '@type': 'Question',
+          name: item.question,
+          acceptedAnswer: { '@type': 'Answer', text: item.answer },
+        })),
+      },
+    ],
+  };
+}
+
+export function buildSofaRepairJsonLd() {
+  const repairFaqs = FAQ_ITEMS.filter((item) => item.category !== 'custom-sofas');
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      buildWebsiteSchema(),
+      buildLocalBusinessSchema(),
+      {
+        '@type': 'WebPage',
+        '@id': `${SITE_URL}/sofa-repair-bangalore#webpage`,
+        url: `${SITE_URL}/sofa-repair-bangalore`,
+        name: 'Sofa Repair, Cushion Refilling & Reupholstery in Bangalore | Yadhu Associates',
+        datePublished: CONTENT_DATE_PUBLISHED,
+        dateModified: CONTENT_DATE_MODIFIED,
+        isPartOf: { '@id': WEBSITE_ID },
+        about: { '@id': BUSINESS_ID },
+        inLanguage: 'en-IN',
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: 'Sofa Repair Bangalore',
+            item: `${SITE_URL}/sofa-repair-bangalore`,
+          },
+        ],
+      },
+      {
+        '@type': 'Service',
+        '@id': `${SITE_URL}/sofa-repair-bangalore#service`,
+        name: 'Sofa Repair, Cushion Refilling & Reupholstery in Bangalore',
+        serviceType: 'Sofa Repair and Reupholstery',
+        provider: { '@id': BUSINESS_ID },
+        areaServed: BANGALORE_SERVICE_AREAS.map((area) => ({
+          '@type': 'Place',
+          name: `${area}, Bangalore, Karnataka, India`,
+        })),
+        description:
+          'Full sofa reupholstery, high-density cushion foam replacement, wood frame repair, recliner servicing, and branded sofa restoration across Bangalore.',
+      },
+      {
+        '@type': 'FAQPage',
+        '@id': `${SITE_URL}/sofa-repair-bangalore#faq`,
+        mainEntity: repairFaqs.map((item) => ({
+          '@type': 'Question',
+          name: item.question,
+          acceptedAnswer: { '@type': 'Answer', text: item.answer },
         })),
       },
     ],

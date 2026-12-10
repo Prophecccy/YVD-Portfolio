@@ -54,6 +54,14 @@ const Footer = () => {
                 <MessageCircle size={15} />
                 <span>WhatsApp: +91 9341133441</span>
               </a>
+              <a
+                href="https://www.instagram.com/yadhu_associates/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="card-pill"
+              >
+                <span>Instagram: @yadhu_associates</span>
+              </a>
               <a href="mailto:shashi.pavatheril@gmail.com" className="card-pill">
                 <Mail size={15} />
                 <span>shashi.pavatheril@gmail.com</span>
@@ -78,8 +86,10 @@ const Footer = () => {
         </div>
         <nav aria-label="Footer navigation" className="footer-nav-links">
           <Link to="/">Home</Link>
+          <Link to="/custom-sofas-bangalore">Custom Sofas Bangalore</Link>
+          <Link to="/sofa-repair-bangalore">Sofa Repair Bangalore</Link>
           <Link to="/library">Sofa Gallery</Link>
-          <a href="/#services">Services &amp; FAQ</a>
+          <a href="/#faq">FAQ</a>
         </nav>
         <div className="footer-copyright">
           &copy; {new Date().getFullYear()} 100% Bespoke Manufacturing. All Rights Reserved.

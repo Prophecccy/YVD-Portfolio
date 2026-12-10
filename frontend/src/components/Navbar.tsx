@@ -86,7 +86,8 @@ const Navbar = () => {
             </div>
             <div className="menu-links">
               <Link to="/" onClick={() => setMenuOpen(false)}>Home</Link>
-              <a href="#bespoke" onClick={(e) => handleHashNav(e, '#bespoke')}>Bespoke</a>
+              <Link to="/custom-sofas-bangalore" onClick={() => setMenuOpen(false)}>Custom Sofas Bangalore</Link>
+              <Link to="/sofa-repair-bangalore" onClick={() => setMenuOpen(false)}>Sofa Repair Bangalore</Link>
               <a href="#portfolio" onClick={(e) => handleHashNav(e, '#portfolio')}>Portfolio</a>
               <Link to="/library" onClick={() => setMenuOpen(false)} className="menu-highlight">Detailed Library</Link>
             </div>

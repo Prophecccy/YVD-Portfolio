@@ -5,6 +5,8 @@ import ScrollCompanion from './components/ScrollCompanion';
 import FlythroughLODStage from './components/FlythroughLODStage';
 import Home from './pages/Home';
 import Library from './pages/Library';
+import CustomSofasBangalore from './pages/CustomSofasBangalore';
+import SofaRepairBangalore from './pages/SofaRepairBangalore';
 import Footer from './components/Footer';
 import { syncPerfTierAttribute } from './utils/deviceTier';
 
@@ -38,6 +40,8 @@ function App() {
             <Routes>
               <Route path="/" element={<Home />} />
               <Route path="/library" element={<Library />} />
+              <Route path="/custom-sofas-bangalore" element={<CustomSofasBangalore />} />
+              <Route path="/sofa-repair-bangalore" element={<SofaRepairBangalore />} />
             </Routes>
           </main>
           <Footer />

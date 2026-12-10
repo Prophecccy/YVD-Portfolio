@@ -3,7 +3,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://www.yadhuassociates.in/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
@@ -16,8 +16,28 @@
     </image:image>
   </url>
   <url>
+    <loc>https://www.yadhuassociates.in/custom-sofas-bangalore</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://www.yadhuassociates.in/portfolio/sofa-1.jpg</image:loc>
+      <image:title>Custom L-Shaped Sectional Sofa Maker in Bangalore, Yadhu Associates</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.yadhuassociates.in/sofa-repair-bangalore</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://www.yadhuassociates.in/portfolio/sofa-28.jpg</image:loc>
+      <image:title>Sofa Repair &amp; Reupholstery Shop in HAL Bangalore, Yadhu Associates</image:title>
+    </image:image>
+  </url>
+  <url>
     <loc>https://www.yadhuassociates.in/library</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>

@@ -296,7 +296,7 @@ const ScrollCompanion: React.FC<ScrollCompanionProps> = ({ onFlythroughChange })
   const activeSection = sections[activeIndex] || sections[0];
   const isAtEnd = activeIndex >= sections.length - 1;
 
-  if (isLibrary) {
+  if (location.pathname !== '/') {
     return null;
   }
 
