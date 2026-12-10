@@ -76,3 +76,16 @@ export const SOFA_REPAIR_SEO: RouteSeoConfig = {
   ogImageAlt: 'Reupholstered and custom-finished sofa suite by Yadhu Associates Bangalore',
   ogType: 'website',
 };
+
+export const GUIDES_INDEX_SEO: RouteSeoConfig = {
+  path: '/guides',
+  canonicalUrl: `${SITE_URL}/guides`,
+  title: 'Bangalore Sofa Buying, Foam & Reupholstery Guides | Yadhu Associates',
+  description:
+    'Practical guides from our HAL 3rd Stage, Bangalore workshop: foam density, pet-friendly upholstery fabrics, L-shaped apartment measurements, and reupholster vs. replace checklists.',
+  keywords:
+    'sofa buying guide bangalore, sofa foam density guide, L shaped sofa sizing bangalore, reupholster vs replace sofa bangalore, Yadhu Associates guides',
+  ogImage: `${SITE_URL}/portfolio/sofa-1.jpg`,
+  ogImageAlt: 'Yadhu Associates Bangalore sofa sizing and fabric workshop guides',
+  ogType: 'website',
+};

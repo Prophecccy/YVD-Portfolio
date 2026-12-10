@@ -88,6 +88,7 @@ const Footer = () => {
           <Link to="/">Home</Link>
           <Link to="/custom-sofas-bangalore">Custom Sofas Bangalore</Link>
           <Link to="/sofa-repair-bangalore">Sofa Repair Bangalore</Link>
+          <Link to="/guides">Sofa Guides</Link>
           <Link to="/library">Sofa Gallery</Link>
           <a href="/#faq">FAQ</a>
         </nav>

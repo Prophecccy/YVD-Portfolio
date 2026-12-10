@@ -131,7 +131,15 @@ const CustomSofasBangalore = () => {
           <span className="intent-eyebrow">From Our Catalog ({SOFA_CATALOG.length} Designs)</span>
           <h2>Recent Custom Sofa &amp; Sectional Builds</h2>
           <p>
-            Every design below can be resized to your room measurements and upholstered in your choice of fabric or leather.
+            Every design below can be resized to your room measurements and upholstered in your choice of fabric or leather. Read our{' '}
+            <Link to="/guides/l-shaped-sofa-measurements-bangalore-apartments" className="gold-link">
+              L-shaped apartment sizing guide
+            </Link>{' '}
+            or{' '}
+            <Link to="/guides/sofa-foam-density-fabric-guide-bangalore" className="gold-link">
+              foam &amp; fabric guide
+            </Link>
+            .
           </p>
         </div>
         <div className="intent-showcase-grid">

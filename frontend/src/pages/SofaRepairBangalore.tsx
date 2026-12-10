@@ -1,4 +1,5 @@
 import { useMemo } from 'react';
+import { Link } from 'react-router-dom';
 import { Check } from 'lucide-react';
 import IntentPageShell from '../components/IntentPageShell';
 import { FAQ_ITEMS, REUPHOLSTERY_VS_NEW_SNIPPET, SOFA_COMPARISON_ROWS } from '../data/faq';
@@ -97,7 +98,12 @@ const SofaRepairBangalore = () => {
       <section className="snippet-card" aria-label="Reupholster vs Buy New Comparison">
         <span className="intent-eyebrow">Repair vs. Buying New</span>
         <h2>{REUPHOLSTERY_VS_NEW_SNIPPET.question}</h2>
-        <p className="snippet-definition">{REUPHOLSTERY_VS_NEW_SNIPPET.answer}</p>
+        <p className="snippet-definition">
+          {REUPHOLSTERY_VS_NEW_SNIPPET.answer}{' '}
+          <Link to="/guides/when-to-reupholster-vs-replace-sofa-bangalore" className="gold-link">
+            See our 4-point frame checklist &rarr;
+          </Link>
+        </p>
 
         <div className="comparison-table-wrap">
           <table className="comparison-table">

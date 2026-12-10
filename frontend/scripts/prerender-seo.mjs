@@ -111,6 +111,7 @@ function renderSharedFooterHtml(seo) {
           <a href="/">Home</a> |
           <a href="/custom-sofas-bangalore">Custom Sofas Bangalore</a> |
           <a href="/sofa-repair-bangalore">Sofa Repair Bangalore</a> |
+          <a href="/guides">Sofa Guides</a> |
           <a href="/library">Bespoke Sofa Gallery</a> |
           <a href="/#services">Bangalore Services &amp; FAQ</a> |
           <a href="${escapeHtml(seo.GOOGLE_MAPS_URL)}">Google Business Profile</a>
@@ -291,6 +292,55 @@ function renderSofaRepairSnapshot({ seo, areas, faqs, comparisonRows, reupholste
     </div>`;
 }
 
+function renderGuidesIndexSnapshot({ seo, guides }) {
+  const listHtml = guides
+    .map(
+      (g) => `
+        <article>
+          <h2><a href="/guides/${escapeHtml(g.slug)}">${escapeHtml(g.title)}</a></h2>
+          <p>${escapeHtml(g.metaDescription)}</p>
+        </article>`
+    )
+    .join('');
+
+  return `
+    <div data-seo-snapshot="true" style="${SEO_SNAPSHOT_STYLE}">
+      <main>
+        <h1>Bangalore Sofa &amp; Upholstery Guides</h1>
+        <p>Written by ${escapeHtml(seo.FOUNDER_NAME)} (${escapeHtml(seo.FOUNDER_TITLE)}) | HAL 3rd Stage, Bangalore</p>
+        ${listHtml}
+      </main>
+      ${renderSharedFooterHtml(seo)}
+    </div>`;
+}
+
+function renderGuideDetailSnapshot({ seo, guide }) {
+  const sectionsHtml = guide.sections
+    .map((sec) => {
+      const paras = sec.paragraphs.map((p) => `<p>${escapeHtml(p)}</p>`).join('');
+      const bullets = sec.bullets
+        ? `<ul>${sec.bullets.map((b) => `<li>${escapeHtml(b)}</li>`).join('')}</ul>`
+        : '';
+      const table = sec.table
+        ? `<table><thead><tr>${sec.table.headers.map((h) => `<th scope="col">${escapeHtml(h)}</th>`).join('')}</tr></thead><tbody>${sec.table.rows.map((r) => `<tr><th scope="row">${escapeHtml(r[0])}</th><td>${escapeHtml(r[1])}</td><td>${escapeHtml(r[2])}</td></tr>`).join('')}</tbody></table>`
+        : '';
+      return `<article><h2>${escapeHtml(sec.heading)}</h2>${paras}${bullets}${table}</article>`;
+    })
+    .join('');
+
+  return `
+    <div data-seo-snapshot="true" style="${SEO_SNAPSHOT_STYLE}">
+      <main>
+        <h1>${escapeHtml(guide.title)}</h1>
+        <p>Supervised by ${escapeHtml(seo.FOUNDER_NAME)} (${escapeHtml(seo.FOUNDER_TITLE)}) | Updated ${escapeHtml(guide.dateModified)}</p>
+        <p>TL;DR: ${escapeHtml(guide.tldr)}</p>
+        <p><a href="${escapeHtml(guide.primaryTarget.to)}">${escapeHtml(guide.primaryTarget.label)}</a> | <a href="${escapeHtml(guide.secondaryTarget.to)}">${escapeHtml(guide.secondaryTarget.label)}</a></p>
+        ${sectionsHtml}
+      </main>
+      ${renderSharedFooterHtml(seo)}
+    </div>`;
+}
+
 function buildLlmsFullText({
   seo,
   services,
@@ -301,6 +351,7 @@ function buildLlmsFullText({
   comparisonRows,
   processSteps,
   reupholsterySnippet,
+  guides,
 }) {
   const serviceLines = services
     .map(
@@ -331,6 +382,10 @@ function buildLlmsFullText({
   const reviewLines = reviews
     .slice(0, 12)
     .map((r) => `- **${r.authorName}** (5★): "${r.text}"`)
+    .join('\n');
+
+  const guideLines = guides
+    .map((g) => `- **${g.title}** (${seo.SITE_URL}/guides/${g.slug}): ${g.tldr}`)
     .join('\n');
 
   return `# ${seo.BRAND_NAME} | Complete Catalog, Services & FAQ Reference (Bangalore)
@@ -365,6 +420,9 @@ ${sofaLines}
 ## Frequently Asked Questions
 ${faqLines}
 
+## Bangalore Sofa & Upholstery Guides
+${guideLines}
+
 ## Selected Verified 5-Star Client Reviews
 ${reviewLines}
 `;
@@ -390,11 +448,13 @@ async function run() {
     const sofasMod = await vite.ssrLoadModule('/src/data/sofas.ts');
     const faqMod = await vite.ssrLoadModule('/src/data/faq.ts');
     const reviewsMod = await vite.ssrLoadModule('/src/data/reviews.ts');
+    const guidesMod = await vite.ssrLoadModule('/src/data/guides.ts');
 
     const homeJsonLd = schema.buildHomeJsonLd();
     const libraryJsonLd = schema.buildLibraryJsonLd();
     const customSofasJsonLd = schema.buildCustomSofasJsonLd();
     const sofaRepairJsonLd = schema.buildSofaRepairJsonLd();
+    const guidesIndexJsonLd = schema.buildGuidesIndexJsonLd();
 
     const homeSnapshot = renderHomeSnapshot({
       seo,
@@ -446,7 +506,35 @@ async function run() {
     sofaRepairHtml = sofaRepairHtml.replace('<div id="root"></div>', `<div id="root">${sofaRepairSnapshot}</div>`);
     fs.writeFileSync(path.join(distDir, 'sofa-repair-bangalore.html'), sofaRepairHtml, 'utf8');
 
-    // 3. Generate llms-full.txt in both public/ and dist/
+    // 5. Pre-render Guides Index -> dist/guides.html & each guide -> dist/guides/<slug>.html
+    const guidesIndexSnapshot = renderGuidesIndexSnapshot({
+      seo,
+      guides: guidesMod.BANGALORE_GUIDES,
+    });
+    let guidesIndexHtml = applyHeadSeo(baseTemplate, seo.GUIDES_INDEX_SEO, guidesIndexJsonLd);
+    guidesIndexHtml = guidesIndexHtml.replace('<div id="root"></div>', `<div id="root">${guidesIndexSnapshot}</div>`);
+    fs.writeFileSync(path.join(distDir, 'guides.html'), guidesIndexHtml, 'utf8');
+
+    const guidesOutDir = path.join(distDir, 'guides');
+    fs.mkdirSync(guidesOutDir, { recursive: true });
+    for (const guide of guidesMod.BANGALORE_GUIDES) {
+      const guideSeo = {
+        path: `/guides/${guide.slug}`,
+        canonicalUrl: `${seo.SITE_URL}/guides/${guide.slug}`,
+        title: `${guide.title} | Yadhu Associates`,
+        description: guide.metaDescription,
+        keywords: guide.keywords,
+        ogImage: `${seo.SITE_URL}${guide.heroImage}`,
+        ogImageAlt: guide.heroAlt,
+      };
+      const guideJsonLd = schema.buildGuideDetailJsonLd(guide);
+      const guideSnapshot = renderGuideDetailSnapshot({ seo, guide });
+      let guideHtml = applyHeadSeo(baseTemplate, guideSeo, guideJsonLd);
+      guideHtml = guideHtml.replace('<div id="root"></div>', `<div id="root">${guideSnapshot}</div>`);
+      fs.writeFileSync(path.join(guidesOutDir, `${guide.slug}.html`), guideHtml, 'utf8');
+    }
+
+    // 6. Generate llms-full.txt in both public/ and dist/
     const llmsFull = buildLlmsFullText({
       seo,
       services: faqMod.BANGALORE_SERVICES,
@@ -457,12 +545,13 @@ async function run() {
       comparisonRows: faqMod.SOFA_COMPARISON_ROWS,
       processSteps: faqMod.BESPOKE_PROCESS_STEPS,
       reupholsterySnippet: faqMod.REUPHOLSTERY_VS_NEW_SNIPPET,
+      guides: guidesMod.BANGALORE_GUIDES,
     });
     fs.writeFileSync(path.join(publicDir, 'llms-full.txt'), llmsFull, 'utf8');
     fs.writeFileSync(path.join(distDir, 'llms-full.txt'), llmsFull, 'utf8');
 
     console.log(
-      `[prerender-seo] Generated dist/index.html, dist/library.html, dist/custom-sofas-bangalore.html, dist/sofa-repair-bangalore.html, and llms-full.txt (${sofasMod.SOFA_CATALOG.length} catalog items, ${faqMod.FAQ_ITEMS.length} FAQs).`
+      `[prerender-seo] Generated dist/index.html, dist/library.html, dist/custom-sofas-bangalore.html, dist/sofa-repair-bangalore.html, dist/guides.html (${guidesMod.BANGALORE_GUIDES.length} guides), and llms-full.txt (${sofasMod.SOFA_CATALOG.length} catalog items, ${faqMod.FAQ_ITEMS.length} FAQs).`
     );
   } finally {
     await vite.close();

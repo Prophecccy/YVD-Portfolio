@@ -7,6 +7,8 @@ import Home from './pages/Home';
 import Library from './pages/Library';
 import CustomSofasBangalore from './pages/CustomSofasBangalore';
 import SofaRepairBangalore from './pages/SofaRepairBangalore';
+import GuidesIndex from './pages/GuidesIndex';
+import GuideDetail from './pages/GuideDetail';
 import Footer from './components/Footer';
 import { syncPerfTierAttribute } from './utils/deviceTier';
 
@@ -42,6 +44,8 @@ function App() {
               <Route path="/library" element={<Library />} />
               <Route path="/custom-sofas-bangalore" element={<CustomSofasBangalore />} />
               <Route path="/sofa-repair-bangalore" element={<SofaRepairBangalore />} />
+              <Route path="/guides" element={<GuidesIndex />} />
+              <Route path="/guides/:slug" element={<GuideDetail />} />
             </Routes>
           </main>
           <Footer />

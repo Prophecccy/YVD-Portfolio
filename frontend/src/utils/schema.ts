@@ -1,6 +1,7 @@
 import { SOFA_CATALOG } from '../data/sofas';
 import { VERIFIED_GOOGLE_REVIEWS } from '../data/reviews';
 import { FAQ_ITEMS, BANGALORE_SERVICE_AREAS } from '../data/faq';
+import { BANGALORE_GUIDES, type GuideArticle } from '../data/guides';
 import {
   SITE_URL,
   BRAND_NAME,
@@ -349,6 +350,80 @@ export function buildSofaRepairJsonLd() {
           name: item.question,
           acceptedAnswer: { '@type': 'Answer', text: item.answer },
         })),
+      },
+    ],
+  };
+}
+
+export function buildGuidesIndexJsonLd() {
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      buildWebsiteSchema(),
+      buildFounderSchema(),
+      buildLocalBusinessSchema(),
+      {
+        '@type': 'CollectionPage',
+        '@id': `${SITE_URL}/guides#webpage`,
+        url: `${SITE_URL}/guides`,
+        name: 'Bangalore Sofa Buying, Foam & Reupholstery Guides | Yadhu Associates',
+        datePublished: CONTENT_DATE_PUBLISHED,
+        dateModified: CONTENT_DATE_MODIFIED,
+        author: { '@id': FOUNDER_ID },
+        isPartOf: { '@id': WEBSITE_ID },
+        about: { '@id': BUSINESS_ID },
+        inLanguage: 'en-IN',
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
+          { '@type': 'ListItem', position: 2, name: 'Sofa Guides', item: `${SITE_URL}/guides` },
+        ],
+      },
+      {
+        '@type': 'ItemList',
+        name: 'Yadhu Associates Bangalore Sofa & Upholstery Guides',
+        numberOfItems: BANGALORE_GUIDES.length,
+        itemListElement: BANGALORE_GUIDES.map((g, i) => ({
+          '@type': 'ListItem',
+          position: i + 1,
+          url: `${SITE_URL}/guides/${g.slug}`,
+          name: g.title,
+        })),
+      },
+    ],
+  };
+}
+
+export function buildGuideDetailJsonLd(guide: GuideArticle) {
+  const url = `${SITE_URL}/guides/${guide.slug}`;
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      buildWebsiteSchema(),
+      buildFounderSchema(),
+      buildLocalBusinessSchema(),
+      {
+        '@type': 'Article',
+        '@id': `${url}#article`,
+        mainEntityOfPage: { '@type': 'WebPage', '@id': url },
+        headline: guide.title,
+        description: guide.metaDescription,
+        image: `${SITE_URL}${guide.heroImage}`,
+        datePublished: guide.datePublished,
+        dateModified: guide.dateModified,
+        author: { '@id': FOUNDER_ID },
+        publisher: { '@id': BUSINESS_ID },
+        inLanguage: 'en-IN',
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
+          { '@type': 'ListItem', position: 2, name: 'Sofa Guides', item: `${SITE_URL}/guides` },
+          { '@type': 'ListItem', position: 3, name: guide.shortTitle, item: url },
+        ],
       },
     ],
   };
