@@ -2,7 +2,11 @@ import { useState, useEffect, useMemo, useRef, useCallback } from 'react';
 import { motion, useScroll, useSpring, useTransform, useMotionValue, useMotionValueEvent } from 'framer-motion';
 import { useLocation } from 'react-router-dom';
 import { ArrowUp, ArrowDown, GripVertical } from 'lucide-react';
-import { setFlythroughProgress } from '../utils/deviceTier';
+import {
+  progressToSectionFloatIndex,
+  setFlythroughAnchors,
+  setFlythroughProgress,
+} from '../utils/deviceTier';
 import './ScrollCompanion.css';
 
 interface SectionItem {
@@ -17,7 +21,8 @@ const HOME_SECTIONS: SectionItem[] = [
   { id: 'showcase', code: '03', label: 'Geometry' },
   { id: 'portfolio', code: '04', label: 'Portfolio' },
   { id: 'reviews', code: '05', label: 'Reviews' },
-  { id: 'contact', code: '06', label: 'Contact' },
+  { id: 'services', code: '06', label: 'Services' },
+  { id: 'contact', code: '07', label: 'Contact' },
 ];
 
 const LIBRARY_SECTIONS: SectionItem[] = [
@@ -25,6 +30,16 @@ const LIBRARY_SECTIONS: SectionItem[] = [
   { id: 'archive-catalog', code: '02', label: 'Catalog' },
   { id: 'contact', code: '03', label: 'Contact' },
 ];
+
+const INTENT_SECTIONS: SectionItem[] = [
+  { id: 'top', code: '01', label: 'Overview' },
+  { id: 'process', code: '02', label: 'Process' },
+  { id: 'reviews', code: '03', label: 'Reviews' },
+  { id: 'faq', code: '04', label: 'FAQ' },
+  { id: 'contact', code: '05', label: 'Contact' },
+];
+
+const INTENT_ROUTES = new Set(['/custom-sofas-bangalore', '/sofa-repair-bangalore']);
 
 interface ScrollCompanionProps {
   onFlythroughChange?: (active: boolean, sectionIndex?: number) => void;
@@ -42,10 +57,11 @@ function getLayoutOffsetTop(el: HTMLElement): number {
 
 const ScrollCompanion: React.FC<ScrollCompanionProps> = ({ onFlythroughChange }) => {
   const location = useLocation();
-  const sections = useMemo(
-    () => (location.pathname === '/library' ? LIBRARY_SECTIONS : HOME_SECTIONS),
-    [location.pathname]
-  );
+  const sections = useMemo(() => {
+    if (location.pathname === '/library') return LIBRARY_SECTIONS;
+    if (INTENT_ROUTES.has(location.pathname)) return INTENT_SECTIONS;
+    return HOME_SECTIONS;
+  }, [location.pathname]);
 
   const railRef = useRef<HTMLDivElement>(null);
   const isFlythroughRef = useRef(false);
@@ -58,6 +74,9 @@ const ScrollCompanion: React.FC<ScrollCompanionProps> = ({ onFlythroughChange })
   const [isHovered, setIsHovered] = useState(false);
   const [isFlythrough, setIsFlythrough] = useState(false);
   const [scrollPercent, setScrollPercent] = useState(0);
+  const [sectionAnchors, setSectionAnchors] = useState<number[]>(() =>
+    sections.map((_, i) => (sections.length > 1 ? i / (sections.length - 1) : 0))
+  );
 
   const { scrollYProgress } = useScroll();
   const smoothScroll = useSpring(scrollYProgress, {
@@ -78,7 +97,7 @@ const ScrollCompanion: React.FC<ScrollCompanionProps> = ({ onFlythroughChange })
   const travelerTop = useTransform(displayProgress, [0, 1], ['0%', '100%']);
   const ringRotate = useTransform(displayProgress, [0, 1], [0, 360]);
 
-  const cachedOffsetsRef = useRef<number[]>([]);
+  const cachedAnchorsRef = useRef<number[]>(sectionAnchors);
   const prevPctRef = useRef(-1);
   const prevIdxRef = useRef(-1);
   const flyHudPctRef = useRef<HTMLSpanElement>(null);
@@ -88,27 +107,38 @@ const ScrollCompanion: React.FC<ScrollCompanionProps> = ({ onFlythroughChange })
   const dragPctRef = useRef<HTMLSpanElement>(null);
 
   const measureSectionOffsets = useCallback(() => {
-    cachedOffsetsRef.current = sections.map((sec) => {
-      if (sec.id === 'top') return 0;
+    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    let prevAnchor = 0;
+    const anchors = sections.map((sec, i) => {
+      if (i === 0 || sec.id === 'top') return 0;
       const el = document.getElementById(sec.id);
-      return el ? getLayoutOffsetTop(el) : 0;
+      const raw = el ? Math.min(1, Math.max(0, getLayoutOffsetTop(el) / maxScroll)) : prevAnchor;
+      const clamped = Math.max(prevAnchor, raw);
+      prevAnchor = clamped;
+      return clamped;
     });
+    cachedAnchorsRef.current = anchors;
+    setFlythroughAnchors(anchors);
+    setSectionAnchors((prev) =>
+      prev.length === anchors.length && prev.every((v, idx) => Math.abs(v - anchors[idx]) < 0.002)
+        ? prev
+        : anchors
+    );
+    return anchors;
   }, [sections]);
 
-  const computeSectionFromScrollY = useCallback((scrollYVal: number): number => {
-    const triggerY = scrollYVal + window.innerHeight * 0.45;
-    let current = 0;
-    const offsets = cachedOffsetsRef.current;
-    for (let i = 0; i < offsets.length; i++) {
-      if (triggerY >= offsets[i]) {
-        current = i;
-      }
-    }
-    return current;
-  }, []);
+  const computeSectionFromProgress = useCallback(
+    (p: number, anchors: number[]): number => {
+      const floatIdx = progressToSectionFloatIndex(p, anchors, sections.length);
+      return Math.min(sections.length - 1, Math.max(0, Math.round(floatIdx)));
+    },
+    [sections.length]
+  );
 
   useEffect(() => {
-    measureSectionOffsets();
+    const initRaf = window.requestAnimationFrame(() => {
+      measureSectionOffsets();
+    });
     const ro = new ResizeObserver(measureSectionOffsets);
     ro.observe(document.documentElement);
     window.addEventListener('resize', measureSectionOffsets, { passive: true });
@@ -117,8 +147,9 @@ const ScrollCompanion: React.FC<ScrollCompanionProps> = ({ onFlythroughChange })
     const updateActiveSection = () => {
       if (isFlythroughRef.current) return;
       const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-      const pct = Math.round(Math.min(1, Math.max(0, window.scrollY / maxScroll)) * 100);
-      const nextIdx = computeSectionFromScrollY(window.scrollY);
+      const p = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+      const pct = Math.round(p * 100);
+      const nextIdx = computeSectionFromProgress(p, cachedAnchorsRef.current);
       if (pct !== prevPctRef.current) {
         prevPctRef.current = pct;
         setScrollPercent(pct);
@@ -132,12 +163,13 @@ const ScrollCompanion: React.FC<ScrollCompanionProps> = ({ onFlythroughChange })
     window.addEventListener('scroll', updateActiveSection, { passive: true });
     updateActiveSection();
     return () => {
+      window.cancelAnimationFrame(initRaf);
       ro.disconnect();
       window.removeEventListener('resize', measureSectionOffsets);
       window.removeEventListener('load', measureSectionOffsets);
       window.removeEventListener('scroll', updateActiveSection);
     };
-  }, [computeSectionFromScrollY, measureSectionOffsets]);
+  }, [computeSectionFromProgress, measureSectionOffsets]);
 
   const scrollToSection = useCallback((id: string) => {
     if (id === 'top') {
@@ -173,14 +205,10 @@ const ScrollCompanion: React.FC<ScrollCompanionProps> = ({ onFlythroughChange })
     let activatedFly = false;
     let latestProgress = displayProgress.get();
 
-    // Cache layout offsets once on drag start — zero DOM reads per pointermove frame!
+    // Cache layout anchors once on drag start — zero DOM reads per pointermove frame!
     const railRect = railRef.current?.getBoundingClientRect();
     const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-    const sectionOffsets = sections.map((sec) => {
-      if (sec.id === 'top') return 0;
-      const el = document.getElementById(sec.id);
-      return el ? getLayoutOffsetTop(el) : 0;
-    });
+    const dragAnchors = measureSectionOffsets();
 
     const getIdxForProgress = (p: number): number => {
       if (location.pathname === '/library') {
@@ -189,12 +217,7 @@ const ScrollCompanion: React.FC<ScrollCompanionProps> = ({ onFlythroughChange })
         if (p < 0.85) return 2;
         return 3;
       }
-      const triggerY = p * maxScroll + window.innerHeight * 0.45;
-      let idx = 0;
-      sectionOffsets.forEach((off, i) => {
-        if (triggerY >= off) idx = i;
-      });
-      return idx;
+      return computeSectionFromProgress(p, dragAnchors);
     };
 
     const scrubToClientY = (clientY: number) => {
@@ -296,7 +319,9 @@ const ScrollCompanion: React.FC<ScrollCompanionProps> = ({ onFlythroughChange })
   const activeSection = sections[activeIndex] || sections[0];
   const isAtEnd = activeIndex >= sections.length - 1;
 
-  if (location.pathname !== '/') {
+  const isSupportedRoute = location.pathname === '/' || INTENT_ROUTES.has(location.pathname);
+
+  if (!isSupportedRoute) {
     return null;
   }
 
@@ -332,9 +357,9 @@ const ScrollCompanion: React.FC<ScrollCompanionProps> = ({ onFlythroughChange })
             style={{ scaleY: displayProgress }}
           />
 
-          {/* Section anchor ticks */}
+          {/* Section anchor ticks positioned at real normalized section offsets */}
           {sections.map((sec, idx) => {
-            const topPercent = sections.length > 1 ? (idx / (sections.length - 1)) * 100 : 0;
+            const topPercent = (sectionAnchors[idx] ?? (sections.length > 1 ? idx / (sections.length - 1) : 0)) * 100;
             const isActive = idx === activeIndex;
             return (
               <button

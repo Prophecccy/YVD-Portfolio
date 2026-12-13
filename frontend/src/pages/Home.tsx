@@ -1,4 +1,5 @@
-import { useState, useEffect, useRef, useMemo } from 'react';
+import { useState, useEffect, useRef, useMemo, useCallback } from 'react';
+import { createPortal } from 'react-dom';
 import { motion } from 'framer-motion';
 import { Link, useLocation } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
@@ -26,12 +27,19 @@ const TERTIARY_SOFA = SOFA_CATALOG[4];
 const Home = () => {
   const [bespokeInView, setBespokeInView] = useState(false);
   const [showcaseInView, setShowcaseInView] = useState(false);
+  const is3DReadyRef = useRef(false);
+  const tryOpenRef = useRef<(() => void) | null>(null);
   const [heroCurtainState, setHeroCurtainState] = useState<'closed' | 'opening' | 'done'>(() => {
     if (typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       return 'done';
     }
     return 'closed';
   });
+
+  const handle3DReady = useCallback(() => {
+    is3DReadyRef.current = true;
+    tryOpenRef.current?.();
+  }, []);
 
   const bespokeRef = useRef<HTMLDivElement>(null);
   const showcaseRef = useRef<HTMLDivElement>(null);
@@ -48,47 +56,62 @@ const Home = () => {
   }, [hash]);
 
   useEffect(() => {
-    if (heroCurtainState === 'done') return;
+    if (heroCurtainState !== 'closed') return;
 
     let raf1 = 0;
     let raf2 = 0;
-    let holdTimer = 0;
-    let doneTimer = 0;
     let opened = false;
+    let minHoldElapsed = false;
+    let pageLoaded = document.readyState === 'complete';
 
-    const triggerOpen = () => {
+    const tryOpen = (force = false) => {
       if (opened) return;
+      if (!force && (!minHoldElapsed || !pageLoaded || !is3DReadyRef.current)) return;
       opened = true;
       raf1 = window.requestAnimationFrame(() => {
         raf2 = window.requestAnimationFrame(() => {
           setHeroCurtainState('opening');
-          doneTimer = window.setTimeout(() => {
-            setHeroCurtainState('done');
-          }, 1150);
         });
       });
     };
 
-    const scheduleOpen = () => {
-      holdTimer = window.setTimeout(triggerOpen, 180);
+    tryOpenRef.current = () => tryOpen();
+
+    const minHoldTimer = window.setTimeout(() => {
+      minHoldElapsed = true;
+      tryOpen();
+    }, 420);
+
+    // Keep curtain sealed until page load + 3D shader warm-up finish (or 1800ms max so slow connections never hang)
+    const fallbackTimer = window.setTimeout(() => {
+      tryOpen(true);
+    }, 1800);
+
+    const handleLoad = () => {
+      pageLoaded = true;
+      tryOpen();
     };
 
-    // Keep curtain sealed until initial resources settle (or 850ms max so it never hangs)
-    const fallbackTimer = window.setTimeout(triggerOpen, 850);
-    if (document.readyState === 'complete') {
-      scheduleOpen();
-    } else {
-      window.addEventListener('load', scheduleOpen, { once: true });
+    if (!pageLoaded) {
+      window.addEventListener('load', handleLoad, { once: true });
     }
 
     return () => {
+      tryOpenRef.current = null;
       window.cancelAnimationFrame(raf1);
       window.cancelAnimationFrame(raf2);
-      window.clearTimeout(holdTimer);
-      window.clearTimeout(doneTimer);
+      window.clearTimeout(minHoldTimer);
       window.clearTimeout(fallbackTimer);
-      window.removeEventListener('load', scheduleOpen);
+      window.removeEventListener('load', handleLoad);
     };
+  }, [heroCurtainState]);
+
+  useEffect(() => {
+    if (heroCurtainState !== 'opening') return;
+    const doneTimer = window.setTimeout(() => {
+      setHeroCurtainState('done');
+    }, 1350);
+    return () => window.clearTimeout(doneTimer);
   }, [heroCurtainState]);
 
   useEffect(() => {
@@ -126,30 +149,50 @@ const Home = () => {
   return (
     <div className="home-container">
       <SeoHead config={HOME_SEO} jsonLd={homeJsonLd} />
-      {/* 1. Asymmetric 3-Column Bento Hero Section with GPU Split-Curtain Reveal */}
+      {/* 1. Asymmetric 3-Column Bento Hero Section with Architectural Veil Reveal */}
       <section className="hero" id="hero" aria-label="Yadhu Associates Custom Sofas Bangalore Hero">
-        {/* Two GPU-composited sliding shutters cleanly parting from the center slit */}
-        {heroCurtainState !== 'done' && (
-          <div
-            className={`hero-intro-backdrop ${heroCurtainState === 'opening' ? 'is-open' : ''}`}
-            aria-hidden="true"
-          >
-            <div className="hero-intro-curtain hero-intro-curtain-left">
-              <span className="hero-cover-meta hero-cover-tl">YADHU ASSOCIATES</span>
-              <span className="hero-cover-meta hero-cover-bl">100% BESPOKE</span>
-              <span className="hero-cover-word hero-word-left-top">We</span>
-              <span className="hero-cover-word hero-word-left-bottom">Bespoke</span>
-            </div>
-            <div className="hero-intro-curtain hero-intro-curtain-right">
-              <span className="hero-cover-meta hero-cover-tr">EST. BANGALORE</span>
-              <span className="hero-cover-meta hero-cover-br">SIGNATURE ARCHITECTURE</span>
-              <span className="hero-cover-word hero-word-right-top">Craft</span>
-              <span className="hero-cover-word hero-word-right-bottom">Seating</span>
-            </div>
-          </div>
-        )}
+        {/* Full-viewport architectural curtain: portaled to body so it covers Navbar & ScrollCompanion */}
+        {heroCurtainState !== 'done' &&
+          typeof document !== 'undefined' &&
+          createPortal(
+            <div
+              className={`hero-intro-backdrop ${heroCurtainState === 'opening' ? 'is-open' : ''}`}
+              aria-hidden="true"
+            >
+              <div className="hero-intro-veil hero-intro-veil-top" />
+              <div className="hero-intro-veil hero-intro-veil-bottom" />
 
-        <div className="hero-portal-clip">
+              <div className="hero-intro-stage">
+                <div className="hero-cover-bar hero-cover-bar-top">
+                  <span className="hero-cover-meta">YADHU ASSOCIATES</span>
+                  <span className="hero-cover-meta">EST. BANGALORE</span>
+                </div>
+
+                <div className="hero-cover-center">
+                  <img
+                    src="/logo.png"
+                    alt=""
+                    className="hero-cover-logo"
+                    width={72}
+                    height={72}
+                  />
+                  <div className="hero-cover-rule" />
+                  <div className="hero-cover-title">
+                    <span className="hero-cover-line">We Craft</span>
+                    <span className="hero-cover-line hero-cover-line-accent">Bespoke Seating</span>
+                  </div>
+                </div>
+
+                <div className="hero-cover-bar hero-cover-bar-bottom">
+                  <span className="hero-cover-meta">100% BESPOKE</span>
+                  <span className="hero-cover-meta">SIGNATURE ARCHITECTURE</span>
+                </div>
+              </div>
+            </div>,
+            document.body
+          )}
+
+        <div className={`hero-portal-clip ${heroCurtainState === 'closed' ? 'is-veiled' : 'is-revealed'}`}>
           <div className="hero-bento">
           {/* Left Column: Title + Subhead + Secondary Detail Media */}
           <motion.div
@@ -385,7 +428,7 @@ const Home = () => {
         
         <div className="newspaper-bg"></div>
         <div className="showcase-content">
-          <Sofa3D />
+          <Sofa3D onReady={handle3DReady} />
           <motion.div 
             className="showcase-text"
             initial="hidden"

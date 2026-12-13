@@ -7,6 +7,9 @@ import { useInView } from 'framer-motion';
 import WebGLErrorBoundary from './WebGLErrorBoundary';
 import { isLowPowerDevice } from '../utils/deviceTier';
 
+// Begin fetching the GLB immediately on module load (during initial curtain hold)
+useGLTF.preload('/models/sofa.glb');
+
 // Shared 3D Simplex Noise + Divergence-Free Curl Noise for fluid dust currents
 const GLSL_SIMPLEX_CURL = /* glsl */ `
   vec4 permute(vec4 x) {
@@ -746,6 +749,12 @@ const ParticleSofaModel: React.FC<ParticleSofaModelProps> = ({
       },
     });
 
+    // Pre-compile FBO curl-noise & integration shaders during initial load
+    quadMesh.material = velMat;
+    gl.compile(simScene, simCam);
+    quadMesh.material = posMat;
+    gl.compile(simScene, simCam);
+
     simRef.current = {
       posTargets,
       velTargets,
@@ -1061,6 +1070,7 @@ const SceneContent: React.FC<SceneContentProps> = ({ isMobile, isLowPower, isMod
 
   const glbOpacityRef = useRef(0);
   const proceduralOpacityRef = useRef(1);
+  const lastReportedOpacityRef = useRef(1);
   const [proceduralOpacity, setProceduralOpacity] = useState(1);
   const tiltRef = useRef({ x: 0, y: 0 });
 
@@ -1131,7 +1141,13 @@ const SceneContent: React.FC<SceneContentProps> = ({ isMobile, isLowPower, isMod
       if (proceduralOpacityRef.current > 0) {
         proceduralOpacityRef.current = THREE.MathUtils.lerp(proceduralOpacityRef.current, 0, 0.04);
         if (proceduralOpacityRef.current < 0.01) proceduralOpacityRef.current = 0;
-        setProceduralOpacity(proceduralOpacityRef.current);
+        if (
+          proceduralOpacityRef.current === 0 ||
+          Math.abs(lastReportedOpacityRef.current - proceduralOpacityRef.current) >= 0.04
+        ) {
+          lastReportedOpacityRef.current = proceduralOpacityRef.current;
+          setProceduralOpacity(proceduralOpacityRef.current);
+        }
       }
     }
   });
@@ -1157,11 +1173,43 @@ const SceneContent: React.FC<SceneContentProps> = ({ isMobile, isLowPower, isMod
   );
 };
 
-const Sofa3D = () => {
+interface ShaderWarmupProps {
+  isModelLoaded: boolean;
+  onReady?: () => void;
+}
+
+/** Pre-compiles scene shaders & bakes 1 demand frame behind the initial curtain so scroll-in never hitches. */
+const ShaderWarmup: React.FC<ShaderWarmupProps> = ({ isModelLoaded, onReady }) => {
+  const { gl, scene, camera, invalidate } = useThree();
+  const warmedRef = useRef(false);
+  const onReadyRef = useRef(onReady);
+
+  useEffect(() => {
+    onReadyRef.current = onReady;
+  }, [onReady]);
+
+  useEffect(() => {
+    if (!isModelLoaded || warmedRef.current) return;
+    warmedRef.current = true;
+    gl.compile(scene, camera);
+    invalidate();
+    const raf = window.requestAnimationFrame(() => {
+      onReadyRef.current?.();
+    });
+    return () => window.cancelAnimationFrame(raf);
+  }, [isModelLoaded, gl, scene, camera, invalidate]);
+
+  return null;
+};
+
+interface Sofa3DProps {
+  onReady?: () => void;
+}
+
+const Sofa3D: React.FC<Sofa3DProps> = ({ onReady }) => {
   const webglRef = useRef<HTMLDivElement>(null);
   const glRef = useRef<THREE.WebGLRenderer | null>(null);
   const isInView = useInView(webglRef, { margin: "250px" });
-  const shouldMountCanvas = useInView(webglRef, { once: true, margin: "450px" });
   
   const [isMobile, setIsMobile] = useState(window.innerWidth < 768);
   const [isLowPower, setIsLowPower] = useState(() => isLowPowerDevice());
@@ -1246,64 +1294,63 @@ const Sofa3D = () => {
         }
       `}</style>
 
-      {/* 2. Premium 3D Canvas (mounted lazily near viewport so rapid reloads allocate 0 WebGL contexts at y=0) */}
+      {/* 2. Premium 3D Canvas (mounted eagerly behind the initial curtain so shaders & particles pre-compile before scroll) */}
       <div style={{
         width: '100%',
         height: '100%'
       }}>
-        {shouldMountCanvas && (
-          <WebGLErrorBoundary fallback={null}>
-            <Canvas 
-              dpr={isLowPower ? [1, 1] : [1, 1.25]} /* Cap pixel ratio to keep integrated GPUs silky smooth */
-              frameloop={isInView ? "always" : "demand"}
-              gl={{ powerPreference: "high-performance", alpha: true, antialias: false }} 
-              camera={{ position: [0, 2, 5], fov: 45 }}
-              onCreated={({ gl }) => {
-                glRef.current = gl;
-              }}
-            >
-          {/* Soft ambient light */}
-          <ambientLight intensity={0.7} />
-          
-          {/* Warm main spot light */}
-          <directionalLight 
-            position={[8, 8, 8]} 
-            intensity={1.8} 
-            castShadow={!isLowPower} 
-            shadow-mapSize={[512, 512]}
-          />
-          
-          {/* Soft fill light */}
-          <directionalLight 
-            position={[-8, 4, 8]} 
-            intensity={1.0} 
-          />
-          
-          {/* Rim light to define outline contour silhouettes */}
-          <directionalLight 
-            position={[0, 6, -10]} 
-            intensity={2.5} 
-          />
-          
-          {/* Top highlight light */}
-          <directionalLight 
-            position={[0, 10, 0]} 
-            intensity={1.4} 
-          />
+        <WebGLErrorBoundary fallback={null}>
+          <Canvas 
+            dpr={isLowPower ? [1, 1] : [1, 1.25]} /* Cap pixel ratio to keep integrated GPUs silky smooth */
+            frameloop={isInView ? "always" : "demand"}
+            gl={{ powerPreference: "high-performance", alpha: true, antialias: false }} 
+            camera={{ position: [0, 2, 5], fov: 45 }}
+            onCreated={({ gl }) => {
+              glRef.current = gl;
+            }}
+          >
+        {/* Soft ambient light */}
+        <ambientLight intensity={0.7} />
+        
+        {/* Warm main spot light */}
+        <directionalLight 
+          position={[8, 8, 8]} 
+          intensity={1.8} 
+          castShadow={!isLowPower} 
+          shadow-mapSize={[512, 512]}
+        />
+        
+        {/* Soft fill light */}
+        <directionalLight 
+          position={[-8, 4, 8]} 
+          intensity={1.0} 
+        />
+        
+        {/* Rim light to define outline contour silhouettes */}
+        <directionalLight 
+          position={[0, 6, -10]} 
+          intensity={2.5} 
+        />
+        
+        {/* Top highlight light */}
+        <directionalLight 
+          position={[0, 10, 0]} 
+          intensity={1.4} 
+        />
 
-          <SceneContent 
-            isMobile={isMobile} 
-            isLowPower={isLowPower}
-            isModelLoaded={isModelLoaded} 
-            setIsModelLoaded={setIsModelLoaded} 
-          />
+        <SceneContent 
+          isMobile={isMobile} 
+          isLowPower={isLowPower}
+          isModelLoaded={isModelLoaded} 
+          setIsModelLoaded={setIsModelLoaded} 
+        />
+        <ShaderWarmup isModelLoaded={isModelLoaded} onReady={onReady} />
 
-              {!isLowPower && (
-                <ContactShadows position={[0, shadowY, 0]} opacity={0.4} scale={10} blur={2.5} far={4} resolution={256} frames={1} />
-              )}
-            </Canvas>
-          </WebGLErrorBoundary>
-        )}
+            {!isLowPower && (
+              <ContactShadows position={[0, shadowY, 0]} opacity={0.4} scale={10} blur={2.5} far={4} resolution={256} frames={1} />
+            )}
+          </Canvas>
+        </WebGLErrorBoundary>
       </div>
     </div>
   );

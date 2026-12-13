@@ -44,6 +44,7 @@ export function prefetchHyperspaceAtlas(): void {
 }
 
 let flyProgress = 0;
+let flyAnchors: number[] = [];
 
 export function setFlythroughProgress(progress: number): void {
   flyProgress = Math.min(1, Math.max(0, progress));
@@ -51,6 +52,38 @@ export function setFlythroughProgress(progress: number): void {
 
 export function getFlythroughProgress(): number {
   return flyProgress;
+}
+
+export function setFlythroughAnchors(anchors: number[]): void {
+  flyAnchors = anchors;
+}
+
+export function getFlythroughAnchors(): number[] {
+  return flyAnchors;
+}
+
+/**
+ * Maps normalized scroll progress p ∈ [0, 1] to a continuous section index ∈ [0, count - 1]
+ * using piecewise-linear interpolation over the real DOM section anchors.
+ */
+export function progressToSectionFloatIndex(p: number, anchors: number[], count: number): number {
+  const maxIdx = Math.max(1, count - 1);
+  if (anchors.length !== count || count < 2) {
+    return Math.min(maxIdx, Math.max(0, p * maxIdx));
+  }
+  if (p <= anchors[0]) return 0;
+  if (p >= anchors[maxIdx]) return maxIdx;
+
+  for (let i = 0; i < maxIdx; i++) {
+    const a0 = anchors[i];
+    const a1 = anchors[i + 1];
+    if (p <= a1) {
+      const span = a1 - a0;
+      if (span <= 1e-5) return i;
+      return i + (p - a0) / span;
+    }
+  }
+  return maxIdx;
 }
 
 export function toGridThumbSrc(src: string): string {

@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
-import { getFlythroughProgress } from '../utils/deviceTier';
+import { getFlythroughAnchors, getFlythroughProgress, progressToSectionFloatIndex } from '../utils/deviceTier';
 import './FlythroughLODStage.css';
 
 interface FlythroughLODStageProps {
@@ -40,6 +40,12 @@ const HOME_LOD_CARDS = [
   },
   {
     code: '06',
+    title: 'Services & FAQ.',
+    kicker: 'Workshop • Custom Sofas & Repair',
+    layout: 'services',
+  },
+  {
+    code: '07',
     title: 'Design Your Legacy.',
     kicker: 'Contact • Yadhu Associates',
     layout: 'footer',
@@ -67,6 +73,72 @@ const LIBRARY_LOD_CARDS = [
   },
   {
     code: '04',
+    title: 'Design Your Legacy.',
+    kicker: 'Contact • Yadhu Associates',
+    layout: 'footer',
+  },
+] as const;
+
+const CUSTOM_SOFAS_LOD_CARDS = [
+  {
+    code: '01',
+    title: 'Custom Sofas Bangalore.',
+    kicker: 'Overview • Made-to-Measure Seating',
+    layout: 'split',
+  },
+  {
+    code: '02',
+    title: 'Workshop Process.',
+    kicker: 'Process • Frame, Foam & Upholstery',
+    layout: 'services',
+  },
+  {
+    code: '03',
+    title: 'Client Reviews.',
+    kicker: 'Reviews • Verified Google 5★',
+    layout: 'reviews',
+  },
+  {
+    code: '04',
+    title: 'Custom Sofa FAQ.',
+    kicker: 'FAQ • Sizing, Fabrics & Delivery',
+    layout: 'filters',
+  },
+  {
+    code: '05',
+    title: 'Design Your Legacy.',
+    kicker: 'Contact • Yadhu Associates',
+    layout: 'footer',
+  },
+] as const;
+
+const SOFA_REPAIR_LOD_CARDS = [
+  {
+    code: '01',
+    title: 'Sofa Repair Bangalore.',
+    kicker: 'Overview • Reupholstery & Refilling',
+    layout: 'split',
+  },
+  {
+    code: '02',
+    title: 'Restoration Process.',
+    kicker: 'Process • Strip, Rebuild & Re-Cover',
+    layout: 'services',
+  },
+  {
+    code: '03',
+    title: 'Client Reviews.',
+    kicker: 'Reviews • Verified Google 5★',
+    layout: 'reviews',
+  },
+  {
+    code: '04',
+    title: 'Sofa Repair FAQ.',
+    kicker: 'FAQ • Foam Density, Cost & Pickup',
+    layout: 'filters',
+  },
+  {
+    code: '05',
     title: 'Design Your Legacy.',
     kicker: 'Contact • Yadhu Associates',
     layout: 'footer',
@@ -104,7 +176,13 @@ function computeContinuousSpine(s: number, slabHeight: number): { y: number; z: 
 const FlythroughLODStage: React.FC<FlythroughLODStageProps> = ({ active }) => {
   const location = useLocation();
   const isLibrary = location.pathname === '/library';
-  const cards = isLibrary ? LIBRARY_LOD_CARDS : HOME_LOD_CARDS;
+  const cards = isLibrary
+    ? LIBRARY_LOD_CARDS
+    : location.pathname === '/custom-sofas-bangalore'
+      ? CUSTOM_SOFAS_LOD_CARDS
+      : location.pathname === '/sofa-repair-bangalore'
+        ? SOFA_REPAIR_LOD_CARDS
+        : HOME_LOD_CARDS;
 
   const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
   const navRowRefs = useRef<(HTMLDivElement | null)[]>([]);
@@ -140,11 +218,12 @@ const FlythroughLODStage: React.FC<FlythroughLODStageProps> = ({ active }) => {
     const isMobile = window.innerWidth < 768;
     const slabHeight = isMobile ? 310 : 440;
     const halfSlabHeight = slabHeight * 0.5;
-    const maxIndex = Math.max(1, cards.length - 1);
     const prevZIndices = new Array<number>(cards.length).fill(-1);
     let prevNearestIdx = -1;
 
     const applyProgress = (p: number) => {
+      const anchors = getFlythroughAnchors();
+      const floatIdx = progressToSectionFloatIndex(p, anchors, cards.length);
       let nearestIdx = 0;
       let nearestAbsS = Infinity;
 
@@ -152,7 +231,7 @@ const FlythroughLODStage: React.FC<FlythroughLODStageProps> = ({ active }) => {
         const el = cardRefs.current[idx];
         if (!el) return;
 
-        const s = idx - p * maxIndex;
+        const s = idx - floatIdx;
         const absS = Math.abs(s);
         if (absS < nearestAbsS) {
           nearestAbsS = absS;
@@ -401,6 +480,21 @@ const FlythroughLODStage: React.FC<FlythroughLODStageProps> = ({ active }) => {
                         <div key={n} className="lod-panel lod-z-pop">
                           <span className="lod-mini-tag">★★★★★ Verified</span>
                           <span className="lod-mini-sub">Google 5-Star Client Impression</span>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+
+                  {card.layout === 'services' && (
+                    <div className="lod-services">
+                      {[
+                        { tag: '01 / Custom', sub: 'Made-to-Measure Sofas & L-Sectionals' },
+                        { tag: '02 / Restore', sub: 'Reupholstery & 40-Density Foam Refill' },
+                        { tag: '03 / Guide', sub: 'Bangalore Workshop Specs & FAQ' },
+                      ].map((item) => (
+                        <div key={item.tag} className="lod-panel lod-z-pop">
+                          <span className="lod-mini-tag">{item.tag}</span>
+                          <span className="lod-mini-sub">{item.sub}</span>
                         </div>
                       ))}
                     </div>

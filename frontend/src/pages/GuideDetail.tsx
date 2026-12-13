@@ -1,6 +1,7 @@
 import { useEffect, useMemo } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { ArrowLeft, ArrowUpRight, Check, MessageCircle } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight, Check } from 'lucide-react';
+import { WhatsAppLogo } from '../components/BrandLogos';
 import SeoHead from '../components/SeoHead';
 import { BANGALORE_GUIDES, getGuideBySlug } from '../data/guides';
 import { buildGuideDetailJsonLd } from '../utils/schema';
@@ -82,7 +83,7 @@ const GuideDetail = () => {
                 rel="noopener noreferrer"
                 className="intent-secondary-btn"
               >
-                <MessageCircle size={14} aria-hidden="true" />
+                <WhatsAppLogo size={15} />
                 <span>WhatsApp Workshop</span>
               </a>
             </div>

@@ -25,98 +25,197 @@
   justify-content: center;
   padding: 6rem 5.5rem 3.75rem 3rem;
   background-color: var(--color-bg);
+  transform-origin: center center;
+  transition:
+    transform 1.05s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Split-curtain overlay parted horizontally with pure GPU translate3d (zero clip-path repaints) */
+.hero-portal-clip.is-veiled {
+  transform: scale(0.97);
+  opacity: 0.35;
+}
+
+.hero-portal-clip.is-revealed {
+  transform: scale(1);
+  opacity: 1;
+}
+
+/* Full-viewport architectural veil overlay (conceals Navbar & ScrollCompanion until reveal) */
 .hero-intro-backdrop {
-  position: absolute;
+  position: fixed;
   inset: 0;
-  z-index: 25;
+  width: 100%;
+  height: 100dvh;
+  z-index: 2000;
   pointer-events: none;
-  display: flex;
   overflow: hidden;
 }
 
-.hero-intro-curtain {
-  position: relative;
-  width: 50%;
-  height: 100%;
+.hero-intro-veil {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: calc(50% + 1px);
   background: #0B0B0B;
   will-change: transform;
-  transition: transform 1.05s cubic-bezier(0.76, 0, 0.24, 1);
+  transition: transform 0.92s cubic-bezier(0.77, 0, 0.175, 1) 0.34s;
 }
 
-.hero-intro-curtain-left {
-  width: calc(50% + 1px);
-  margin-right: -1px;
-  border-right: 1px solid rgba(245, 197, 24, 0.55);
+.hero-intro-veil-top {
+  top: 0;
   background:
-    radial-gradient(circle at 100% 50%, rgba(245, 197, 24, 0.08) 0%, #0B0B0B 60%),
+    radial-gradient(ellipse 65% 90% at 50% 100%, rgba(245, 197, 24, 0.08) 0%, #0B0B0B 70%),
     #0B0B0B;
   transform: translate3d(0, 0, 0);
 }
 
-.hero-intro-curtain-right {
-  border-left: 1px solid rgba(245, 197, 24, 0.55);
+.hero-intro-veil-bottom {
+  bottom: 0;
   background:
-    radial-gradient(circle at 0% 50%, rgba(245, 197, 24, 0.08) 0%, #0B0B0B 60%),
+    radial-gradient(ellipse 65% 90% at 50% 0%, rgba(245, 197, 24, 0.08) 0%, #0B0B0B 70%),
     #0B0B0B;
   transform: translate3d(0, 0, 0);
 }
 
-.hero-intro-backdrop.is-open .hero-intro-curtain-left {
-  transform: translate3d(-102%, 0, 0);
+.hero-intro-backdrop.is-open .hero-intro-veil-top {
+  transform: translate3d(0, -104%, 0);
 }
 
-.hero-intro-backdrop.is-open .hero-intro-curtain-right {
-  transform: translate3d(102%, 0, 0);
+.hero-intro-backdrop.is-open .hero-intro-veil-bottom {
+  transform: translate3d(0, 104%, 0);
+}
+
+.hero-intro-stage {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  padding: clamp(1.5rem, 4vw, 3rem) clamp(1.5rem, 5vw, 4rem);
+  transition:
+    opacity 0.36s cubic-bezier(0.4, 0, 0.2, 1),
+    transform 0.44s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.hero-intro-backdrop.is-open .hero-intro-stage {
+  opacity: 0;
+  transform: translate3d(0, -16px, 0) scale(0.985);
+}
+
+.hero-cover-bar {
+  width: 100%;
+  max-width: 1440px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
 }
 
 .hero-cover-meta {
-  position: absolute;
   font-family: var(--font-mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.2em;
+  font-size: clamp(0.62rem, 1vw, 0.72rem);
+  letter-spacing: 0.22em;
   text-transform: uppercase;
   color: rgba(245, 197, 24, 0.72);
 }
 
-/* Stay strictly clear of Navbar (top) and ScrollCompanion scrubber (far right) */
-.hero-cover-tl { top: 6.5rem; left: 4rem; }
-.hero-cover-tr { top: 6.5rem; right: 24%; }
-.hero-cover-bl { bottom: 2.5rem; left: 4rem; }
-.hero-cover-br { bottom: 2.5rem; right: 24%; }
-
-.hero-cover-word {
-  position: absolute;
-  font-family: var(--font-serif);
-  font-size: clamp(2.4rem, 4.8vw, 4.8rem);
-  font-weight: 300;
-  letter-spacing: -0.02em;
-  color: var(--color-text);
-  line-height: 1;
+.hero-cover-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: clamp(1.1rem, 2.2vh, 1.75rem);
+  padding: 1rem 0;
 }
 
-.hero-word-left-top { top: 24%; left: 26%; }
-.hero-word-right-top { top: 24%; right: 26%; color: var(--color-mustard); font-style: italic; }
-.hero-word-left-bottom { bottom: 26%; left: 26%; }
-.hero-word-right-bottom { bottom: 26%; right: 26%; }
+.hero-cover-logo {
+  height: clamp(44px, 6vh, 64px);
+  width: auto;
+  display: block;
+  object-fit: contain;
+  animation: curtain-fade-up 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.hero-cover-rule {
+  width: clamp(64px, 12vw, 140px);
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(245, 197, 24, 0.85) 50%,
+    transparent 100%
+  );
+  transform-origin: center center;
+  animation: curtain-rule-draw 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.08s both;
+}
+
+.hero-cover-title {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.hero-cover-line {
+  font-family: var(--font-serif);
+  font-size: clamp(2.5rem, 6vw, 5.25rem);
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  line-height: 1.04;
+  color: var(--color-text);
+  animation: curtain-fade-up 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.12s both;
+}
+
+.hero-cover-line-accent {
+  color: var(--color-mustard);
+  font-style: italic;
+  animation-delay: 0.18s;
+}
+
+@keyframes curtain-fade-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes curtain-rule-draw {
+  from {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+  to {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
 
 @media (max-width: 768px) {
-  .hero-cover-tl { top: 5.2rem; left: 1.25rem; }
-  .hero-cover-tr { top: 5.2rem; right: 1.25rem; }
-  .hero-cover-bl { bottom: 1.5rem; left: 1.25rem; }
-  .hero-cover-br { bottom: 1.5rem; right: 1.25rem; }
-
-  .hero-word-left-top { top: 26%; left: 12%; }
-  .hero-word-right-top { top: 26%; right: 12%; }
-  .hero-word-left-bottom { bottom: 28%; left: 12%; }
-  .hero-word-right-bottom { bottom: 28%; right: 12%; }
+  .hero-cover-bar {
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .hero-intro-backdrop {
     display: none;
+  }
+
+  .hero-portal-clip,
+  .hero-portal-clip.is-veiled,
+  .hero-portal-clip.is-revealed {
+    transform: none;
+    opacity: 1;
+    transition: none;
   }
 }
 

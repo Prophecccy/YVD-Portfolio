@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
-import { Phone, Mail, MapPin, MessageCircle } from 'lucide-react';
+import { Phone } from 'lucide-react';
+import { GmailLogo, GoogleMapsLogo, InstagramLogo, WhatsAppLogo } from './BrandLogos';
 import './Footer.css';
 
 const Footer = () => {
@@ -33,7 +34,7 @@ const Footer = () => {
               target="_blank"
               rel="noopener noreferrer"
             >
-              <MapPin size={14} /> View on Maps
+              <GoogleMapsLogo size={15} /> View on Maps
             </a>
           </div>
 
@@ -51,7 +52,7 @@ const Footer = () => {
                 rel="noopener noreferrer"
                 className="card-pill"
               >
-                <MessageCircle size={15} />
+                <WhatsAppLogo size={16} />
                 <span>WhatsApp: +91 9341133441</span>
               </a>
               <a
@@ -60,10 +61,11 @@ const Footer = () => {
                 rel="noopener noreferrer"
                 className="card-pill"
               >
+                <InstagramLogo size={16} />
                 <span>Instagram: @yadhu_associates</span>
               </a>
               <a href="mailto:shashi.pavatheril@gmail.com" className="card-pill">
-                <Mail size={15} />
+                <GmailLogo size={16} />
                 <span>shashi.pavatheril@gmail.com</span>
               </a>
             </div>

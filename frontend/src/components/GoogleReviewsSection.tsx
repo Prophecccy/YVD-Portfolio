@@ -1,11 +1,29 @@
 import { useState, useEffect } from 'react';
-import { Star, ExternalLink, ShieldCheck } from 'lucide-react';
+import { Star, ExternalLink, ShieldCheck, User } from 'lucide-react';
+import { GoogleGLogo, GoogleMapsLogo } from './BrandLogos';
 import { filterApprovedReviews } from '../utils/reviewFilter';
 import { VERIFIED_GOOGLE_REVIEWS, GOOGLE_MAPS_REVIEWS_URL } from '../data/reviews';
 import { GOOGLE_RATING_VALUE, GOOGLE_REVIEW_COUNT } from '../utils/seo';
 import './GoogleReviewsSection.css';
 
 const INITIAL_VISIBLE_COUNT = 6;
+
+const AVATAR_PALETTE = [
+  '#1A73E8',
+  '#0F9D58',
+  '#D93025',
+  '#E37400',
+  '#8E24AA',
+  '#00897B',
+] as const;
+
+function getAvatarBg(name: string): string {
+  let hash = 0;
+  for (let i = 0; i < name.length; i++) {
+    hash = (hash * 31 + name.charCodeAt(i)) | 0;
+  }
+  return AVATAR_PALETTE[Math.abs(hash) % AVATAR_PALETTE.length];
+}
 
 const GoogleReviewsSection = () => {
   const [showAll, setShowAll] = useState(false);
@@ -56,6 +74,7 @@ const GoogleReviewsSection = () => {
               rel="noopener noreferrer"
               className="card-pill reviews-maps-btn"
             >
+              <GoogleGLogo size={15} />
               <span>View on Google</span>
               <ExternalLink size={14} aria-hidden="true" />
             </a>
@@ -90,8 +109,12 @@ const GoogleReviewsSection = () => {
                         referrerPolicy="no-referrer"
                       />
                     ) : (
-                      <span className="review-avatar-fallback" aria-hidden="true">
-                        {review.authorName.charAt(0).toUpperCase()}
+                      <span
+                        className="review-avatar-fallback"
+                        aria-hidden="true"
+                        style={{ backgroundColor: getAvatarBg(review.authorName) }}
+                      >
+                        <User size={17} strokeWidth={2.1} />
                       </span>
                     )}
                     <span className="review-author-name">{review.authorName}</span>
@@ -129,8 +152,10 @@ const GoogleReviewsSection = () => {
               target="_blank"
               rel="noopener noreferrer"
               className="reviews-google-link"
+              style={{ display: 'inline-flex', alignItems: 'center', gap: '0.45rem' }}
             >
-              Read &amp; Leave Reviews on Google Maps &rarr;
+              <GoogleMapsLogo size={15} />
+              <span>Read &amp; Leave Reviews on Google Maps &rarr;</span>
             </a>
           </div>
         )}

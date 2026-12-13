@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowLeft, ArrowUpRight, ChevronDown, MapPin, MessageCircle, Phone, Star } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight, ChevronDown, MapPin, Phone, Star } from 'lucide-react';
+import { WhatsAppLogo } from './BrandLogos';
 import SeoHead from './SeoHead';
 import { BANGALORE_SERVICE_AREAS, BESPOKE_PROCESS_STEPS } from '../data/faq';
 import type { FaqItem } from '../data/faq';
@@ -110,7 +111,7 @@ const IntentPageShell: React.FC<IntentPageShellProps> = ({
                 rel="noopener noreferrer"
                 className="intent-primary-btn"
               >
-                <MessageCircle size={16} aria-hidden="true" />
+                <WhatsAppLogo size={16} />
                 <span>{whatsappLabel}</span>
               </a>
               <a href="tel:+919341133441" className="intent-secondary-btn">
